@@ -1,0 +1,101 @@
+/* Aanvulling op style.css: nummering, inhoud, spel-uitleg, nieuwe secties (§ 7, § 9) */
+.secno { display: inline-block; font-weight: 700; font-size: .95rem; padding: 4px 14px; border-radius: 99px; background: var(--mint); color: var(--forest-deep); margin-bottom: 18px; font-variant-numeric: tabular-nums; }
+.sub--first { margin-top: 0; }
+.txt { max-width: 66ch; margin-top: 16px; }
+.txt p + p, .txt ol { margin-top: 14px; }
+.txt ol { padding-left: 1.3em; display: grid; gap: 8px; }
+.txt--dark, .txt--dark p { color: var(--text-on-dark); }
+.txt a, .eval__table a, .plan__lead a, .rounds__lead a, .value__lead a, .lesson a, .goal__body a, .cycle a, .step__body a, .eval__lead a { color: inherit; font-weight: 600; text-decoration-thickness: 2px; text-underline-offset: 3px; text-decoration-color: var(--mint); }
+.txt__punch { font-size: 1.2rem; font-weight: 700; color: var(--mint-pale) !important; }
+
+/* Inhoud */
+.intro { padding-bottom: clamp(56px, 8vw, 110px); }
+.intro__text { max-width: 36ch; }
+.toc { margin-top: 40px; }
+.toc__label { color: var(--muted-on-dark); font-weight: 600; margin-bottom: 12px; }
+.toc ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
+.toc a { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 8px 16px 8px 8px; border-radius: 14px; background: rgba(255, 255, 255, .06); color: var(--white); text-decoration: none; font-weight: 500; transition: background .2s; }
+.toc a:hover { background: rgba(190, 255, 223, .16); }
+.toc a span { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--mint); color: var(--forest-deep); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* Spel-uitleg */
+.gamebox { margin-top: 32px; background: var(--white); border-radius: var(--radius-lg); padding: clamp(24px, 3vw, 36px); max-width: 980px; }
+.gamebox h3 { font-size: 1.25rem; font-weight: 700; color: var(--forest); margin-bottom: 16px; }
+.gamebox dl { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 32px; }
+.gamebox dt { font-weight: 700; color: var(--forest-deep); }
+.gamebox dd { margin: 4px 0 0; font-size: .95rem; color: #33443E; }
+@media (max-width: 640px) { .gamebox dl { grid-template-columns: 1fr; } }
+
+/* Tabellen in lichte en donkere secties */
+.team .eval__table, .kpi .eval__table { margin-top: 20px; }
+.strategy .eval__table, .advice .eval__table, .steer .eval__table { margin-top: 24px; }
+.eval__table table { min-width: 720px; }
+.row--me th, .row--me td { background: #DDF5EB; }
+.row--team th, .row--team td { background: #F4F8F6; }
+.strategy__grid--two { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 24px; }
+@media (max-width: 760px) { .strategy__grid--two { grid-template-columns: 1fr; } .row--me, .row--team { background: #DDF5EB !important; } }
+.strategy .txt { margin-top: 20px; }
+
+/* Plan */
+.plan__lead a { color: var(--mint-pale); }
+.kpi__wrap--low { margin-top: 40px; align-items: center; }
+.fold { margin-top: 24px; background: rgba(255, 255, 255, .5); border-radius: var(--radius-md); padding: 4px 18px 14px; }
+.fold summary { cursor: pointer; font-weight: 600; padding: 12px 0; min-height: 44px; color: var(--forest-deep); }
+.fold .route { margin-top: 6px; }
+.fold__note { font-size: .85rem; margin-top: 10px; }
+.rules--light > li { background: var(--white); color: var(--ink); }
+.rules--light > li::before { color: var(--emerald); }
+.rule9 { margin-top: 8px; max-width: 760px; background: var(--forest-deep); color: var(--text-on-dark); border-radius: var(--radius-md); padding: 22px 26px; display: grid; gap: 8px; }
+.rule9__n { font-family: var(--font-display); text-transform: uppercase; font-size: 1.6rem; color: var(--mint); line-height: 1; }
+.rule9__text { font-size: 1.15rem; font-weight: 600; color: var(--white); }
+.rule9 a { color: var(--mint-pale); font-weight: 600; }
+
+/* Meten */
+.cycle a { color: var(--forest); }
+
+/* Rondes */
+.step__ref { display: inline-block; margin-left: 4px; padding: 0 10px; border-radius: 99px; background: var(--mint); color: var(--forest-deep) !important; text-decoration: none !important; font-weight: 700; font-size: .85rem; white-space: nowrap; }
+.step { scroll-margin-top: 90px; }
+
+/* Evaluatie */
+.eval__lead p + p { margin-top: 12px; }
+.eval .goal__rounds { margin-top: 20px; }
+
+/* § 7 Bijsturing */
+.steer { background: var(--forest-deep); padding-block: var(--section); }
+.steer__table tbody th { width: 13%; white-space: nowrap; }
+.steer__table tr { scroll-margin-top: 90px; }
+.steer__table tr:target th, .steer__table tr:target td { background: #DDF5EB; }
+.keep { margin-top: 24px; max-width: 760px; border-left: 4px solid var(--mint); padding: 6px 0 6px 20px; }
+.keep h3 { font-size: 1.15rem; font-weight: 700; color: var(--mint-pale); margin-bottom: 6px; }
+.keep p { color: var(--text-on-dark); }
+.steer .doc-open { margin-left: 6px; }
+
+/* § 8 */
+.value .sub { margin-top: 32px; }
+.compare .sub, .lessons .sub { margin-bottom: 12px; }
+.lessons .lessons__list { margin-top: 24px; }
+.lesson a { color: var(--mint-pale); }
+
+/* § 9 */
+.weigh { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
+.weigh article { background: var(--forest-deep); border-radius: var(--radius-md); padding: 22px 24px; color: var(--text-on-dark); }
+.weigh__r { font-family: var(--font-display); text-transform: uppercase; font-size: 1.6rem; color: var(--mint); line-height: 1; margin-bottom: 10px; }
+@media (max-width: 860px) { .weigh { grid-template-columns: 1fr; } }
+.advice__list { margin-top: 24px; }
+.advice__list a { color: var(--mint-pale); }
+.advice__cost { color: #FDEFD3 !important; }
+.advice__cost strong { color: var(--mango); font-weight: 600; margin-right: 6px; }
+
+/* § 10 */
+.goal__body { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 24px; }
+.goal__h { color: var(--mint-pale); }
+.goal__body a { color: var(--mint-pale); }
+@media (max-width: 860px) { .goal__body { grid-template-columns: 1fr; } }
+
+/* § 11 */
+.evidence__n { font-size: .8rem; font-weight: 700; color: var(--mint); margin-bottom: 4px; }
+.evidence__shots { margin-top: 16px; }
+
+section[id] { scroll-margin-top: 64px; }
+@media print { .toc { display: none; } .fold { display: block; } }
