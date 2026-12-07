@@ -510,3 +510,22 @@ if (docview && typeof DOCS !== 'undefined') {
 /* ---------- Intro ---------- */
 if (!reduceMotion) requestAnimationFrame(() => document.body.classList.add('is-loaded'));
 else document.body.classList.add('is-loaded', 'no-motion');
+
+/* Hoofdmenu: markeer de paragraaf waar je bent */
+(() => {
+  const links = [...document.querySelectorAll('.nav__list a')];
+  const map = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));
+  const secs = [...map.keys()].map(id => document.getElementById(id)).filter(Boolean);
+  if (!('IntersectionObserver' in window) || !secs.length) return;
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      links.forEach(a => a.removeAttribute('aria-current'));
+      const a = map.get(e.target.id);
+      a.setAttribute('aria-current', 'true');
+      const ul = a.closest('ul');
+      if (ul.scrollWidth > ul.clientWidth) ul.scrollTo({ left: a.offsetLeft - 16, behavior: 'smooth' });
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  secs.forEach(s => io.observe(s));
+})();
