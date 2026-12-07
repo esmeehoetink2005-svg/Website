@@ -41,7 +41,7 @@ Concept voor Esmée. Niets hiervan staat online. Stijl: "kern voorop", geschreve
 | Feit | Bron | Opmerking |
 |---|---|---|
 | Acht ronden, drie speeldagen | Logboek § 1.1 | |
-| Ongeveer een uur per ronde | Esmée (antwoord 7-12) | In het logboek staat "ongeveer een half uur". Pas je dat daar ook aan? |
+| Ongeveer een uur per ronde | Esmée (antwoord 7-12) | De site is leidend. |
 
 ---
 
@@ -82,7 +82,7 @@ Concept voor Esmée. Niets hiervan staat online. Stijl: "kern voorop", geschreve
 |---|---|---|
 | Pool 5, Sipp, Thirstea, VOLT, twintig teams | Logboek § 1.1 | |
 | Taken CHRO, KPI loyaliteit | Logboek § 1.3 | |
-| Bewust voor HR gekozen omdat het nieuw was | Huidige site, bevestigd door Esmée (7-12) | Het logboek (§ 1.3) vertelt het anders. Pas je het logboek aan? |
+| Bewust voor HR gekozen omdat het nieuw was | Huidige site, bevestigd door Esmée (7-12) | De site is leidend. |
 | HR pas na productie en financiën | Logboek § 1.2 | |
 | Raakvlakken per functie | Huidige site | Namen blijven (akkoord Esmée, 7-12) |
 
@@ -135,7 +135,7 @@ Concept voor Esmée. Niets hiervan staat online. Stijl: "kern voorop", geschreve
 | 150.000 flesjes per procentpunt | Bijlage 1 | |
 | Onderbetaalde mensen / ongezonde ploegendienst | Bijlage 1; logboek § 2.2 | |
 | Tabel "Voor wie / beloofd" | Missie, visie en bijlage 1 (boodschap via product en arbeidsvoorwaarden) | **Controleer de middelste kolom.** De woorden zijn van mij, de inhoud komt uit het plan. Klopt dit voor jou? |
-| Value Proposition Canvas, pijn en pijnverzachter | Bijlage 5, § 3.1–3.2 | Osterwalder staat nog niet in de bronnenlijst. Ik voeg hem toe als je deze zin houdt. |
+| Value Proposition Canvas, pijn en pijnverzachter | Bijlage 5, § 3.1–3.2 | De zin blijft, omdat hij de waardepropositie met een model onderbouwt. Bronvermelding overgenomen uit de bronnenlijst van het CEO-dossier, in APA 7 zonder plaatsnaam, net als de andere boeken op de site. |
 
 **Zelfcontrole:** "De laagste prijs was nooit ons doel" vervangt "niet met de laagste prijs". Geen dubbele punt met onthulling. Beide dubbele punten in de tabeltitel en de inleiding zijn opsommend.
 
@@ -343,8 +343,8 @@ Elke ronde krijgt een vaste opbouw: **Situatie · Gekozen · Herkomst (label) ·
 | Feit | Bron | Opmerking |
 |---|---|---|
 | Alle cijfers per ronde | Logboek § 3–5; huidige site (gecontroleerd tegen bijlage 4) | Ongewijzigd |
-| R2 opleidingsbudget naar 9% | Huidige site; bewijs R4 ("van 9/9/9") | Niet in de lopende tekst van het logboek. Klopt het? |
-| R5 werkdruk 42% → 67% | Huidige site (resultatenexport) | **Vraag:** het logboek (§ 4.2, § 6.3) noemt "fabrieksbezetting van 37% naar 61%" en het bewijsblok noemt "bezettingsgraad machines van circa 23% naar 39%". Dit zijn drie verschillende cijfers. Ik gebruik op de site alleen werkdruk, zoals in de grafiek. Akkoord? |
+| R2 opleidingsbudget naar 9% | Huidige site; bewijs R4 ("van 9/9/9") | De site is leidend. |
+| R5 werkdruk 42% → 67% | Huidige site (resultatenexport) | De site is leidend. In de lopende tekst staat alleen de werkdruk, net als in de grafiek. Het bewijsblok met de bezettingsgraad van de machines blijft staan. |
 | R8 "fabriek draaide al een tijd te weinig" | Logboek § 5.2 | |
 
 **Zelfcontrole:** in 5.4 staat een dubbele punt ("Dat deed ik niet: onder financiële druk…"). Dat is een toelichting en geen onthulling, maar ik kan er twee zinnen van maken als je dat liever hebt. In 5.6 staat "steeg naar 67,6, maar mijn KPI zakte". Dat is een tegenstelling tussen twee feiten en niet de vorm "niet X, maar Y".
@@ -577,7 +577,7 @@ Elke ronde krijgt een vaste opbouw: **Situatie · Gekozen · Herkomst (label) ·
 >
 > **Bronnenlijst** *(huidige lijst, aangevuld met:)*
 > - Herzberg, F., Mausner, B., & Snyderman, B. B. (1959). *The motivation to work* (2e druk). John Wiley & Sons.
-> - Osterwalder, A., Pigneur, Y., Bernarda, G., & Smith, A. (2014). *Value proposition design*. Wiley. **[vraag aan Esmée: deze verwijzing staat niet volledig in je materiaal. Alleen "Osterwalder e.a., 2014" in het CEO-dossier. Neem je hem over uit Max' bronnenlijst, of laat ik de zin over het canvas in § 2.3 weg?]**
+> - Osterwalder, A., Pigneur, Y., Bernarda, G., & Smith, A. (2014). *Value proposition design: How to create products and services customers want*. Wiley.
 >
 > **Verantwoording AI-gebruik** *(ongewijzigd)*
 
@@ -597,12 +597,14 @@ Elke ronde krijgt een vaste opbouw: **Situatie · Gekozen · Herkomst (label) ·
 - **Klinkt het als mij?** Waar het kon, staat de ik-vorm met een concreet getal. De theoriestukken (§ 3.4 en § 8.1) zijn formeler, zoals je stijlgids vraagt.
 - **Niets verzonnen.** Elk feit staat in een tabel met bron. Ordeningen die van mij zijn (§ 2.3 middelste kolom, § 7.5 effect, § 9.3 "wat het kost") staan als controlepunt gemarkeerd.
 
+## Besloten op 7 december
+
+- De site is leidend. Waar het logboek afwijkt, blijft de site staan (uur per ronde, reden voor HR, opleidingsbudget in ronde 2, werkdruk in ronde 5).
+- Osterwalder blijft in § 2.3. De bronvermelding is overgenomen uit het CEO-dossier.
+
 ## Open vragen aan jou
 
-1. **§ 5.5 en § 8.3, werkdruk tegenover bezetting.** Op de site staan werkdruk 42% → 67%, in je logboek fabrieksbezetting 37% → 61% en in je bewijsblok bezettingsgraad 23% → 39%. Mag ik op de site alleen de werkdruk gebruiken?
-2. **§ 5.2, opleidingsbudget 9% in ronde 2.** Dit staat op de site maar niet in de lopende tekst van je logboek. Klopt het?
-3. **§ 2.3, tabel "Voor wie / wat we beloofden".** Klopt de formulering?
-4. **§ 7.5, effect.** Klopt de koppeling met ronde 7 en 8?
-5. **§ 11, Osterwalder.** Overnemen uit Max' bronnenlijst, of de zin weglaten?
-6. **Logboek.** Pas je daar ook "half uur" aan naar "uur" en de reden waarom je voor HR koos? Anders spreken site en logboek elkaar tegen voor je docent.
-7. **§ 11.** Mag "Alle cijfers op deze site zijn daarmee gecontroleerd" terug?
+1. **§ 2.3, tabel "Voor wie / wat we beloofden".** Klopt de formulering?
+2. **§ 7.5, effect.** Klopt de koppeling met ronde 7 en 8?
+3. **§ 9.3, "Wat het kost als je het niet doet".** Klopt de koppeling tussen elk cijfer en de aanbeveling?
+4. **§ 11.** Mag de zin "Alle cijfers op deze site zijn daarmee gecontroleerd" terug?
