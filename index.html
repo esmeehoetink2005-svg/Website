@@ -606,35 +606,6 @@ footer { padding-block: 40px calc(env(safe-area-inset-bottom, 0px) + 40px); }
 section[id], .draad, .chapter-mark { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + var(--nav-h) + 24px); }
 @media (max-width: 1300px) { .nav-meta { display: none; } .nav-links { gap: 20px; } }
 
-/* ---------- 1.1 het grotere doel ---------- */
-.goal { margin-top: clamp(56px, 8vw, 110px); background: var(--ink); color: var(--bone); padding: clamp(28px, 5vw, 64px); scroll-margin-top: calc(env(safe-area-inset-top, 0px) + var(--nav-h) + 24px); }
-.goal-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 80px); align-items: start; }
-.goal .kicker { color: var(--mist); }
-.goal-quote { margin: 0; font-family: var(--display); font-style: italic; font-size: clamp(26px, 2.8vw, 40px); line-height: 1.15; }
-.goal-quote mark { background: none; color: var(--brass); padding: 0; }
-.goal-src { margin-top: 14px; font-size: 13.5px; color: var(--mist); }
-.goal-intro { display: grid; gap: 14px; font-size: 15.5px; color: var(--mist); }
-.goal-intro p:first-child { color: var(--bone); font-size: clamp(17px, 1.5vw, 19px); }
-.goal-map { list-style: none; margin: clamp(36px, 5vw, 56px) 0 0; padding: 0; border-top: 1px solid var(--line-dark); }
-.goal-row { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.5fr) minmax(0, .8fr) minmax(0, .55fr); gap: 20px; padding: 22px 0; border-bottom: 1px solid var(--line-dark); align-items: start; scroll-margin-top: calc(env(safe-area-inset-top, 0px) + var(--nav-h) + 24px); }
-.goal-row .gk { display: grid; gap: 4px; }
-.goal-row .gk small { font-size: 12px; color: var(--brass); font-variant-numeric: tabular-nums; letter-spacing: .04em; }
-.goal-row .gk b { font-family: var(--display); font-style: italic; font-weight: 400; font-size: clamp(22px, 2vw, 28px); line-height: 1.1; }
-.goal-row .gw { font-size: 15px; color: var(--mist); }
-.goal-row .gw b { color: var(--bone); font-weight: 500; }
-.goal-row .gl { display: flex; flex-wrap: wrap; gap: 6px; align-content: start; }
-.goal-row .gl a { font-size: 13px; padding: 5px 11px; border: 1px solid var(--line-dark); border-radius: 999px; text-decoration: none; color: var(--bone); transition: background .3s, color .3s; white-space: nowrap; }
-.goal-row .gl a:hover { background: var(--bone); color: var(--ink); }
-.goal-row .gs { font-size: 13px; color: var(--mist); display: grid; gap: 6px; }
-.goal-row .gs .st { display: inline-flex; align-items: center; gap: 8px; color: var(--bone); }
-.goal-row .gs .st::before { content: ""; width: 9px; height: 9px; border-radius: 50%; border: 1px solid var(--brass); flex: none; }
-.goal-row .gs .st.done::before { background: var(--brass); }
-.goal-row .gs .st.part::before { background: linear-gradient(90deg, var(--brass) 50%, transparent 50%); }
-.goal-cols { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.5fr) minmax(0, .8fr) minmax(0, .55fr); gap: 20px; margin-top: clamp(36px, 5vw, 56px); font-size: 12.5px; color: var(--mist); }
-.goal-cols + .goal-map { margin-top: 10px; }
-.goal-foot { margin-top: 18px; font-size: 13.5px; color: var(--mist); max-width: 70ch; }
-.back-goal { display: inline-block; margin-top: 10px; font-size: 14px; color: var(--mist); }
-.back-goal a { color: var(--bone); text-decoration-color: var(--brass); text-underline-offset: 4px; }
 /* ---------- responsive ---------- */
 @media (max-width: 1100px) {
   .nav-links { display: none; }
@@ -816,12 +787,6 @@ table.codes mark { white-space: nowrap; font-weight: 500; }
   .route-path.toc li:nth-child(even) a { padding-left: 12px; }
 }
 @media (max-width: 600px) { .route-path.toc { grid-template-columns: minmax(0, 1fr); } .route-path.toc li a { padding-left: 0 !important; } }
-@media (max-width: 900px) {
-  .goal-head { grid-template-columns: minmax(0, 1fr); }
-  .goal-cols { display: none; }
-  .goal-row { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-  .goal-row .gs { grid-auto-flow: column; justify-content: start; gap: 14px; }
-}
 </style>
 </head>
 <body>
@@ -918,58 +883,10 @@ table.codes mark { white-space: nowrap; font-weight: 500; }
     <div class="ctx-body reveal">
       <p class="lede">Met zes studenten van onze HUB-groep onderzoeken we in ons afstudeeronderzoek de overgang van <b style="font-weight:500">productverkoop naar waardeverkoop</b>. Dat onderwerp is breed. Daarom interviewde ieder van ons een expert, en kiest ieder op basis van die interviews en literatuur een eigen, scherpe richting: een strategische koers.</p>
       <p>Ik sprak salestrainer Hans Goossens, legde zijn uitspraken naast de vijf andere interviews en toetste ze aan wetenschappelijke artikelen. Mijn koers is mijn inbreng voor het rondetafelgesprek en voor de keuze van het thema waarop we ons adviesmodel schrijven.</p>
-      <p>Op deze pagina neem ik je stap voor stap mee: waarom dit onderwerp nu speelt, hoe ik het heb onderzocht, wat de experts en de literatuur zeggen, en welke koers ik daaruit kies.</p>
+      <p>Op deze pagina neem ik je stap voor stap mee: welke ontwikkelingen in de markt dit onderwerp nu urgent maken, hoe ik het heb onderzocht, wat de experts en de literatuur zeggen, waar de kansen liggen en welke richting ik daaruit kies.</p>
     </div>
   </div>
 
-  <div class="goal" id="doel" aria-labelledby="goalTitle">
-    <div class="goal-head">
-      <div>
-        <span class="kicker">Het grotere doel van onderzoek</span>
-        <h3 class="h3" id="goalTitle" style="margin-bottom:22px">Waar dit onderzoek aan bijdraagt</h3>
-        <blockquote class="goal-quote">“Je bepaalt <mark>kansen in de markt</mark> en het <mark>duurzaam potentieel concurrentievoordeel</mark> van de organisatie door <mark>zelfstandig onderzoek</mark> te doen naar <mark>trends en ontwikkelingen</mark>. Je adviseert op basis hiervan over een <mark>commerciële richting</mark> voor de organisatie of afdeling.”</blockquote>
-        <p class="goal-src">Het overkoepelende doel van onderzoek in de opleiding. Alle beoordelingscriteria staan in dienst daarvan.</p>
-      </div>
-      <div class="goal-intro">
-        <p>Deze ISK is een eerste stap richting dat doel. Ik verken een ontwikkeling in de markt, toets wat experts en literatuur erover zeggen en kies een richting die we in ons adviesmodel uitwerken.</p>
-        <p>Het doel bestaat uit vijf onderdelen. Hieronder staat per onderdeel wat mijn onderzoek oplevert, waar je het op deze pagina vindt en hoe ver het is. Zo is elk criterium straks makkelijk aan het grotere doel te koppelen.</p>
-      </div>
-    </div>
-    <div class="goal-cols" aria-hidden="true"><span>Onderdeel van het doel</span><span>Wat mijn onderzoek oplevert</span><span>Waar op deze pagina</span><span>Stand van zaken</span></div>
-    <ol class="goal-map" aria-label="Koppeling tussen het grotere doel en dit onderzoek">
-      <li class="goal-row reveal" id="doel-onderzoek">
-        <div class="gk"><small>Onderdeel 1</small><b>Zelfstandig onderzoek doen</b></div>
-        <p class="gw">Een eigen <b>expertinterview</b> met Hans Goossens, een <b>vergelijking van zes interviews</b> uit de HUB-groep en <b>deskresearch</b> in peer-reviewed literatuur. Gecontroleerd met een member check en beoordeeld op de AAOCC-criteria.</p>
-        <div class="gl"><a href="#onderzoek">2 Methode</a><a href="#interview">3 Interview</a><a href="#bijlagen-overzicht">Bijlagen</a></div>
-        <div class="gs"><span class="st done">Gedaan in deze ISK</span></div>
-      </li>
-      <li class="goal-row reveal" id="doel-trends">
-        <div class="gk"><small>Onderdeel 2</small><b>Trends en ontwikkelingen</b></div>
-        <p class="gw">Producten lijken steeds meer op elkaar en klanten vergelijken online. Verkoopteams staan onder druk om <b>steeds meer korting</b> te geven en klantverlies is duur. Bedrijven weten dat waardeverkoop werkt, toch gebruikt maar 17% klantwaarde als basis voor de prijs.</p>
-        <div class="gl"><a href="#urgentie">1.3 Urgentie</a><a href="#focus">1.4 Focus</a></div>
-        <div class="gs"><span class="st done">Verkend</span><span>Uit de literatuur en de interviews</span></div>
-      </li>
-      <li class="goal-row reveal" id="doel-kansen">
-        <div class="gk"><small>Onderdeel 3</small><b>Kansen in de markt</b></div>
-        <p class="gw">De kans ligt waar klanten <b>waarde zoeken</b> en niet alleen op prijs kiezen: bij strategische aankopen en bij <b>bestaande klanten</b>, de goudberg van Hans. Bij hefboomproducten met veel alternatieven draait het vooral om prijs.</p>
-        <div class="gl"><a href="#vergelijking">4.3 Vergelijking</a><a href="#draad-2">5.4 Kraljic</a><a href="#draad-4">5.6 Klantbehoud</a></div>
-        <div class="gs"><span class="st part">Voorlopig</span><span>Toetsen in het rondetafelgesprek</span></div>
-      </li>
-      <li class="goal-row reveal" id="doel-voordeel">
-        <div class="gk"><small>Onderdeel 4</small><b>Duurzaam potentieel concurrentievoordeel</b></div>
-        <p class="gw">Een training of gesprekstechniek kan een concurrent ook inkopen. Waardeverkoop die in de organisatie is <b>verankerd</b>, in gedeelde afspraken, begeleiding en vaste metingen, is lastiger na te doen en blijft als mensen wisselen.</p>
-        <div class="gl"><a href="#ladder">4.7 Ladder</a><a href="#concurrentievoordeel">6.2 Concurrentievoordeel</a></div>
-        <div class="gs"><span class="st part">Voorlopig</span><span>Eigen redenering, nog te toetsen</span></div>
-      </li>
-      <li class="goal-row reveal" id="doel-advies">
-        <div class="gk"><small>Onderdeel 5</small><b>Advies over een commerciële richting</b></div>
-        <p class="gw">Mijn koers: <b>van weten naar doen</b>, door waardeverkoop in drie stappen te verankeren in de organisatie. Dat is mijn inbreng voor het rondetafelgesprek en voor de keuze van het thema van ons adviesmodel.</p>
-        <div class="gl"><a href="#koers">6.2 Koers</a><a href="#rondetafel">6.5 Rondetafel</a></div>
-        <div class="gs"><span class="st part">Richting gekozen</span><span>Uitwerking volgt in het adviesmodel</span></div>
-      </li>
-    </ol>
-    <p class="goal-foot">“Voorlopig” betekent: onderbouwd met interviews en literatuur, maar nog niet getoetst in het rondetafelgesprek. Het advies zelf schrijven we als HUB-groep in het adviesmodel.</p>
-  </div>
   <span class="kicker" style="margin-top:clamp(48px,7vw,88px);margin-bottom:0">Inhoud · de nummering volgt het ISK-document</span>
   <ol class="route-path toc reveal" aria-label="Inhoud">
     <li><a href="#hoofdstuk-1"><span class="no">1</span><b>Inleiding</b><span class="subs">1.1 – 1.4</span><span>Over dit document, aanleiding, urgentie en focus</span></a></li>
@@ -1079,30 +996,30 @@ table.codes mark { white-space: nowrap; font-weight: 500; }
         <span class="kicker"><b class="num">1.3</b>Urgentie</span>
         <h2 class="h2" id="urgTitle">Waarom juist nu?</h2>
       </div>
-      <p class="lede" style="color:var(--mist)">Waardeverkoop klinkt logisch. Toch is het juist nu dringend, om vier redenen die elkaar versterken.</p>
+      <p class="lede" style="color:var(--mist)">Waardeverkoop klinkt logisch. Toch is het juist nu dringend, door vier ontwikkelingen in de B2B-markt die elkaar versterken.</p>
     </div>
 
     <ol class="reasons">
       <li class="reason reveal">
-        <div class="top"><span class="no">Reden 1</span></div>
+        <div class="top"><span class="no">Ontwikkeling 1</span></div>
         <h3>Producten lijken steeds meer op elkaar</h3>
         <p>Klanten vergelijken producten en prijzen tegenwoordig makkelijk online. Als producten op elkaar lijken en klanten veel macht hebben, bepalen bedrijven hun prijs vaak op basis van hun kosten of de prijs van de concurrent (Töytäri et al., 2015, p. 53).</p>
         <p class="so"><span>Gevolg</span>Bedrijven verdienen minder dan ze willen.</p>
       </li>
       <li class="reason reveal">
-        <div class="top"><span class="no">Reden 2</span></div>
+        <div class="top"><span class="no">Ontwikkeling 2</span></div>
         <h3>Verkopers geven steeds meer korting</h3>
         <p>In B2B-markten met veel concurrentie staan verkoopteams onder druk om steeds meer korting te geven, om klanten te houden of binnen te halen (Colias et al., 2021).</p>
         <p class="so"><span>Gevolg</span>Korting lijkt een snelle oplossing, maar het kost het bedrijf geld.</p>
       </li>
       <li class="reason reveal">
-        <div class="top"><span class="no">Reden 3</span><span class="big">5–25×</span></div>
+        <div class="top"><span class="no">Ontwikkeling 3</span><span class="big">5–25×</span></div>
         <h3>Klanten kwijtraken is duur</h3>
         <p>Een nieuwe klant binnenhalen kost, afhankelijk van het onderzoek en de branche, vijf tot vijfentwintig keer zoveel als een bestaande klant behouden (Gallo, 2014).</p>
         <p class="so"><span>Gevolg</span>Wie alleen op prijs concurreert, verliest klanten zodra een ander goedkoper is.</p>
       </li>
       <li class="reason reveal">
-        <div class="top"><span class="no">Reden 4</span><span class="big">17%</span></div>
+        <div class="top"><span class="no">Ontwikkeling 4</span><span class="big">17%</span></div>
         <h3>Bedrijven weten het, maar doen het niet</h3>
         <p>Gemiddeld gebruikt maar 17% van de bedrijven de waarde voor de klant als basis voor hun prijs (Hinterhuber, 2008, zoals geciteerd in Töytäri et al., 2015, p. 53). Hans ziet hetzelfde in zijn trainingen: bedrijven zeggen dat ze op waarde verkopen, maar als verkopers oefenen, doet bijna niemand het.</p>
         <figure class="fig">
@@ -1116,10 +1033,10 @@ table.codes mark { white-space: nowrap; font-weight: 500; }
     <div class="spiral reveal">
       <span class="kicker">Samen vormen ze een prijsspiraal</span>
       <ol>
-        <li>Producten lijken op elkaar<small>reden 1</small></li>
-        <li>De klant vergelijkt op prijs<small>reden 1</small></li>
-        <li>De verkoper geeft korting<small>reden 2</small></li>
-        <li>Minder winst, en de klant vertrekt naar wie goedkoper is<small>reden 2 en 3</small></li>
+        <li>Producten lijken op elkaar<small>ontwikkeling 1</small></li>
+        <li>De klant vergelijkt op prijs<small>ontwikkeling 1</small></li>
+        <li>De verkoper geeft korting<small>ontwikkeling 2</small></li>
+        <li>Minder winst, en de klant vertrekt naar wie goedkoper is<small>ontwikkeling 2 en 3</small></li>
       </ol>
     </div>
 
@@ -1576,7 +1493,7 @@ table.codes mark { white-space: nowrap; font-weight: 500; }
         <div class="photo reveal" style="height:clamp(200px,24vw,300px)" data-speed="0.08">
           <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1600&q=80" alt="Laptop en papieren met grafieken op een bureau" loading="lazy">
         </div>
-        <p class="concl"><b>Conclusie.</b> Waarde laten zien is de beste manier om prijsdruk te weerstaan, maar geen garantie. Organisaties moeten bepalen bij welke klanten en aankopen waardeverkoop past.</p>
+        <p class="concl"><b>Conclusie.</b> Waarde laten zien is de beste manier om prijsdruk te weerstaan, maar geen garantie. Organisaties moeten bepalen bij welke klanten en aankopen waardeverkoop past. De kans ligt bij strategische aankopen: daar zoekt de klant samenwerking en weegt waarde zwaarder dan prijs.</p>
       </article>
 
       <article class="draad" id="draad-3">
@@ -1643,7 +1560,7 @@ table.codes mark { white-space: nowrap; font-weight: 500; }
           <p class="nps-f">NPS = % promotors − % criticasters</p>
           <p style="margin-top:10px;font-size:14px;color:var(--mist)">Hans gebruikt het cijfer niet als eindpunt maar als begin van een gesprek: wat is er nodig om een punt hoger te komen?</p>
         </div>
-        <p class="concl"><b>Conclusie.</b> Waarde zichtbaar houden is essentieel voor klantbehoud, maar vraagt een haalbare aanpak. Eén cijfer vertelt niet het hele verhaal.</p>
+        <p class="concl"><b>Conclusie.</b> Waarde zichtbaar houden is essentieel voor klantbehoud, maar vraagt een haalbare aanpak. Eén cijfer vertelt niet het hele verhaal. Hier ligt ook een kans: bestaande klanten behouden is goedkoper dan nieuwe winnen, en een klant die de waarde blijft zien, wordt ambassadeur.</p>
       </article>
     </div>
   </div>
@@ -1659,7 +1576,7 @@ table.codes mark { white-space: nowrap; font-weight: 500; }
     <div class="in">
       <span class="kicker" style="color:var(--bone);opacity:.9"><b class="num">6.2</b>Mijn strategische koers</span>
       <h2 id="koersTitle">Van weten naar doen.</h2>
-      <p>Door waardeverkoop te verankeren in de organisatie. Ik richt me op B2B-organisaties die zeggen op waarde te verkopen, maar waar het afhangt van individuele verkopers.</p>
+      <p>Door waardeverkoop te verankeren in de organisatie. Ik richt me op B2B-organisaties die zeggen op waarde te verkopen, maar waar het afhangt van individuele verkopers. Zo concurreren ze op waarde in plaats van op prijs.</p>
     </div>
   </div>
   <div class="panel panel-pad">
@@ -1695,9 +1612,8 @@ table.codes mark { white-space: nowrap; font-weight: 500; }
     <p class="koers-note">Beloning neem ik bewust niet op als stap. De experts zijn het er niet over eens: Rob kiest voor collectieve beloning, Ronald koppelt provisie aan korting en bij Pim is de bonus één onderdeel van de beoordeling. Die vraag breng ik in bij het rondetafelgesprek.</p>
     <div class="advantage" id="concurrentievoordeel">
       <span class="kicker">Duurzaam concurrentievoordeel</span>
-      <p>Klanten vergelijken producten en prijzen makkelijk online, en verkoopteams staan onder druk om steeds meer korting te geven (reden 1 en 2 bij de <a class="xref" href="#urgentie">urgentie</a>). Wie daar alleen een training of een gesprekstechniek tegenover zet, heeft weinig voorsprong. Een concurrent kan dezelfde training inkopen en dezelfde SPIN-vragen leren.</p>
+      <p>Klanten vergelijken producten en prijzen makkelijk online, en verkoopteams staan onder druk om steeds meer korting te geven (ontwikkeling 1 en 2 bij de <a class="xref" href="#urgentie">urgentie</a>). Wie daar alleen een training of een gesprekstechniek tegenover zet, heeft weinig voorsprong. Een concurrent kan dezelfde training inkopen en dezelfde SPIN-vragen leren.</p>
       <p>Een in de organisatie verankerd waardevermogen is lastiger na te doen. Het zit in gedeelde afspraken over de eigen waarde, in begeleiding na de training en in vaste metingen bij de klant, en dat bouw je in jaren op. Töytäri en Rajala (2015) beschrijven waardeverkoop als een organisatorische capability. Dat zo’n capability moeilijk te kopiëren is en daardoor een duurzaam voordeel geeft, is mijn eigen redenering. Ik wil in het rondetafelgesprek toetsen of de experts dat herkennen.</p>
-      <span class="back-goal">Dit is onderdeel 4 van <a href="#doel-voordeel">het grotere doel van onderzoek</a> (1.1).</span>
     </div>
   </div>
 </section>
