@@ -585,6 +585,7 @@ footer { padding-block: 40px calc(env(safe-area-inset-bottom, 0px) + 40px); }
 .panel .num, .koers-hero .num { color: var(--brass); }
 .chapter-mark { padding-top: clamp(64px, 9vw, 120px); display: flex; align-items: baseline; gap: clamp(16px, 2.4vw, 32px); }
 .chapter-mark .cn { font-family: var(--display); font-style: italic; font-size: clamp(64px, 8vw, 120px); line-height: .8; color: var(--paper-ink); font-variant-numeric: tabular-nums; }
+.chapter-mark:not(:has(.cn)) .ct { padding-left: 0; }
 .chapter-mark .ct { flex: 1; min-width: 0; display: grid; gap: 4px; border-top: 1px solid var(--paper-ink); padding-top: 12px; }
 .chapter-mark .ct small { font-size: 12.5px; color: var(--paper-mute); letter-spacing: .04em; }
 .chapter-mark .ct b { font-weight: 400; font-size: clamp(18px, 1.8vw, 24px); }
@@ -592,7 +593,7 @@ footer { padding-block: 40px calc(env(safe-area-inset-bottom, 0px) + 40px); }
 .chapter-mark + .wrap:not(.section) { margin-top: clamp(28px, 4vw, 48px); }
 .chapter-mark + .section-tight { margin-top: 0; padding-top: clamp(28px, 4vw, 48px); }
 .nav-links .nn, .sheet .nn { font-size: 11px; color: var(--brass); margin-right: 6px; font-variant-numeric: tabular-nums; vertical-align: 1px; }
-.sheet .nn { font-family: var(--body); font-style: normal; font-size: 14px; margin-right: 14px; vertical-align: 12px; }
+.sheet .nn { font-family: var(--body); font-style: normal; font-size: 14px; margin-right: 14px; vertical-align: 12px; display: inline-block; min-width: 10px; }
 .nav-now { display: none; font-size: 13px; color: var(--mist); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 1; text-align: right; }
 .nav-now b { color: var(--brass); font-weight: 500; margin-right: 6px; }
 .route-path.toc { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -709,7 +710,7 @@ section[id], .draad, .chapter-mark { scroll-margin-top: calc(env(safe-area-inset
       <li><a href="#hoofdstuk-5" data-ch="5"><span class="nn">5</span>Deskresearch</a></li>
       <li><a href="#hoofdstuk-6" data-ch="6"><span class="nn">6</span>Koers</a></li>
       <li><a href="#hoofdstuk-7" data-ch="7"><span class="nn">7</span>Video</a></li>
-      <li><a href="#bronnenlijst" data-ch="B"><span class="nn">B</span>Bronnen</a></li>
+      <li><a href="#bronnenlijst" data-ch="B"><span class="nn"></span>Bronnen</a></li>
     </ul>
   </nav>
   <span class="nav-meta">HAN · Sales · 2026–2027</span>
@@ -726,7 +727,7 @@ section[id], .draad, .chapter-mark { scroll-margin-top: calc(env(safe-area-inset
     <li><a href="#hoofdstuk-5"><span class="nn">5</span>Deskresearch</a></li>
     <li><a href="#hoofdstuk-6"><span class="nn">6</span>Koers</a></li>
     <li><a href="#hoofdstuk-7"><span class="nn">7</span>Video</a></li>
-    <li><a href="#bronnenlijst"><span class="nn">B</span>Bronnen</a></li>
+    <li><a href="#bronnenlijst"><span class="nn"></span>Bronnen</a></li>
   </ol>
 </div>
 
@@ -791,7 +792,7 @@ section[id], .draad, .chapter-mark { scroll-margin-top: calc(env(safe-area-inset
     <li><a href="#hoofdstuk-5"><span class="no">5</span><b>Deskresearch</b><span class="subs">5.1 – 5.6</span><span>Wat de literatuur bevestigt en nuanceert</span></a></li>
     <li><a href="#hoofdstuk-6"><span class="no">6</span><b>Conclusie en strategische koers</b><span class="subs">6.1 – 6.5</span><span>Van weten naar doen</span></a></li>
     <li><a href="#hoofdstuk-7"><span class="no">7</span><b>Videoselfie</b><span class="subs">7.1 – 7.5</span><span>Opbouw en script van de video</span></a></li>
-    <li><a href="#bronnenlijst"><span class="no">B</span><b>Bronnenlijst</b><span class="subs">APA 7</span><span>Alle bronnen in APA</span></a></li>
+    <li><a href="#bronnenlijst"><span class="no">—</span><b>Bronnenlijst</b><span class="subs">APA 7</span><span>Alle bronnen in APA</span></a></li>
   </ol>
 </section>
 
@@ -1525,7 +1526,7 @@ section[id], .draad, .chapter-mark { scroll-margin-top: calc(env(safe-area-inset
 </section>
 
 <!-- ================= BRONNEN ================= -->
-<div class="chapter-mark wrap" id="bronnenlijst" data-ch="B"><span class="cn" aria-hidden="true">B</span><span class="ct"><small>Achterin</small><b>Bronnenlijst</b></span></div>
+<div class="chapter-mark wrap" id="bronnenlijst" data-ch="B"><span class="ct"><small>Achterin</small><b>Bronnenlijst</b></span></div>
 <section class="section wrap on-paper" id="bronnen" aria-labelledby="brTitle">
   <div class="refs-grid">
   <div class="measure" style="max-width:860px">
@@ -1761,7 +1762,7 @@ section[id], .draad, .chapter-mark { scroll-margin-top: calc(env(safe-area-inset
         if (!en.target.classList.contains("draad")) {
           var ch = chOf(en.target);
           links.forEach(function (a) { a.classList.toggle("active", a.dataset.ch === ch); });
-          if (navNow) navNow.innerHTML = ch === null ? "" : "<b>" + ch + "</b>" + (chTitles[ch] || "");
+          if (navNow) navNow.innerHTML = ch === null ? "" : (/^[0-9]+$/.test(ch) ? "<b>" + ch + "</b>" : "") + (chTitles[ch] || "");
         }
         dLinks.forEach(function (a) { a.classList.toggle("active", a.getAttribute("href") === "#" + id); });
       });
