@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verbeteroverzicht Dubbelgoed-portfolio</title>
+<style>
+@font-face{font-family:'Anton';src:url(FONT_ANTON) format('woff2');font-display:swap}
+@font-face{font-family:'Poppins';font-weight:400;src:url(FONT_P400) format('woff2');font-display:swap}
+@font-face{font-family:'Poppins';font-weight:600;src:url(FONT_P600) format('woff2');font-display:swap}
+:root{--forest:#074235;--deep:#04291F;--emerald:#0D6B57;--mint:#4FCAA0;--pale:#BEFFDF;--mango:#F2B33D;--orange:#EE7D3B;--text:#E9F5EF;--muted:#A9CFC0;--line:rgba(190,255,223,.16);--card:rgba(255,255,255,.04)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--deep);color:var(--text);font:400 1rem/1.65 'Poppins',system-ui,sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+header{background:var(--forest);padding:64px 0 48px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--mint);font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:.8rem;margin:0 0 12px}
+h1,h2{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:1.05;margin:0}
+h1{font-size:clamp(2.4rem,7vw,4.4rem);color:var(--pale)}
+h2{font-size:clamp(1.5rem,3.6vw,2.1rem);color:var(--pale)}
+.lead{max-width:62ch;color:var(--muted);margin:16px 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.tag{display:inline-block;font-size:.72rem;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.t-doc{background:var(--mango);color:#2a1d00}
+.t-lez{background:var(--mint);color:#03261b}
+.t-ik{background:transparent;color:var(--pale);border:1px solid var(--pale)}
+.toc{margin:40px 0 8px;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;padding:0;list-style:none;counter-reset:c}
+.toc a{display:block;padding:10px 14px;border:1px solid var(--line);border-radius:14px;color:var(--text);text-decoration:none;font-size:.9rem;background:var(--card)}
+.toc a:hover{border-color:var(--mint)}
+.toc span{color:var(--mint);font-weight:600;margin-right:8px}
+section{padding:40px 0;border-bottom:1px solid var(--line)}
+.head{display:flex;align-items:baseline;gap:14px;margin-bottom:12px}
+.num{font-family:'Anton',Impact,sans-serif;color:var(--mint);font-size:1.4rem}
+.what{color:var(--muted);margin:0 0 18px;max-width:70ch}
+ul.points{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+ul.points li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:start}
+ul.points li .tag{margin-top:3px}
+ul.points li p{margin:0}
+.open{background:rgba(242,179,61,.08);border:1px solid rgba(242,179,61,.4);border-radius:20px;padding:24px;margin:40px 0}
+.open h2{color:var(--mango);margin-bottom:12px}
+.open ul{margin:0;padding-left:20px}
+.open li{margin:6px 0}
+footer{padding:32px 0 56px;color:var(--muted);font-size:.85rem}
+@media (max-width:560px){ul.points li{grid-template-columns:1fr}}
+@media print{body{background:#fff;color:#111}header{background:#fff}h1,h2,.num{color:#074235}.what,.lead,footer{color:#333}ul.points li{background:#fff;border-color:#ccc;break-inside:avoid}.toc a{color:#111;background:#fff}section{border-color:#ddd}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<p class="eyebrow">Dubbelgoed · T-Challenge · Esmée Hoetink, CHRO</p>
+<h1>Verbeteroverzicht portfolio-website</h1>
+<p class="lead">Per hoofdstuk van de website staat hieronder wat erin staat en welke verbeterpunten uit de feedback ik heb verwerkt. Onderaan staan de punten die nog open staan.</p>
+<div class="legend"><span class="tag t-doc">Feedback docent</span><span class="tag t-lez">Feedback tweede lezer</span><span class="tag t-ik">Eigen controle</span></div>
+<nav><ul class="toc" id="toc"></ul></nav>
+</div></header>
+<main class="wrap">
+
+<section data-t="Opening en strategie"><div class="head"><span class="num"></span><h2>Opening en strategie</h2></div>
+<p class="what">De introductie van Dubbelgoed, mijn rol als CHRO en de missie, visie en HR-koers van het team.</p>
+<ul class="points">
+<li><span class="tag t-ik">Eigen controle</span><p>Alle cijfers in de opening zijn nagelopen tegen de resultatenexport.</p></li>
+</ul></section>
+
+<section data-t="Hoe we als team werkten"><div class="head"><span class="num"></span><h2>Hoe we als team werkten</h2></div>
+<p class="what">Waarom ik voor HR koos, de zes rollen in het directieteam, onze vaste cyclus per ronde en het besluitenlogboek.</p>
+<ul class="points">
+<li><span class="tag t-doc">Feedback docent</span><p>Context en aanleiding toegevoegd: ik koos HR omdat ik me daar nog niet eerder in had verdiept, dus de rol was een verrijking.</p></li>
+<li><span class="tag t-doc">Feedback docent</span><p>De overige rollen zijn uitgelegd, met waar mijn werk raakte aan dat van de anderen. Ook dat ik Raphaël hielp met de biedingen.</p></li>
+<li><span class="tag t-doc">Feedback docent</span><p>De werkwijze van het team staat erin als cyclus: plan, uitvoeren, controleren, bijsturen. Bij elke stap staat de bron.</p></li>
+<li><span class="tag t-doc">Feedback docent</span><p>Bewijs van overleg: het besluitenlogboek als tabel, met een knop om het hele logboek te openen.</p></li>
+</ul></section>
+
+<section data-t="Ons plan vooraf"><div class="head"><span class="num"></span><h2>Ons plan vooraf</h2></div>
+<p class="what">Het plan van vóór ronde 1: de KPI-route uit het strategiedocument, mijn CHRO-opdracht en de tien spelregels.</p>
+<ul class="points">
+<li><span class="tag t-lez">Feedback tweede lezer</span><p>Nieuw blok met de KPI-route (loyaliteit 7,0 / 8,0 / 8,5 / 9,0) en alle tien spelregels letterlijk overgenomen.</p></li>
+<li><span class="tag t-lez">Feedback tweede lezer</span><p>Spelregel 9 is uitgelicht, met uitleg wat er in ronde 4 gebeurde.</p></li>
+<li><span class="tag t-lez">Feedback tweede lezer</span><p>Aanbeveling 6 (personeelsbudget als capaciteitsbudget) is uitgelegd, met het CEO-dossier en het strategiedocument als bron.</p></li>
+<li><span class="tag t-ik">Eigen controle</span><p>Knop toegevoegd om het strategiedocument zelf te openen.</p></li>
+</ul></section>
+
+<section data-t="Doelen en KPI's"><div class="head"><span class="num"></span><h2>Doelen en KPI's</h2></div>
+<p class="what">De acht KPI's met hun weging en mijn eigen doelen als CHRO.</p>
+<ul class="points">
+<li><span class="tag t-lez">Feedback tweede lezer</span><p>Elk doel heeft een meetbare streefwaarde, met een label of die vooraf of achteraf is geformuleerd: loyaliteit 7,0 tot 9,0 (vooraf), verzuim 8% of lager (vooraf), werkdruk tussen 60% en 98% (98% vooraf, 60% achteraf), personeelskosten 15% van de omzet of lager (achteraf), medewerkerskwaliteit 95 of hoger (achteraf).</p></li>
+<li><span class="tag t-lez">Feedback tweede lezer</span><p>Vijfde doel toegevoegd: de totaalscore van 7,5 naar 9,3, met de bijstelling na ronde 1.</p></li>
+</ul></section>
+
+<section data-t="Acht ronden"><div class="head"><span class="num"></span><h2>Acht ronden</h2></div>
+<p class="what">Per ronde de bron, wat ik koos, het resultaat en hoe ik bijstelde. Met een grafiek, een tabel met alle cijfers en bewijs per ronde.</p>
+<ul class="points">
+<li><span class="tag t-doc">Feedback docent</span><p>Per ronde een uitklapbaar blok "Bewijs" met citaten uit het besluitenlogboek en het BG-document, cijfers uit de export en screenshots. Zo is te zien wat het effect van mijn beslissingen was.</p></li>
+<li><span class="tag t-lez">Feedback tweede lezer</span><p>Grafiek en tabel tonen nu ook werkdruk, personeelskosten als % van de omzet en medewerkerskwaliteit.</p></li>
+<li><span class="tag t-lez">Feedback tweede lezer</span><p>Ronde 3 legt uit waarom mijn KPI steeg terwijl de loyaliteit daalde.</p></li>
+<li><span class="tag t-lez">Feedback tweede lezer</span><p>Ronde 3 en 7 eindigen met de concrete actie voor de volgende ronde. Bij ronde 8 heet het kopje "Eindresultaat".</p></li>
+<li><span class="tag t-lez">Feedback tweede lezer</span><p>Ronde 5 noemt de afwijking van het plan (opleidingsbudget van 9/7/5 naar 5/5/5%) met de reden: de medewerkerskwaliteit stond al rond de 100.</p></li>
+<li><span class="tag t-ik">Eigen controle</span><p>De bezetting 37% naar 61% is vervangen door werkdruk 42% naar 67%, zoals in de export staat.</p></li>
+<li><span class="tag t-ik">Eigen controle</span><p>De bronnen bij het bewijs zijn klikbaar en openen het document op de site.</p></li>
+</ul></section>
+
+<section data-t="Eindevaluatie"><div class="head"><span class="num"></span><h2>Eindevaluatie op mijn KPI's</h2></div>
+<p class="what">Per doel de streefwaarde, het resultaat na ronde 8, het gemiddelde over de ronden, of het gehaald is en een verklaring.</p>
+<ul class="points">
+<li><span class="tag t-lez">Feedback tweede lezer</span><p>Nieuw hoofdstuk. Gemiddelden over de ronden: KPI 5,48, verzuim 4,8%, werkdruk 71%, personeelskosten 13,9% van de omzet.</p></li>
+</ul></section>
+
+<section data-t="Wat ik meeneem en vergelijking"><div class="head"><span class="num"></span><h2>Wat ik meeneem en vergelijking</h2></div>
+<p class="what">Mijn lessen en de vergelijking tussen ronde 4 en ronde 8: dezelfde ingreep, zes keer minder schade.</p>
+<ul class="points">
+<li><span class="tag t-ik">Eigen controle</span><p>Cijfers van beide ronden gecontroleerd tegen de export.</p></li>
+</ul></section>
+
+<section data-t="Waarde voor stakeholders"><div class="head"><span class="num"></span><h2>Waarde voor stakeholders</h2></div>
+<p class="what">Wat mijn keuzes betekenden voor medewerkers, het team, klanten en de omgeving.</p>
+<ul class="points">
+<li><span class="tag t-lez">Feedback tweede lezer</span><p>Freeman (1984/2010), Mendelow (1981) en Elkington (1997) staan in de tekst volgens APA 7.</p></li>
+<li><span class="tag t-lez">Feedback tweede lezer</span><p>De zin over verzuim en opschalen noemt nu de verdubbelde omzet: van € 6,12 naar € 12,22 miljoen.</p></li>
+</ul></section>
+
+<section data-t="Aanbevelingen en leerdoel"><div class="head"><span class="num"></span><h2>Aanbevelingen en leerdoel</h2></div>
+<p class="what">Drie aanbevelingen voor een volgende keer en een terugblik op mijn leerdoel.</p>
+<ul class="points">
+<li><span class="tag t-ik">Eigen controle</span><p>Teksten afgestemd op mijn logboek.</p></li>
+</ul></section>
+
+<section data-t="Bewijsstukken"><div class="head"><span class="num"></span><h2>Bewijsstukken</h2></div>
+<p class="what">Alle documenten bij elkaar, met per document wat het bewijst.</p>
+<ul class="points">
+<li><span class="tag t-doc">Feedback docent</span><p>Nieuw hoofdstuk. Elk document is op de site te openen: mijn logboek, het strategiedocument, het BG-document, het besluitenlogboek, het CEO-dossier, de evaluatiepresentatie en de KPI-scores en kerncijfers uit de export. Plus mijn screenshots.</p></li>
+<li><span class="tag t-ik">Eigen controle</span><p>Studentnummers zijn uit de documenten gehaald.</p></li>
+</ul></section>
+
+<section data-t="Bronnen en AI-verantwoording"><div class="head"><span class="num"></span><h2>Bronnen en AI-verantwoording</h2></div>
+<p class="what">De bronnenlijst in APA 7 en hoe ik AI heb gebruikt.</p>
+<ul class="points">
+<li><span class="tag t-doc">Feedback docent</span><p>Bronnenlijst toegevoegd. Het BG-document (Van den Brink et al., 2026) staat er ook in.</p></li>
+<li><span class="tag t-lez">Feedback tweede lezer</span><p>De bronnenlijst volgt mijn logboek v7, met Freeman 2010 (Cambridge University Press), Mendelow 1981, Vulling en Anthropic.</p></li>
+<li><span class="tag t-doc">Feedback docent</span><p>De AI-verantwoording zegt dat de website gemaakt is met Claude. De inhoud komt uit mijn eigen logboek; Claude bouwde het ontwerp en de code en zette mijn teksten om naar de site.</p></li>
+</ul></section>
+
+<div class="open">
+<h2>Nog open</h2>
+<ul>
+<li><strong>Mendelow:</strong> op de site staat 1981, de tweede lezer schreef 1991. Het jaartal moet ik nog controleren.</li>
+<li><strong>Medewerkerskwaliteit:</strong> alleen ronde 3 en 6 zijn bekend. De andere ronden vul ik aan met mijn screenshots.</li>
+<li><strong>Logboek v7:</strong> drie punten aanpassen zodat het logboek gelijk is aan de site: de reden voor HR, "een half uur" wordt ongeveer een uur, en "37% naar 61%" wordt werkdruk 42% naar 67%.</li>
+<li><strong>Eindpositie:</strong> nagaan of "één na laatste" in de pool of landelijk was.</li>
+</ul>
+</div>
+</main>
+<footer><div class="wrap">Esmée Hoetink · CHRO Dubbelgoed · T-Challenge 2026</div></footer>
+<script>
+const toc=document.getElementById('toc');
+document.querySelectorAll('section[data-t]').forEach((s,i)=>{const n=String(i+1).padStart(2,'0');s.id='h'+(i+1);s.querySelector('.num').textContent=n;
+const li=document.createElement('li');li.innerHTML='<a href="#h'+(i+1)+'"><span>'+n+'</span>'+s.dataset.t+'</a>';toc.appendChild(li);});
+</script>
+</body>
+</html>
