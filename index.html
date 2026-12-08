@@ -521,7 +521,7 @@ footer { padding-block: 40px calc(env(safe-area-inset-bottom, 0px) + 40px); }
 .ctx-body { display: grid; gap: 18px; }
 .ctx-body p { max-width: 62ch; }
 .ctx-body p + p { color: var(--paper-mute); }
-.route-path { list-style: none; margin: clamp(48px, 7vw, 88px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--line-paper); counter-reset: rp; }
+.route-path { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--line-paper); counter-reset: rp; }
 .route-path li { border-right: 1px solid var(--line-paper); }
 .route-path li:last-child { border-right: 0; }
 .route-path a { display: grid; gap: 8px; padding: 22px 20px 6px 0; text-decoration: none; height: 100%; transition: background .4s; }
@@ -579,6 +579,31 @@ footer { padding-block: 40px calc(env(safe-area-inset-bottom, 0px) + 40px); }
 .out li { font-size: 13.5px; padding: 6px 14px; border: 1px dashed var(--line-paper); border-radius: 999px; color: var(--paper-mute); text-decoration: line-through; text-decoration-color: rgba(94, 97, 82, .5); }
 .bridge { margin-top: 26px; font-size: 15px; color: var(--paper-mute); }
 .bridge a { color: var(--paper-ink); text-underline-offset: 4px; text-decoration-color: var(--brass); }
+
+/* ---------- numbering: chapter marks, numbered labels, contents ---------- */
+.num { font-weight: 500; color: var(--paper-ink); font-variant-numeric: tabular-nums; margin-right: 10px; letter-spacing: .02em; }
+.panel .num, .koers-hero .num { color: var(--brass); }
+.chapter-mark { padding-top: clamp(64px, 9vw, 120px); display: flex; align-items: baseline; gap: clamp(16px, 2.4vw, 32px); }
+.chapter-mark .cn { font-family: var(--display); font-style: italic; font-size: clamp(64px, 8vw, 120px); line-height: .8; color: var(--paper-ink); font-variant-numeric: tabular-nums; }
+.chapter-mark .ct { flex: 1; min-width: 0; display: grid; gap: 4px; border-top: 1px solid var(--paper-ink); padding-top: 12px; }
+.chapter-mark .ct small { font-size: 12.5px; color: var(--paper-mute); letter-spacing: .04em; }
+.chapter-mark .ct b { font-weight: 400; font-size: clamp(18px, 1.8vw, 24px); }
+.chapter-mark + .section { padding-top: clamp(40px, 5vw, 72px); }
+.chapter-mark + .wrap:not(.section) { margin-top: clamp(28px, 4vw, 48px); }
+.chapter-mark + .section-tight { margin-top: 0; padding-top: clamp(28px, 4vw, 48px); }
+.nav-links .nn, .sheet .nn { font-size: 11px; color: var(--brass); margin-right: 6px; font-variant-numeric: tabular-nums; vertical-align: 1px; }
+.sheet .nn { font-family: var(--body); font-style: normal; font-size: 14px; margin-right: 14px; vertical-align: 12px; }
+.nav-now { display: none; font-size: 13px; color: var(--mist); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 1; text-align: right; }
+.nav-now b { color: var(--brass); font-weight: 500; margin-right: 6px; }
+.route-path.toc { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.route-path.toc li { border-bottom: 1px solid var(--line-paper); }
+.route-path.toc li:nth-child(4n) { border-right: 0; }
+.route-path.toc li:nth-child(4n+1) a { padding-left: 0; }
+.route-path.toc .no { font-family: var(--display); font-style: italic; font-size: 34px; line-height: 1; color: var(--paper-ink); }
+.route-path.toc .subs { font-size: 12.5px; color: var(--paper-mute); font-variant-numeric: tabular-nums; }
+.draden-nav a .dn { font-family: var(--body); font-style: normal; font-size: 13px; margin-right: 10px; vertical-align: 3px; font-variant-numeric: tabular-nums; }
+section[id], .draad, .chapter-mark { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + var(--nav-h) + 24px); }
+@media (max-width: 1300px) { .nav-meta { display: none; } .nav-links { gap: 20px; } }
 /* ---------- responsive ---------- */
 @media (max-width: 1100px) {
   .nav-links { display: none; }
@@ -651,6 +676,15 @@ footer { padding-block: 40px calc(env(safe-area-inset-bottom, 0px) + 40px); }
 @media (max-width: 600px) {
   .beat { grid-template-columns: minmax(0, 1fr); gap: 4px; }
 }
+@media (max-width: 1100px) { .nav-now { display: block; } }
+@media (max-width: 600px) { .nav { gap: 10px; padding: 0 12px 0 18px; } .brand { font-size: 23px; } .nav-now { font-size: 12.5px; } }
+@media (max-width: 900px) {
+  .route-path.toc { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .route-path.toc li { border-right: 0; }
+  .route-path.toc li:nth-child(odd) a { padding-left: 0; padding-right: 12px; }
+  .route-path.toc li:nth-child(even) a { padding-left: 12px; }
+}
+@media (max-width: 600px) { .route-path.toc { grid-template-columns: minmax(0, 1fr); } .route-path.toc li a { padding-left: 0 !important; } }
 </style>
 </head>
 <body>
@@ -668,30 +702,31 @@ footer { padding-block: 40px calc(env(safe-area-inset-bottom, 0px) + 40px); }
   <a class="brand" href="#top" aria-label="Esmee Hoetink, naar boven">Esmee Hoetink</a>
   <nav aria-label="Hoofdstukken">
     <ul class="nav-links">
-      <li><a href="#context">Aanleiding</a></li>
-      <li><a href="#onderzoek">Onderzoek</a></li>
-      <li><a href="#interview">Interview</a></li>
-      <li><a href="#experts">Experts</a></li>
-      <li><a href="#literatuur">Literatuur</a></li>
-      <li><a href="#koers">Koers</a></li>
-      <li><a href="#video">Video</a></li>
-      <li><a href="#bronnen">Bronnen</a></li>
+      <li><a href="#hoofdstuk-1" data-ch="1"><span class="nn">1</span>Inleiding</a></li>
+      <li><a href="#hoofdstuk-2" data-ch="2"><span class="nn">2</span>Methode</a></li>
+      <li><a href="#hoofdstuk-3" data-ch="3"><span class="nn">3</span>Interview</a></li>
+      <li><a href="#hoofdstuk-4" data-ch="4"><span class="nn">4</span>Vergelijking</a></li>
+      <li><a href="#hoofdstuk-5" data-ch="5"><span class="nn">5</span>Deskresearch</a></li>
+      <li><a href="#hoofdstuk-6" data-ch="6"><span class="nn">6</span>Koers</a></li>
+      <li><a href="#hoofdstuk-7" data-ch="7"><span class="nn">7</span>Video</a></li>
+      <li><a href="#bronnenlijst" data-ch="B"><span class="nn">B</span>Bronnen</a></li>
     </ul>
   </nav>
   <span class="nav-meta">HAN · Sales · 2026–2027</span>
+  <span class="nav-now" id="navNow" aria-live="polite"></span>
   <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="sheet" aria-label="Menu openen"><span></span></button>
 </header>
 
 <div class="sheet" id="sheet" aria-hidden="true">
   <ol>
-    <li><a href="#context">Aanleiding</a></li>
-    <li><a href="#onderzoek">Onderzoek</a></li>
-    <li><a href="#interview">Interview</a></li>
-    <li><a href="#experts">Experts</a></li>
-    <li><a href="#literatuur">Literatuur</a></li>
-    <li><a href="#koers">Koers</a></li>
-    <li><a href="#video">Video</a></li>
-    <li><a href="#bronnen">Bronnen</a></li>
+    <li><a href="#hoofdstuk-1"><span class="nn">1</span>Inleiding</a></li>
+    <li><a href="#hoofdstuk-2"><span class="nn">2</span>Methode</a></li>
+    <li><a href="#hoofdstuk-3"><span class="nn">3</span>Interview</a></li>
+    <li><a href="#hoofdstuk-4"><span class="nn">4</span>Vergelijking</a></li>
+    <li><a href="#hoofdstuk-5"><span class="nn">5</span>Deskresearch</a></li>
+    <li><a href="#hoofdstuk-6"><span class="nn">6</span>Koers</a></li>
+    <li><a href="#hoofdstuk-7"><span class="nn">7</span>Video</a></li>
+    <li><a href="#bronnenlijst"><span class="nn">B</span>Bronnen</a></li>
   </ol>
 </div>
 
@@ -707,7 +742,7 @@ footer { padding-block: 40px calc(env(safe-area-inset-bottom, 0px) + 40px); }
       <div>
         <h1><span class="ln"><span>Weten.</span></span><span class="ln"><span>Doen.</span></span><span class="ln"><span>Borgen.</span></span></h1>
         <p class="hero-sub">Van productverkoop naar waardeverkoop</p>
-        <a class="btn" href="#context">Lees mijn verhaal</a>
+        <a class="btn" href="#hoofdstuk-1">Lees mijn verhaal</a>
       </div>
     </div>
     <aside class="hero-card" aria-label="Over dit onderzoek">
@@ -734,10 +769,11 @@ footer { padding-block: 40px calc(env(safe-area-inset-bottom, 0px) + 40px); }
 </section>
 
 <!-- ================= CONTEXT ================= -->
+<div class="chapter-mark wrap" id="hoofdstuk-1" data-ch="1"><span class="cn" aria-hidden="true">1</span><span class="ct"><small>Hoofdstuk 1</small><b>Inleiding</b></span></div>
 <section class="section wrap on-paper" id="context" aria-labelledby="ctxTitle">
   <div class="ctx">
     <div class="reveal">
-      <span class="kicker">Individuele strategische koersopdracht</span>
+      <span class="kicker"><b class="num">1.1</b>Over dit document</span>
       <h2 class="h2" id="ctxTitle">Waar gaat dit over?</h2>
     </div>
     <div class="ctx-body reveal">
@@ -746,12 +782,16 @@ footer { padding-block: 40px calc(env(safe-area-inset-bottom, 0px) + 40px); }
       <p>Op deze pagina neem ik je stap voor stap mee: waarom dit onderwerp nu speelt, hoe ik het heb onderzocht, wat de experts en de literatuur zeggen, en welke koers ik daaruit kies.</p>
     </div>
   </div>
-  <ol class="route-path reveal" aria-label="Het verhaal in vijf stappen">
-    <li><a href="#aanleiding"><span class="no">1</span><b>Aanleiding en urgentie</b><span>Waarom dit onderwerp nu speelt</span></a></li>
-    <li><a href="#onderzoek"><span class="no">2</span><b>Onderzoek</b><span>Centrale vraag en aanpak</span></a></li>
-    <li><a href="#interview"><span class="no">3</span><b>Interviews</b><span>Hans Goossens en vijf andere experts</span></a></li>
-    <li><a href="#literatuur"><span class="no">4</span><b>Literatuur</b><span>Wat bevestigt en wat nuanceert</span></a></li>
-    <li><a href="#koers"><span class="no">5</span><b>Koers</b><span>Van weten naar doen</span></a></li>
+  <span class="kicker" style="margin-top:clamp(48px,7vw,88px);margin-bottom:0">Inhoud · de nummering volgt het ISK-document</span>
+  <ol class="route-path toc reveal" aria-label="Inhoud">
+    <li><a href="#hoofdstuk-1"><span class="no">1</span><b>Inleiding</b><span class="subs">1.1 – 1.4</span><span>Over dit document, aanleiding, urgentie en focus</span></a></li>
+    <li><a href="#hoofdstuk-2"><span class="no">2</span><b>Methode van onderzoek</b><span class="subs">2.1 – 2.5</span><span>Centrale vraag, aanpak en kwaliteit</span></a></li>
+    <li><a href="#hoofdstuk-3"><span class="no">3</span><b>Expertinterview Hans Goossens</b><span class="subs">3.2 – 3.4</span><span>Profiel, bevindingen en rode draden</span></a></li>
+    <li><a href="#hoofdstuk-4"><span class="no">4</span><b>Vergelijking van de expertinterviews</b><span class="subs">4.1 – 4.7</span><span>Zes experts en de ladder van weten naar borgen</span></a></li>
+    <li><a href="#hoofdstuk-5"><span class="no">5</span><b>Deskresearch</b><span class="subs">5.1 – 5.6</span><span>Wat de literatuur bevestigt en nuanceert</span></a></li>
+    <li><a href="#hoofdstuk-6"><span class="no">6</span><b>Conclusie en strategische koers</b><span class="subs">6.1 – 6.5</span><span>Van weten naar doen</span></a></li>
+    <li><a href="#hoofdstuk-7"><span class="no">7</span><b>Videoselfie</b><span class="subs">7.1 – 7.5</span><span>Opbouw en script van de video</span></a></li>
+    <li><a href="#bronnenlijst"><span class="no">B</span><b>Bronnenlijst</b><span class="subs">APA 7</span><span>Alle bronnen in APA</span></a></li>
   </ol>
 </section>
 
@@ -759,7 +799,7 @@ footer { padding-block: 40px calc(env(safe-area-inset-bottom, 0px) + 40px); }
 <section class="section wrap on-paper" id="aanleiding">
   <div class="intro-grid">
     <div class="reveal">
-      <span class="kicker">1 · Aanleiding</span>
+      <span class="kicker"><b class="num">1.2</b>Aanleiding</span>
       <p class="quote-xl">“Iets verkopen zonder waarde is slechts een prijsje.”</p>
       <p class="quote-by">Hans Goossens, salestrainer met 45 jaar ervaring</p>
       <div class="beats">
@@ -847,7 +887,7 @@ footer { padding-block: 40px calc(env(safe-area-inset-bottom, 0px) + 40px); }
   <div class="panel grow panel-pad">
     <div class="urg-head">
       <div>
-        <span class="kicker">1 · Urgentie</span>
+        <span class="kicker"><b class="num">1.3</b>Urgentie</span>
         <h2 class="h2" id="urgTitle">Waarom juist nu?</h2>
       </div>
       <p class="lede" style="color:var(--mist)">Waardeverkoop klinkt logisch. Toch is het juist nu dringend, om vier redenen die elkaar versterken.</p>
@@ -909,7 +949,7 @@ footer { padding-block: 40px calc(env(safe-area-inset-bottom, 0px) + 40px); }
 <section class="section wrap on-paper" id="focus" aria-labelledby="focusTitle">
   <div class="split">
     <div class="reveal">
-      <span class="kicker">Afbakening en focus</span>
+      <span class="kicker"><b class="num">1.4</b>Afbakening en focus</span>
       <h2 class="h2" id="focusTitle">Van een breed onderwerp naar één vraag</h2>
       <p class="measure" style="margin-top:22px">Uit mijn interview met Hans kwam één observatie het sterkst naar voren: organisaties weten dat ze op waarde moeten verkopen, maar doen het niet. Verkopers zeggen het te doen, en vallen binnen anderhalve week na een training terug in oude patronen.</p>
       <p class="measure" style="margin-top:14px;color:var(--paper-mute)">Toen ik de vijf andere interviews ernaast legde, bleek dat geen toeval. Alle experts noemen de organisatie als voorwaarde, maar ze verschillen sterk in hoe ver waardeverkoop bij hen is verankerd. Terho et al. (2012) beschrijven wát waardeverkoop is. Mijn focus ligt op de stap daarna: van weten naar doen.</p>
@@ -931,10 +971,11 @@ footer { padding-block: 40px calc(env(safe-area-inset-bottom, 0px) + 40px); }
 </section>
 
 <!-- ================= ONDERZOEK ================= -->
+<div class="chapter-mark wrap" id="hoofdstuk-2" data-ch="2"><span class="cn" aria-hidden="true">2</span><span class="ct"><small>Hoofdstuk 2</small><b>Methode van onderzoek</b></span></div>
 <section class="section wrap on-paper" id="onderzoek" aria-labelledby="ozTitle">
   <div class="head-split">
     <div>
-      <span class="kicker">2 · Methode van onderzoek</span>
+      <span class="kicker"><b class="num">2.1</b>Onderzoeksopzet</span>
       <h2 class="h2 reveal" id="ozTitle">De centrale vraag</h2>
       <p class="question reveal" style="margin-top:28px">Waarom passen B2B-organisaties waardeverkoop in de praktijk vaak niet toe, terwijl ze weten dat het werkt, en wat is er nodig om die kloof tussen weten en doen te dichten?</p>
     </div>
@@ -977,23 +1018,23 @@ footer { padding-block: 40px calc(env(safe-area-inset-bottom, 0px) + 40px); }
 
       <div class="acc" data-acc>
         <div class="acc-item">
-          <button class="acc-btn" aria-expanded="false" id="q1b" aria-controls="q1p"><span>Betrouwbaarheid</span><span class="plus" aria-hidden="true"></span></button>
+          <button class="acc-btn" aria-expanded="false" id="q1b" aria-controls="q1p"><span><span class="ix">2.2.1</span>Betrouwbaarheid</span><span class="plus" aria-hidden="true"></span></button>
           <div class="acc-panel" id="q1p" role="region" aria-labelledby="q1b"><div><p>Alle zes interviewers gebruikten dezelfde leidraad en dezelfde uitleg van waardeverkoop. Elk interview is met toestemming opgenomen, volledig getranscribeerd en met hetzelfde codeerschema gecodeerd. De samenvatting is ter controle aan de respondent voorgelegd (member check), wat volgens Lincoln en Guba (1985) de geloofwaardigheid vergroot.</p></div></div>
         </div>
         <div class="acc-item">
-          <button class="acc-btn" aria-expanded="false" id="q2b" aria-controls="q2p"><span>Validiteit en triangulatie</span><span class="plus" aria-hidden="true"></span></button>
+          <button class="acc-btn" aria-expanded="false" id="q2b" aria-controls="q2p"><span><span class="ix">2.2.2</span>Validiteit en triangulatie</span><span class="plus" aria-hidden="true"></span></button>
           <div class="acc-panel" id="q2p" role="region" aria-labelledby="q2b"><div><p>Het onderzoek combineert data-triangulatie (zes onafhankelijke respondenten), theorietriangulatie (Terho et al., 2012; Töytäri & Rajala, 2015; Viio & Grönroos, 2014) en onderzoekerstriangulatie (Denzin, 1978). Methodetriangulatie ontstaat pas in het rondetafelgesprek.</p></div></div>
         </div>
         <div class="acc-item">
-          <button class="acc-btn" aria-expanded="false" id="q3b" aria-controls="q3p"><span>Representativiteit</span><span class="plus" aria-hidden="true"></span></button>
+          <button class="acc-btn" aria-expanded="false" id="q3b" aria-controls="q3p"><span><span class="ix">2.2.3</span>Representativiteit</span><span class="plus" aria-hidden="true"></span></button>
           <div class="acc-panel" id="q3p" role="region" aria-labelledby="q3b"><div><p>Respondenten zijn bewust gekozen op hun kennis (purposive sampling) en gevarieerd op branche en type organisatie (Patton, 2002). Met zes interviews zijn de resultaten richtinggevend, niet generaliseerbaar.</p></div></div>
         </div>
         <div class="acc-item">
-          <button class="acc-btn" aria-expanded="false" id="q4b" aria-controls="q4p"><span>Saturatie</span><span class="plus" aria-hidden="true"></span></button>
+          <button class="acc-btn" aria-expanded="false" id="q4b" aria-controls="q4p"><span><span class="ix">2.2.4</span>Saturatie</span><span class="plus" aria-hidden="true"></span></button>
           <div class="acc-panel" id="q4p" role="region" aria-labelledby="q4b"><div><p>Codesaturatie ligt rond negen interviews, betekenissaturatie pas bij zestien tot vierentwintig (Hennink et al., 2017). Met zes interviews claim ik geen saturatie. Het zesde interview leverde nog een nieuw inzicht op: ook de kwetsbaarheid van de koper kan waardeverkoop tegenhouden.</p></div></div>
         </div>
         <div class="acc-item">
-          <button class="acc-btn" aria-expanded="false" id="q5b" aria-controls="q5p"><span>Zeven beperkingen</span><span class="plus" aria-hidden="true"></span></button>
+          <button class="acc-btn" aria-expanded="false" id="q5b" aria-controls="q5p"><span><span class="ix">2.5</span>Zeven beperkingen</span><span class="plus" aria-hidden="true"></span></button>
           <div class="acc-panel" id="q5p" role="region" aria-labelledby="q5b"><div>
             <ul class="limits">
               <li>Zes interviews zijn te weinig om saturatie te claimen.</li>
@@ -1023,7 +1064,8 @@ footer { padding-block: 40px calc(env(safe-area-inset-bottom, 0px) + 40px); }
       <li class="next"><span class="no">8</span><b>Rondetafel</b><span>Koers toetsen. Volgt nog.</span></li>
     </ol>
   </div>
-  <div class="quality" style="margin-top:clamp(56px,8vw,110px)">
+  <span class="kicker" style="margin-top:clamp(56px,8vw,110px)"><b class="num">2.2</b>Kwaliteit van het onderzoek</span>
+  <div class="quality" style="margin-top:18px">
     <div class="reveal">
         <figure class="fig">
           <svg class="ill draw" viewBox="0 0 380 300" role="img" aria-label="Triangulatie: data, onderzoekers en theorie zijn toegepast, methode volgt in het rondetafelgesprek">
@@ -1065,6 +1107,7 @@ footer { padding-block: 40px calc(env(safe-area-inset-bottom, 0px) + 40px); }
 </section>
 
 <!-- ================= INTERVIEW ================= -->
+<div class="chapter-mark wrap" id="hoofdstuk-3" data-ch="3"><span class="cn" aria-hidden="true">3</span><span class="ct"><small>Hoofdstuk 3</small><b>Expertinterview Hans Goossens</b></span></div>
 <section class="wrap" id="interview" aria-labelledby="hgTitle">
   <div class="panel grow">
     <div class="detail">
@@ -1074,7 +1117,7 @@ footer { padding-block: 40px calc(env(safe-area-inset-bottom, 0px) + 40px); }
       </div>
       <div class="detail-body">
         <div>
-          <span class="kicker">3 · Expertinterview</span>
+          <span class="kicker"><b class="num">3.2</b>Profiel van de expert</span>
           <h2 class="h2" id="hgTitle">Hans Goossens</h2>
           <p style="margin-top:10px;font-size:17px">Salestrainer, eigenaar van SalesOpa</p>
         </div>
@@ -1106,7 +1149,7 @@ footer { padding-block: 40px calc(env(safe-area-inset-bottom, 0px) + 40px); }
         <p style="color:var(--mist);font-size:15px">Hans begon als encyclopedieverkoper, werkte als accountmanager bij vier marktleiders en had van 2003 tot 2015 een eigen groothandel in facilitaire goederen. Nu traint hij verkoopteams nationaal en internationaal, en voert hij zelf nog dagelijks acquisitie.</p>
 
         <div>
-          <span class="kicker" style="margin-bottom:0">Bevindingen per onderwerp</span>
+          <span class="kicker" style="margin-bottom:0"><b class="num">3.3</b>Bevindingen per onderwerp</span>
           <div class="acc" data-acc style="margin-top:10px">
             <div class="acc-item"><button class="acc-btn" aria-expanded="false" id="h1b" aria-controls="h1p"><span><span class="ix">1.</span>Betekenis van waardeverkoop</span><span class="plus" aria-hidden="true"></span></button><div class="acc-panel" id="h1p" role="region" aria-labelledby="h1b"><div><p>Zonder toegevoegde waarde blijft alleen de prijs over. Als drie aanbieders geen waarde laten zien, kiest de klant altijd de goedkoopste. De klant bepaalt wat waarde is: “Wanneer is het toegevoegde waarde voor jou?”</p></div></div></div>
             <div class="acc-item"><button class="acc-btn" aria-expanded="false" id="h2b" aria-controls="h2p"><span><span class="ix">2.</span>Doorvragen en luisteren</span><span class="plus" aria-hidden="true"></span></button><div class="acc-panel" id="h2p" role="region" aria-labelledby="h2b"><div><p>Verkopers vullen de behoefte zelf in en argumenteren daarna “op basis van helemaal niks”. Een goede verkoper moet “verschrikkelijk goed kunnen luisteren en oprecht interesse hebben in mensen”. Hans noemt dit trechteren.</p></div></div></div>
@@ -1127,7 +1170,7 @@ footer { padding-block: 40px calc(env(safe-area-inset-bottom, 0px) + 40px); }
       </div>
     </div>
     <div class="panel-pad" style="padding-top:0">
-      <span class="kicker" style="margin-top:clamp(28px,4vw,48px)">Vier rode draden uit het interview</span>
+      <span class="kicker" style="margin-top:clamp(28px,4vw,48px)"><b class="num">3.4</b>Conclusies: vier rode draden uit het interview</span>
       <div class="threads">
         <div class="thread reveal"><b>De klant bepaalt wat waarde is</b><span>Verkopers en organisaties vullen het nu zelf in, zonder gedeeld beeld.</span></div>
         <div class="thread reveal"><b>Zonder waarde wordt alles prijs</b><span>Het gesprek schuift naar korting en vergelijken.</span></div>
@@ -1139,13 +1182,14 @@ footer { padding-block: 40px calc(env(safe-area-inset-bottom, 0px) + 40px); }
 </section>
 
 <!-- ================= EXPERTS (collection) ================= -->
+<div class="chapter-mark wrap" id="hoofdstuk-4" data-ch="4"><span class="cn" aria-hidden="true">4</span><span class="ct"><small>Hoofdstuk 4</small><b>Vergelijking van de expertinterviews</b></span></div>
 <section class="wrap section-tight" id="experts" aria-labelledby="exTitle">
   <div class="panel grow panel-pad collection">
     <span class="ghost" aria-hidden="true">verankerd</span>
     <div class="collection-head">
       <div>
-        <span class="kicker">Vergelijking van zes interviews</span>
-        <h2 class="h2" id="exTitle">De experts</h2>
+        <span class="kicker"><b class="num">4.1</b>De experts</span>
+        <h2 class="h2" id="exTitle">Wie zijn de experts?</h2>
       </div>
       <p class="measure" style="color:var(--mist);max-width:42ch;font-size:15px">Zes experts uit verschillende branches, uit het mkb en het grootbedrijf. Alle zes noemen de organisatie als voorwaarde. Ze verschillen in hoe ver het in hun eigen organisatie is verankerd.</p>
     </div>
@@ -1165,12 +1209,46 @@ footer { padding-block: 40px calc(env(safe-area-inset-bottom, 0px) + 40px); }
   </div>
 </section>
 
+<!-- ================= VERGELIJKING ================= -->
+<section class="section wrap on-paper" id="vergelijking" aria-labelledby="cmpTitle">
+  <div class="split">
+    <div class="reveal">
+      <span class="kicker"><b class="num">4.3</b>Rode draad 2: zonder waarde wordt alles prijs</span>
+      <h2 class="h2" id="cmpTitle">Hoe ver gaan ze in het aantonen van waarde?</h2>
+      <p class="measure" style="margin-top:18px;color:var(--paper-mute)">De experts verschillen in hoe ver ze komen: van waarde benoemen, naar waarde concreet maken met voorbeelden, tot waarde vooraf meetbaar maken. Hoe abstracter de waarde blijft, hoe sneller het gesprek over prijs gaat.</p>
+    </div>
+    <div class="levels reveal" role="list">
+      <div role="listitem"><b>Benoemen</b><span>Waarde blijft bij woorden als goede service en goed advies.</span><span class="who"><i>Rob Besselink</i></span></div>
+      <div role="listitem"><b>Concreet maken</b><span>Met referenties, KPI's, audits en behaalde resultaten.</span><span class="who"><i>Robert Willemsen</i><i>Pim van de Kragt</i></span></div>
+      <div role="listitem"><b>Vooraf meetbaar</b><span>De waarde wordt vooraf doorgerekend.</span><span class="who"><i class="top">Wendy Austermann</i></span></div>
+    </div>
+  </div>
+
+  <div class="reveal" style="margin-top:clamp(56px,8vw,110px)">
+    <span class="kicker"><b class="num">4.2 – 4.6</b>Alle zes interviews naast elkaar</span>
+    <div class="matrix-scroll" role="region" aria-label="Vergelijking van de experts" tabindex="0">
+      <table class="matrix">
+        <thead><tr><th scope="col">Expert</th><th scope="col">Waarde achterhalen</th><th scope="col">Waarde aantonen</th><th scope="col">Werkt het overal?</th><th scope="col">Beloning</th><th scope="col">Ladder</th></tr></thead>
+        <tbody>
+            <tr><td><b>Hans Goossens</b><small>SalesOpa</small></td><td>Gesprekstechniek: wat doe je met het antwoord?</td><td>Eenvoudige evaluatievragen, zoals een rapportcijfer</td><td><span class="verdict-ico ja">Ja, in elke branche</span></td><td>Goed salaris, beperkte bonus</td><td><span class="dots" aria-hidden="true" style="margin-bottom:6px"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span>Kijkt van buitenaf</td></tr>
+            <tr><td><b>Robert Willemsen</b><small>AIR</small></td><td>Veel ophalen, weinig zenden</td><td>Referenties; de waarde wordt pas na afloop zichtbaar</td><td><span class="verdict-ico deels">Weinig verschil per branche, wel per type klant</span></td><td><span class="na">Niet besproken</span></td><td><span class="dots" aria-hidden="true" style="margin-bottom:6px"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span>Trede 2</td></tr>
+            <tr><td><b>Ronald Vos</b><small>Daily Workwear</small></td><td>Vanuit de relatie, als gevoelsondernemer</td><td><span class="na">Niet besproken</span></td><td><span class="verdict-ico nee">Grenzen: bij grote aantallen weegt een paar cent zwaar</span></td><td>Provisie, lager bij veel korting</td><td><span class="dots" aria-hidden="true" style="margin-bottom:6px"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span>Trede 2</td></tr>
+            <tr><td><b>Rob Besselink</b><small>Verglasco</small></td><td>Klantwensen vastgelegd in klantprofielen</td><td>Service en advies zijn lastig concreet te maken</td><td><span class="verdict-ico nee">Grenzen: grote projecten gaan op prijs; bereikt vooral de top 20%</span></td><td>Collectief</td><td><span class="dots" aria-hidden="true" style="margin-bottom:6px"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>Trede 3</td></tr>
+            <tr><td><b>Wendy Austermann</b><small>VMware, Google</small></td><td>Minstens drie keer doorvragen; meelopen op de werkvloer</td><td>Vooraf doorrekenen: 30% sneller, minimaal 10% lagere kosten</td><td><span class="verdict-ico nee">Grenzen: een traditioneel bedrijf heeft meer advies nodig</span></td><td><span class="na">Niet besproken</span></td><td><span class="dots" aria-hidden="true" style="margin-bottom:6px"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>Trede 4</td></tr>
+            <tr><td><b>Pim van de Kragt</b><small>Arcadis</small></td><td>De vraag achter de vraag, controleren door samen te vatten</td><td>KPI's, audits en referentieprojecten</td><td><span class="verdict-ico nee">Grenzen: aan het begin praten klanten vaak over prijs</span></td><td>Bonus is één onderdeel, naast het teamresultaat</td><td><span class="dots" aria-hidden="true" style="margin-bottom:6px"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>Trede 4</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:16px;font-size:13.5px;color:var(--paper-mute)">“Niet besproken” betekent dat het onderwerp in dat interview niet aan bod kwam. Bron: hoofdstuk 4, eigen analyse van de zes interviews.</p>
+  </div>
+</section>
+
 <!-- ================= LADDER ================= -->
 <section class="wrap" id="ladder" aria-labelledby="ldTitle">
   <div class="panel grow panel-pad">
     <div class="ladder">
       <div class="reveal">
-        <span class="kicker">Van weten naar borgen</span>
+        <span class="kicker"><b class="num">4.7</b>Van weten naar borgen</span>
         <h2 class="h2" id="ldTitle">De ladder</h2>
         <p style="margin-top:18px;color:var(--mist)">Een eigen indeling, inductief ontstaan uit de zes interviews.</p>
         <ol class="steps">
@@ -1197,57 +1275,24 @@ footer { padding-block: 40px calc(env(safe-area-inset-bottom, 0px) + 40px); }
 </section>
 
 
-<!-- ================= VERGELIJKING ================= -->
-<section class="section wrap on-paper" id="vergelijking" aria-labelledby="cmpTitle">
-  <div class="split">
-    <div class="reveal">
-      <span class="kicker">Rode draad 2 in beeld</span>
-      <h2 class="h2" id="cmpTitle">Hoe ver gaan ze in het aantonen van waarde?</h2>
-      <p class="measure" style="margin-top:18px;color:var(--paper-mute)">De experts verschillen in hoe ver ze komen: van waarde benoemen, naar waarde concreet maken met voorbeelden, tot waarde vooraf meetbaar maken. Hoe abstracter de waarde blijft, hoe sneller het gesprek over prijs gaat.</p>
-    </div>
-    <div class="levels reveal" role="list">
-      <div role="listitem"><b>Benoemen</b><span>Waarde blijft bij woorden als goede service en goed advies.</span><span class="who"><i>Rob Besselink</i></span></div>
-      <div role="listitem"><b>Concreet maken</b><span>Met referenties, KPI's, audits en behaalde resultaten.</span><span class="who"><i>Robert Willemsen</i><i>Pim van de Kragt</i></span></div>
-      <div role="listitem"><b>Vooraf meetbaar</b><span>De waarde wordt vooraf doorgerekend.</span><span class="who"><i class="top">Wendy Austermann</i></span></div>
-    </div>
-  </div>
-
-  <div class="reveal" style="margin-top:clamp(56px,8vw,110px)">
-    <span class="kicker">Alle zes interviews naast elkaar</span>
-    <div class="matrix-scroll" role="region" aria-label="Vergelijking van de experts" tabindex="0">
-      <table class="matrix">
-        <thead><tr><th scope="col">Expert</th><th scope="col">Waarde achterhalen</th><th scope="col">Waarde aantonen</th><th scope="col">Werkt het overal?</th><th scope="col">Beloning</th><th scope="col">Ladder</th></tr></thead>
-        <tbody>
-            <tr><td><b>Hans Goossens</b><small>SalesOpa</small></td><td>Gesprekstechniek: wat doe je met het antwoord?</td><td>Eenvoudige evaluatievragen, zoals een rapportcijfer</td><td><span class="verdict-ico ja">Ja, in elke branche</span></td><td>Goed salaris, beperkte bonus</td><td><span class="dots" aria-hidden="true" style="margin-bottom:6px"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span>Kijkt van buitenaf</td></tr>
-            <tr><td><b>Robert Willemsen</b><small>AIR</small></td><td>Veel ophalen, weinig zenden</td><td>Referenties; de waarde wordt pas na afloop zichtbaar</td><td><span class="verdict-ico deels">Weinig verschil per branche, wel per type klant</span></td><td><span class="na">Niet besproken</span></td><td><span class="dots" aria-hidden="true" style="margin-bottom:6px"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span>Trede 2</td></tr>
-            <tr><td><b>Ronald Vos</b><small>Daily Workwear</small></td><td>Vanuit de relatie, als gevoelsondernemer</td><td><span class="na">Niet besproken</span></td><td><span class="verdict-ico nee">Grenzen: bij grote aantallen weegt een paar cent zwaar</span></td><td>Provisie, lager bij veel korting</td><td><span class="dots" aria-hidden="true" style="margin-bottom:6px"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span>Trede 2</td></tr>
-            <tr><td><b>Rob Besselink</b><small>Verglasco</small></td><td>Klantwensen vastgelegd in klantprofielen</td><td>Service en advies zijn lastig concreet te maken</td><td><span class="verdict-ico nee">Grenzen: grote projecten gaan op prijs; bereikt vooral de top 20%</span></td><td>Collectief</td><td><span class="dots" aria-hidden="true" style="margin-bottom:6px"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>Trede 3</td></tr>
-            <tr><td><b>Wendy Austermann</b><small>VMware, Google</small></td><td>Minstens drie keer doorvragen; meelopen op de werkvloer</td><td>Vooraf doorrekenen: 30% sneller, minimaal 10% lagere kosten</td><td><span class="verdict-ico nee">Grenzen: een traditioneel bedrijf heeft meer advies nodig</span></td><td><span class="na">Niet besproken</span></td><td><span class="dots" aria-hidden="true" style="margin-bottom:6px"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>Trede 4</td></tr>
-            <tr><td><b>Pim van de Kragt</b><small>Arcadis</small></td><td>De vraag achter de vraag, controleren door samen te vatten</td><td>KPI's, audits en referentieprojecten</td><td><span class="verdict-ico nee">Grenzen: aan het begin praten klanten vaak over prijs</span></td><td>Bonus is één onderdeel, naast het teamresultaat</td><td><span class="dots" aria-hidden="true" style="margin-bottom:6px"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>Trede 4</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p style="margin-top:16px;font-size:13.5px;color:var(--paper-mute)">“Niet besproken” betekent dat het onderwerp in dat interview niet aan bod kwam. Bron: hoofdstuk 4, eigen analyse van de zes interviews.</p>
-  </div>
-</section>
-
 <!-- ================= LITERATUUR / RODE DRADEN ================= -->
+<div class="chapter-mark wrap" id="hoofdstuk-5" data-ch="5"><span class="cn" aria-hidden="true">5</span><span class="ct"><small>Hoofdstuk 5</small><b>Deskresearch</b></span></div>
 <section class="section wrap on-paper" id="literatuur" aria-labelledby="litTitle">
   <div class="draden">
     <div class="draden-nav">
-      <span class="kicker">4 · Deskresearch</span>
+      <span class="kicker"><b class="num">5.1</b>Inleiding deskresearch</span>
       <h2 class="h2" id="litTitle">Wat zegt de literatuur?</h2>
       <p style="margin-top:18px;color:var(--paper-mute);max-width:40ch">Per rode draad toets ik de uitspraken van Hans en de andere experts aan peer-reviewed onderzoek, beoordeeld op de AAOCC-criteria.</p>
       <ol id="dradenNav">
-        <li><a href="#draad-1">De klant bepaalt wat waarde is</a></li>
-        <li><a href="#draad-2">Zonder waarde wordt alles prijs</a></li>
-        <li><a href="#draad-3">Weten is geen doen</a></li>
-        <li><a href="#draad-4">Waarde zichtbaar houden</a></li>
+        <li><a href="#draad-1"><span class="dn">5.3</span>De klant bepaalt wat waarde is</a></li>
+        <li><a href="#draad-2"><span class="dn">5.4</span>Zonder waarde wordt alles prijs</a></li>
+        <li><a href="#draad-3"><span class="dn">5.5</span>Weten is geen doen</a></li>
+        <li><a href="#draad-4"><span class="dn">5.6</span>Waarde zichtbaar houden</a></li>
       </ol>
     </div>
     <div>
       <div class="value-def reveal">
-        <span class="kicker">Wat is waardeverkoop?</span>
+        <span class="kicker"><b class="num">5.2</b>Wat is waardeverkoop?</span>
         <h3 class="h3">Drie dimensies volgens Terho et al. (2012)</h3>
         <div class="flow">
           <div><b>Bedrijfsmodel begrijpen</b><span>Hoe verdient de klant zijn geld?</span></div>
@@ -1263,7 +1308,7 @@ footer { padding-block: 40px calc(env(safe-area-inset-bottom, 0px) + 40px); }
         <p style="font-size:14px;color:var(--paper-mute)" class="measure">Klantwaarde is het verschil tussen de voordelen en de offers. Bedrijven meten in de praktijk bijna alleen de operationele waarde, terwijl klanten ook de andere dimensies meewegen.</p>
       </div>
       <article class="draad" id="draad-1">
-        <span class="kicker">Rode draad 1</span>
+        <span class="kicker"><b class="num">5.3</b>Rode draad 1</span>
         <h3>De klant bepaalt wat waarde is</h3>
         <div class="verdict">
           <div><b>Bevestigt</b>Klanten beoordelen waarde subjectief, vanuit hun eigen situatie (Töytäri et al., 2015). Een klant vroeg om twintig trucks; door te vragen wat hij wilde bereiken, bleken achttien genoeg (Terho et al., 2012).</div>
@@ -1287,7 +1332,7 @@ footer { padding-block: 40px calc(env(safe-area-inset-bottom, 0px) + 40px); }
       </article>
 
       <article class="draad" id="draad-2">
-        <span class="kicker">Rode draad 2</span>
+        <span class="kicker"><b class="num">5.4</b>Rode draad 2</span>
         <h3>Zonder waarde wordt alles prijs</h3>
         <div class="verdict">
           <div><b>Bevestigt</b>Minder prijsgevoeligheid is een gevolg van waardeverkoop (Terho et al., 2012). Verkopers staan onder druk om steeds meer korting te geven (Colias et al., 2021).</div>
@@ -1313,7 +1358,7 @@ footer { padding-block: 40px calc(env(safe-area-inset-bottom, 0px) + 40px); }
       </article>
 
       <article class="draad" id="draad-3">
-        <span class="kicker">Rode draad 3</span>
+        <span class="kicker"><b class="num">5.5</b>Rode draad 3</span>
         <h3>Weten is geen doen: de rol van de organisatie</h3>
         <div class="verdict">
           <div><b>Bevestigt</b>Waardegericht werken is een organisatorische capability die een gedeelde visie en passende managementpraktijken vraagt (Töytäri & Rajala, 2015). Verkopers en organisatie bepalen samen of het idee in actie wordt omgezet (Terho et al., 2017).</div>
@@ -1345,7 +1390,7 @@ footer { padding-block: 40px calc(env(safe-area-inset-bottom, 0px) + 40px); }
       </article>
 
       <article class="draad" id="draad-4">
-        <span class="kicker">Rode draad 4</span>
+        <span class="kicker"><b class="num">5.6</b>Rode draad 4</span>
         <h3>Waarde zichtbaar houden na de verkoop</h3>
         <div class="verdict">
           <div><b>Bevestigt</b>Loyaliteit en langere relaties volgen uit waardeverkoop (Terho et al., 2012). De schatting van Hans, tien keer zo duur, valt binnen de bandbreedte van Gallo (2014).</div>
@@ -1383,13 +1428,14 @@ footer { padding-block: 40px calc(env(safe-area-inset-bottom, 0px) + 40px); }
 </section>
 
 <!-- ================= KOERS ================= -->
+<div class="chapter-mark wrap" id="hoofdstuk-6" data-ch="6"><span class="cn" aria-hidden="true">6</span><span class="ct"><small>Hoofdstuk 6</small><b>Conclusie en strategische koers</b></span></div>
 <section class="wrap" id="koers" aria-labelledby="koersTitle">
   <div class="koers-hero">
     <div class="photo" data-speed="0.16">
       <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=2000&q=80" alt="Teamoverleg in een lichte vergaderruimte" loading="lazy">
     </div>
     <div class="in">
-      <span class="kicker" style="color:var(--bone);opacity:.8">5 · Mijn strategische koers</span>
+      <span class="kicker" style="color:var(--bone);opacity:.9"><b class="num">6.2</b>Mijn strategische koers</span>
       <h2 id="koersTitle">Van weten naar doen.</h2>
       <p>Door waardeverkoop te verankeren in de organisatie. Ik richt me op B2B-organisaties die zeggen op waarde te verkopen, maar waar het afhangt van individuele verkopers.</p>
     </div>
@@ -1428,20 +1474,20 @@ footer { padding-block: 40px calc(env(safe-area-inset-bottom, 0px) + 40px); }
 <section class="section wrap on-paper" aria-labelledby="vpTitle">
   <div class="split">
     <div class="reveal">
-      <span class="kicker">Conclusies</span>
+      <span class="kicker"><b class="num">6.1</b>Conclusies</span>
       <h2 class="h3" id="vpTitle" style="font-size:clamp(36px,4vw,60px)">Het probleem zit niet in weten, maar in vasthouden.</h2>
       <p style="margin-top:20px;color:var(--paper-mute)" class="measure">Het gat zit tussen “ik doe het” en “wij doen het”. En verankeren loont niet overal evenveel: een organisatie moet eerst bepalen bij welke klanten waardeverkoop past.</p>
-      <p style="margin-top:28px" class="measure"><b style="font-weight:500">Open vraag.</b> <span style="color:var(--paper-mute)">Mijn koers rust op een aanname die ik nog niet heb getoetst: dat verankeren ertoe leidt dat verkopers het echt blijven toepassen. Het verschil kan ook komen door omvang of type aanbod.</span></p>
+      <p style="margin-top:28px" class="measure"><b style="font-weight:500"><span class="num">6.4</span>Open vraag.</b> <span style="color:var(--paper-mute)">Mijn koers rust op een aanname die ik nog niet heb getoetst: dat verankeren ertoe leidt dat verkopers het echt blijven toepassen. Het verschil kan ook komen door omvang of type aanbod.</span></p>
     </div>
     <div class="reveal">
-      <span class="kicker">Mijn vertrekpunten</span>
+      <span class="kicker"><b class="num">6.3</b>Mijn vertrekpunten</span>
       <div class="principles">
         <div><b>Kennis is niet het probleem</b><span>Verkopers weten wat waardeverkoop is. Alleen kennis overdragen lost niets op.</span></div>
         <div><b>Van de organisatie, niet van één persoon</b><span>Zolang het afhangt van individuen, verdwijnt het als die persoon vertrekt.</span></div>
         <div><b>Niet elke klant is een waardekoper</b><span>Verankeren loont vooral waar ruimte is voor waarde.</span></div>
         <div><b>Haalbaar voor kleinere organisaties</b><span>Een oplossing moet ook werken voor een bedrijf met een paar verkopers.</span></div>
       </div>
-      <span class="kicker" style="margin-top:48px">Inbreng voor het rondetafelgesprek</span>
+      <span class="kicker" style="margin-top:48px"><b class="num">6.5</b>Inbreng voor het rondetafelgesprek</span>
       <ul class="rt-q">
         <li>Wat doet u om te voorkomen dat verkopers na een training terugvallen?</li>
         <li>Wie is verantwoordelijk voor het vasthouden van waardeverkoop?</li>
@@ -1453,12 +1499,14 @@ footer { padding-block: 40px calc(env(safe-area-inset-bottom, 0px) + 40px); }
 </section>
 
 <!-- ================= VIDEO ================= -->
+<div class="chapter-mark wrap" id="hoofdstuk-7" data-ch="7"><span class="cn" aria-hidden="true">7</span><span class="ct"><small>Hoofdstuk 7</small><b>Videoselfie</b></span></div>
 <section class="wrap" id="video" aria-labelledby="vidTitle">
   <div class="panel grow panel-pad">
-    <span class="kicker">Videoselfie · 9:16 · maximaal 5:00</span>
+    <span class="kicker"><b class="num">7.1</b>Opnameplan · 9:16 · maximaal 5:00</span>
     <h2 class="h2" id="vidTitle">Het script</h2>
     <p style="margin-top:16px;color:var(--mist);max-width:56ch">Een zittende testimonial met een TikTok-gevoel: persoonlijk, direct en to the point. Kies een fragment op de tijdlijn.</p>
 
+    <span class="kicker" style="margin-top:32px;margin-bottom:0"><b class="num">7.3</b>Opbouw <b class="num" style="margin-left:14px">7.5</b>Script</span>
     <div class="tl" role="tablist" aria-label="Fragmenten van de video" id="timeline"></div>
     <div class="tl-axis" aria-hidden="true"><span>0:00</span><span>1:00</span><span>2:00</span><span>3:00</span><span>4:00</span><span>5:00</span></div>
 
@@ -1467,7 +1515,8 @@ footer { padding-block: 40px calc(env(safe-area-inset-bottom, 0px) + 40px); }
       <div class="phone fade-swap" id="tlPhone"></div>
     </div>
 
-    <div class="rec">
+    <span class="kicker" style="margin-top:48px;margin-bottom:0"><b class="num">7.4</b>Opname</span>
+    <div class="rec" style="margin-top:14px">
       <div><b>Setting</b>Zittend, camera op ooghoogte, rustige achtergrond. Licht van een raam vóór me.</div>
       <div><b>Geluid</b>Oortjes met microfoon in een rustige ruimte.</div>
       <div><b>Montage</b>Jump cuts, ondertiteling en korte tekst in beeld bij de kernpunten.</div>
@@ -1476,10 +1525,11 @@ footer { padding-block: 40px calc(env(safe-area-inset-bottom, 0px) + 40px); }
 </section>
 
 <!-- ================= BRONNEN ================= -->
+<div class="chapter-mark wrap" id="bronnenlijst" data-ch="B"><span class="cn" aria-hidden="true">B</span><span class="ct"><small>Achterin</small><b>Bronnenlijst</b></span></div>
 <section class="section wrap on-paper" id="bronnen" aria-labelledby="brTitle">
   <div class="refs-grid">
   <div class="measure" style="max-width:860px">
-    <span class="kicker">APA 7</span>
+    <span class="kicker">Bronnenlijst · APA 7</span>
     <h2 class="h2" id="brTitle">Bronnenlijst</h2>
     <div class="ref-tools" role="group" aria-label="Filter bronnen">
       <button type="button" aria-pressed="true" data-filter="all">Alle bronnen</button>
@@ -1691,19 +1741,32 @@ footer { padding-block: 40px calc(env(safe-area-inset-bottom, 0px) + 40px); }
   window.addEventListener("resize", onScroll);
   frame();
 
-  /* active section in nav */
+  /* active chapter in nav + current-chapter indicator on small screens */
   var links = [].slice.call(document.querySelectorAll(".nav-links a"));
+  var navNow = document.getElementById("navNow");
+  var marks = [].slice.call(document.querySelectorAll(".chapter-mark"));
+  var chTitles = {};
+  links.forEach(function (a) { chTitles[a.dataset.ch] = a.textContent.replace(/^\s*[0-9B]\s*/, ""); });
+  function chOf(el) {
+    var ch = null;
+    marks.forEach(function (m) { if (m === el || (m.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING)) ch = m.dataset.ch; });
+    return ch;
+  }
   var dLinks = [].slice.call(document.querySelectorAll("#dradenNav a"));
   if ("IntersectionObserver" in window) {
     var secObs = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (!en.isIntersecting) return;
         var id = en.target.id;
-        links.forEach(function (a) { a.classList.toggle("active", a.getAttribute("href") === "#" + id); });
+        if (!en.target.classList.contains("draad")) {
+          var ch = chOf(en.target);
+          links.forEach(function (a) { a.classList.toggle("active", a.dataset.ch === ch); });
+          if (navNow) navNow.innerHTML = ch === null ? "" : "<b>" + ch + "</b>" + (chTitles[ch] || "");
+        }
         dLinks.forEach(function (a) { a.classList.toggle("active", a.getAttribute("href") === "#" + id); });
       });
     }, { rootMargin: "-45% 0px -50% 0px" });
-    document.querySelectorAll("main section[id], .draad").forEach(function (s) { secObs.observe(s); });
+    document.querySelectorAll("main section, .draad").forEach(function (s) { secObs.observe(s); });
   }
 
   /* ---------- weegschaal ---------- */
