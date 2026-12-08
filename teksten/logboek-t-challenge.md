@@ -385,7 +385,7 @@ Dat ik deze les daarna zelf heb toegepast, laten ronde 7 en 8 zien. In ronde 7 h
 
 *Tabel 11 Vergelijking van de krimp in ronde 4 en ronde 8 (T-Challenge, 2026)*
 
-**[Esmee, herschrijf deze conclusie: in de eerste versie stond "zes keer kleiner", maar dat vergeleek Productie in ronde 4 (−7,2) met het hele bedrijf in ronde 8 (−1,1). Hele bedrijf tegen hele bedrijf is −5,8 tegen −1,1: ruim vijf keer kleiner.]** Evenveel mensen eruit, en de loyaliteitsschade was ruim vijf keer kleiner. Mijn tevredenheid ging zelfs omhoog in het kwartaal waarin ik mensen moest ontslaan.
+Evenveel mensen eruit, en de loyaliteitsschade was ruim vijf keer kleiner. Mijn tevredenheid ging zelfs omhoog in het kwartaal waarin ik mensen moest ontslaan.
 
 **Wat eruit kwam.** De markt voor ice tea kromp met 31%; ice tea blijkt een seizoensproduct. De omzet zakte met 17,3% en we sloten af met een klein verlies van € 66.903. De balans is wel schoon achtergelaten, met een current ratio van 6,20 en een solvabiliteit van 74,2%. Het marktaandeel eindigde op 8,48% voor ice tea en 6,36% voor sportdrank. Mijn KPI zakte naar 4,95, maar mijn positie ging van de negentiende naar de zestiende plaats van twintig: de rest zakte harder dan ik.
 
@@ -449,7 +449,7 @@ Herzberg helpt dit te verklaren. Overbelasting raakt de werkomstandigheden, een 
 
 Dit is het enige wat ik binnen het spel echt heb aangetoond, en daar ben ik ook trots op. In ronde 4 moesten er twaalf mensen uit en bezuinigde ik tegelijk op opleiding en op de loonstijging. Mijn loyaliteit zakte toen 5,8 punten, bij Productie zelfs 7,2. In ronde 8 moesten er weer twaalf mensen uit, maar toen deed ik het andersom: de krimp ging door, en ik investeerde in wie bleef, met 6,5% salarisverhoging en een ruim verdubbeld opleidingsbudget.
 
-**[Esmee, herschrijf deze conclusie: "zes keer kleiner" klopt niet meer, zie tabel 11. Hele bedrijf tegen hele bedrijf is het ruim vijf keer.]** Dezelfde ingreep dus, en de schade was ruim vijf keer kleiner: −1,1 punt in plaats van −5,8. Mijn tevredenheid ging zelfs omhoog in het kwartaal waarin ik mensen moest laten gaan.
+Dezelfde ingreep dus, en de schade was ruim vijf keer kleiner: −1,1 punt in plaats van −5,8. Mijn tevredenheid ging zelfs omhoog in het kwartaal waarin ik mensen moest laten gaan.
 
 ### 6.6 Waarde voor stakeholders
 
@@ -491,7 +491,7 @@ Uit mijn evaluatie volgen drie aanbevelingen, voor een volgende CHRO in de T-Cha
 
 **2. Investeer bij krimp in wie blijft.** Dezelfde ingreep van twaalf ontslagen kostte in ronde 4 5,8 punten loyaliteit en in ronde 8 maar 1,1 punt, omdat ik in ronde 8 tegelijk investeerde in salaris en opleiding (tabel 11). *Wat het kost als je het niet doet:* in ronde 4 zes plaatsen op de ranglijst en € 69.632 ontslagkosten zonder iets terug. *Gevolg voor de toekomst:* leg bij een reorganisatie vooraf het budget vast voor ontwikkeling en beloning van de medewerkers die blijven, zodat het niet als eerste sneuvelt wanneer de cijfers tegenvallen.
 
-**3. Spreek onder druk vooraf af wie beslist en wie controleert.** De zwaarste ronden (4 en 6) waren de ronden waarin we in het moment beslisten en onze eigen beslisregels loslieten. Na ronde 6 toetsten we elk besluit eerst aan de beslisregels. **[Esmee, herschrijf deze zin: in de eerste versie stond "ronde 7 werd de sterkste ronde van het spel". Volgens de spelcijfers had ronde 7 de hoogste omzet (€ 14,77 miljoen) en het grootste herstel van de totaalscore (+1,18). De hoogste totaalscore was ronde 1 (6,13) en de hoogste nettowinst ronde 2 (€ 2,46 miljoen).]** *Wat het kost als je het niet doet:* in ronde 6 een nettoverlies van € 1,10 miljoen en plek 19 van 20. *Gevolg voor de toekomst:* hoe groter de druk, hoe belangrijker het is om terug te vallen op een vooraf afgesproken kader in plaats van op gevoel.
+**3. Spreek onder druk vooraf af wie beslist en wie controleert.** De zwaarste ronden (4 en 6) waren de ronden waarin we in het moment beslisten en onze eigen beslisregels loslieten. Na ronde 6 toetsten we elk besluit eerst aan de beslisregels. Ronde 7 werd daarna de ronde met de hoogste omzet van het spel en het grootste herstel: de totaalscore steeg 1,18 punt. *Wat het kost als je het niet doet:* in ronde 6 een nettoverlies van € 1,10 miljoen en plek 19 van 20. *Gevolg voor de toekomst:* hoe groter de druk, hoe belangrijker het is om terug te vallen op een vooraf afgesproken kader in plaats van op gevoel.
 
 ### 6.9 Terugblik op mijn leerdoel
 
