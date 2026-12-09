@@ -8,10 +8,12 @@ Hoetink (2026), logboek bij dit bewijsstuk
 Planmatig werken, evalueren en bijsturen over acht ronden
 
 Esmee Hoetink
+Studentnummer 2127283
 Commerciële Economie, afstudeerrichting Sales
 HAN University of Applied Sciences
 G-cluster, semester 1, 2026–2027
-Tutor: Hans Arentsen
+Tutor en 1e lezer: Hans Arentsen
+2e lezer: Winny Goldman
 Nijmegen, oktober 2026
 
 *Bijgewerkt op 8 december 2026. Ik heb alle cijfers gecontroleerd tegen de resultatenexport en de KPI-scores uit de game, en de inhoud gelijkgetrokken met mijn portfoliowebsite. Waar een cijfer niet klopte, is het verbeterd. Wat ik pas na de game heb bedacht, staat erbij als achteraf. De eerste versie van dit logboek is van oktober 2026.*
