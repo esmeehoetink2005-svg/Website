@@ -122,3 +122,5 @@ section[id] { scroll-margin-top: 64px; }
   html { scroll-padding-top: 120px; }
   section[id] { scroll-margin-top: 110px; }
 }
+.hero__meta { font-size: .88rem; color: rgba(255,255,255,.82); margin: -12px 0 22px; line-height: 1.5; }
+@media (max-width: 760px) { .hero__meta { margin-top: -6px; } }
