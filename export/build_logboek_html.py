@@ -45,7 +45,7 @@ qrsvg = qrsvg.replace(_m.group(0), f'viewBox="0 0 {_m.group(1)} {_m.group(2)}" s
 qrhtml = (f'<aside class="qr"><a href="{SITE_URL}" aria-label="Open mijn portfoliowebsite">{qrsvg}</a>'
           f'<div><p class="qr__t">Bekijk mijn portfoliowebsite</p><p>Scan de QR-code met de camera van je telefoon, of klik op de link:</p>'
           f'<p><a href="{SITE_URL}">{SITE_URL}</a></p></div></aside>')
-body = body.replace('<hr />', qrhtml + tochtml, 1)
+body = body.replace('<hr />', tochtml, 1)  # geen QR-code in het logboek
 style = r'''
 :root{--forest:#074235;--forest-deep:#04291F;--sage:#6CB298;--mint:#4FCAA0;--mint-pale:#BEFFDF;--ink:#14201C;--paper:#F6FAF8}
 *{box-sizing:border-box}
