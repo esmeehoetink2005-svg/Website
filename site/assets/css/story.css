@@ -124,3 +124,9 @@ section[id] { scroll-margin-top: 64px; }
 }
 .hero__meta { font-size: .88rem; color: rgba(255,255,255,.82); margin: -12px 0 22px; line-height: 1.5; }
 @media (max-width: 760px) { .hero__meta { margin-top: -6px; } }
+.qr { display: flex; align-items: center; gap: 16px; margin-top: 26px; max-width: 460px; padding: 12px 18px 12px 12px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); border-radius: var(--radius-md); color: var(--white); text-decoration: none; font-size: .86rem; line-height: 1.45; }
+.qr svg { flex: none; width: 104px; height: 104px; border-radius: 8px; background: #fff; }
+.qr b { display: block; font-size: 1rem; margin-bottom: 2px; }
+.qr u { color: var(--mint); text-decoration: underline; overflow-wrap: anywhere; }
+.qr:hover u, .qr:focus-visible u { color: var(--white); }
+@media print { .qr { break-inside: avoid; } }

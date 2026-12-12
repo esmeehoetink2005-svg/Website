@@ -1,0 +1,10 @@
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1280,height:900}});
+const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.goto('file:///home/user/Website/site/index.html');await p.waitForTimeout(1500);
+await p.screenshot({path:'qr_screen.png'});
+await p.setViewportSize({width:390,height:844});await p.waitForTimeout(500);await p.screenshot({path:'qr_phone.png',fullPage:false});
+console.log('ow',await p.evaluate(()=>document.documentElement.scrollWidth));
+await p.setViewportSize({width:1280,height:900});
+await p.pdf({path:'/home/user/Website/export/dubbelgoed-chro-portfolio.pdf',format:'A4',printBackground:true,margin:{top:'0',bottom:'0',left:'0',right:'0'}});
+console.log(errs);await b.close();})();
