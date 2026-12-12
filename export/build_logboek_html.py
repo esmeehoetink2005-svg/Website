@@ -36,7 +36,16 @@ def addid(m):
 re.sub(r'<h([1-3])([^>]*)>(.*?)</h\1>', addid, body, flags=re.S)
 tochtml = '<nav class="toc" aria-label="Inhoud"><p class="toc__label">Inhoud</p><ol>' + ''.join(
     f'<li class="l{l}"><a href="#{i}">{t}</a></li>' for l, i, t in toc) + '</ol></nav>'
-body = body.replace('<hr />', tochtml, 1)
+SITE_URL = 'https://claude.ai/artifact/6AbNwngKjHjwvySQgPzguR'
+import segno, io
+_b = io.BytesIO(); segno.make(SITE_URL, error='m').save(_b, kind='svg', scale=6, border=2, dark='#074235', xmldecl=False, svgns=True)
+qrsvg = _b.getvalue().decode()
+_m = re.search(r'width="(\d+)" height="(\d+)"', qrsvg)
+qrsvg = qrsvg.replace(_m.group(0), f'viewBox="0 0 {_m.group(1)} {_m.group(2)}" shape-rendering="crispEdges"', 1)
+qrhtml = (f'<aside class="qr"><a href="{SITE_URL}" aria-label="Open mijn portfoliowebsite">{qrsvg}</a>'
+          f'<div><p class="qr__t">Bekijk mijn portfoliowebsite</p><p>Scan de QR-code met de camera van je telefoon, of klik op de link:</p>'
+          f'<p><a href="{SITE_URL}">{SITE_URL}</a></p></div></aside>')
+body = body.replace('<hr />', qrhtml + tochtml, 1)
 style = r'''
 :root{--forest:#074235;--forest-deep:#04291F;--sage:#6CB298;--mint:#4FCAA0;--mint-pale:#BEFFDF;--ink:#14201C;--paper:#F6FAF8}
 *{box-sizing:border-box}
@@ -61,6 +70,8 @@ p>em:only-child{display:block;font-size:.85rem;color:#3d5a51}
 figure{margin:1.6em 0;background:#fff;border-radius:18px;padding:16px}
 figure img{width:100%;height:auto;display:block}
 figcaption{font-size:.85rem;color:#3d5a51;margin-top:10px}
+.qr{display:flex;gap:22px;align-items:center;background:#fff;border-radius:18px;padding:18px 24px;margin:2em 0 0;border-left:6px solid var(--mint)}.qr svg{display:block;width:132px;height:132px;flex:none}.qr p{margin:.2em 0;font-size:.95rem}.qr__t{font-weight:700;color:var(--forest);font-size:1.05rem!important}.qr a{word-break:break-all}
+@media (max-width:520px){.qr{flex-direction:column;align-items:flex-start}}
 .toc{background:#fff;border-radius:18px;padding:20px 26px;margin:2em 0}
 .toc__label{font-weight:700;color:var(--forest);margin:0 0 .4em}
 .toc ol{list-style:none;margin:0;padding:0;columns:2;column-gap:32px;font-size:.92rem}
@@ -71,7 +82,7 @@ figcaption{font-size:.85rem;color:#3d5a51;margin-top:10px}
 .toc a:hover{text-decoration:underline}
 hr{border:0;border-top:1px solid #d6e6df;margin:2em 0}
 @media (max-width:640px){body{font-size:16px}.toc ol{columns:1}h2{font-size:1.6rem}}
-@media print{.bar,.toc{display:none}body{background:#fff;font-size:11pt}main{max-width:none;padding:0}h2{break-before:page;border-top:0}.tbl,figure{box-shadow:none;break-inside:avoid}}
+@media print{.bar,.toc{display:none}.qr{border:1px solid #cfe3da;break-inside:avoid}body{background:#fff;font-size:11pt}main{max-width:none;padding:0}h2{break-before:page;border-top:0}.tbl,figure{box-shadow:none;break-inside:avoid}}
 '''
 html = f'''<!DOCTYPE html>
 <html lang="nl">
