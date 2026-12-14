@@ -1,78 +1,137 @@
 (() => {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-  // Ticker: duplicate content for a seamless loop
+  // Vloeiend scrollen (Lenis), uit bij "minder beweging"
+  let lenis = null;
+  if (!reduce && window.Lenis) {
+    lenis = new window.Lenis({ lerp: 0.085, smoothWheel: true, wheelMultiplier: 0.9 });
+    const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); };
+    requestAnimationFrame(raf);
+  }
+  // Ankerlinks via Lenis, met ruimte voor de vaste balken bovenaan
+  $$('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
+    const id = a.getAttribute('href').slice(1); const el = id && document.getElementById(id);
+    if (!el) return;
+    e.preventDefault();
+    if (lenis) lenis.scrollTo(el, { offset: -96, duration: 1.4 });
+    else el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+    history.replaceState(null, '', '#' + id);
+  }));
+
+  // Ticker naadloos
   const track = document.querySelector('.ticker__track');
   if (track) track.innerHTML += track.innerHTML;
 
-  // Progress bar + 15:00 countdown linked to scroll
+  // Koppen woord voor woord laten opkomen
+  $$('.split').forEach((el) => {
+    const nodes = [...el.childNodes]; el.textContent = '';
+    nodes.forEach((n) => {
+      if (n.nodeType === 3) {
+        n.textContent.split(/(\s+)/).forEach((part) => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { el.append(' '); return; }
+          const w = document.createElement('span'); w.className = 'w';
+          const s = document.createElement('span'); s.textContent = part; w.append(s); el.append(w);
+        });
+      } else {
+        const w = document.createElement('span'); w.className = 'w';
+        const s = document.createElement('span'); s.append(n); w.append(s); el.append(w);
+      }
+    });
+    el.querySelectorAll('.w > span').forEach((s, i) => { s.style.transitionDelay = (i * 45) + 'ms'; });
+  });
+
+  // Reveal bij scrollen
+  const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+  }), { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+  $$('.rv, .split, .skills, .rbars').forEach((el) => io.observe(el));
+
+  // Tellers
+  const fmt = (n, d) => n.toLocaleString('nl-NL', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const cio = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (!e.isIntersecting) return;
+    const el = e.target; cio.unobserve(el);
+    const to = parseFloat(el.dataset.count), d = parseInt(el.dataset.dec || '0', 10), from = parseFloat(el.dataset.from || '0');
+    if (reduce) { el.textContent = fmt(to, d); return; }
+    const t0 = performance.now(), dur = 1400;
+    const step = (t) => { const k = Math.min(1, (t - t0) / dur); el.textContent = fmt(from + (to - from) * (1 - Math.pow(1 - k, 3)), d); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }), { threshold: 0.6 });
+  $$('[data-count]').forEach((el) => cio.observe(el));
+
+  // Pixelhartje in de kaart "Vier bewijzen": vier rode blokjes per rij
+  $$('[data-pix]').forEach((el) => {
+    const on = [1,2,6,7, 9,10,11,12,13,14,15,16,17, 18,19,20,21,22,23,24,25,26, 28,29,30,31,32,33,34, 38,39,40,41,42, 48,49,50, 58];
+    for (let i = 0; i < 63; i++) { const c = document.createElement('i'); if (on.includes(i)) c.className = 'r'; el.append(c); }
+  });
+
+  // Pixelbanden tussen hoofdstukken
+  const bands = $$('[data-pixels]').map((el) => {
+    const cols = getComputedStyle(el).getPropertyValue('--cols').trim() || 24;
+    const n = parseInt(cols, 10) * 6; const cells = [];
+    for (let i = 0; i < n; i++) {
+      const c = document.createElement('i'); const r = Math.random();
+      c.className = r < 0.28 ? 'r' : r < 0.62 ? 'g' : 'd';
+      c.dataset.t = Math.random().toFixed(3); el.append(c); cells.push(c);
+    }
+    return { el, cells };
+  });
+
+  // Sticky "Oefenen / Feedback* / Competitie"
+  const stack = document.querySelector('[data-stack]');
+  const words = stack ? $$('.stack__words span', stack) : [];
+  const cards = stack ? $$('.stack__card', stack) : [];
+
+  // Objecten kantelen mee met de muis
+  const tilts = $$('[data-tilt]');
+  let mx = 0, my = 0;
+  if (!reduce) window.addEventListener('pointermove', (e) => { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; }, { passive: true });
+
   const bar = document.querySelector('.progress');
-  const clock = document.querySelector('[data-clock]');
-  const onScroll = () => {
-    const h = document.documentElement;
+  const clocks = $$('[data-clock]');
+  const frame = () => {
+    const h = document.documentElement; const vh = innerHeight;
     const p = Math.min(1, h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight));
     if (bar) bar.style.width = (p * 100).toFixed(2) + '%';
-    if (clock) {
-      const left = Math.round(900 * (1 - p));
-      clock.textContent = String(Math.floor(left / 60)).padStart(2, '0') + ':' + String(left % 60).padStart(2, '0');
+    const left = Math.round(900 * (1 - p));
+    const txt = String(Math.floor(left / 60)).padStart(2, '0') + ':' + String(left % 60).padStart(2, '0');
+    clocks.forEach((c) => { if (c.textContent !== txt) c.textContent = txt; });
+
+    bands.forEach(({ el, cells }) => {
+      const r = el.getBoundingClientRect();
+      const k = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height)));
+      const wave = 1 - Math.abs(k - 0.5) * 2; // vol in het midden, leeg aan de randen
+      cells.forEach((c) => c.classList.toggle('on', reduce ? true : parseFloat(c.dataset.t) < wave * 1.15));
+    });
+
+    if (stack) {
+      const r = stack.getBoundingClientRect();
+      const k = Math.min(0.999, Math.max(0, -r.top / Math.max(1, r.height - vh)));
+      const idx = reduce ? -1 : Math.floor(k * 3);
+      words.forEach((w, i) => w.classList.toggle('on', i === idx));
+      cards.forEach((c, i) => c.classList.toggle('on', i === idx));
     }
+
+    if (!reduce) tilts.forEach((t) => {
+      const r = t.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) return;
+      const c = (r.top + r.height / 2) / vh - 0.5;
+      t.style.transform = `perspective(900px) rotateY(${(mx * 18).toFixed(2)}deg) rotateX(${(-my * 12 + c * 10).toFixed(2)}deg) rotateZ(${(c * -4).toFixed(2)}deg)`;
+    });
+    requestAnimationFrame(frame);
   };
-  document.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+  requestAnimationFrame(frame);
 
-  // Reveal on scroll
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((e) => {
-      if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
-    });
-  }, { threshold: 0.15 });
-  document.querySelectorAll('.rv, .skills, .rbars').forEach((el) => io.observe(el));
-
-  // Count-up numbers
-  const fmt = (n, d) => n.toLocaleString('nl-NL', { minimumFractionDigits: d, maximumFractionDigits: d });
-  const cio = new IntersectionObserver((entries) => {
-    entries.forEach((e) => {
-      if (!e.isIntersecting) return;
-      const el = e.target; cio.unobserve(el);
-      const to = parseFloat(el.dataset.count); const d = parseInt(el.dataset.dec || '0', 10);
-      const pre = el.dataset.pre || ''; const suf = el.dataset.suf || '';
-      if (reduce) { el.textContent = pre + fmt(to, d) + suf; return; }
-      const from = parseFloat(el.dataset.from || '0'); const t0 = performance.now(); const dur = 1200;
-      const step = (t) => {
-        const k = Math.min(1, (t - t0) / dur); const v = from + (to - from) * (1 - Math.pow(1 - k, 3));
-        el.textContent = pre + fmt(v, d) + suf;
-        if (k < 1) requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
-    });
-  }, { threshold: 0.6 });
-  document.querySelectorAll('[data-count]').forEach((el) => cio.observe(el));
-
-  // Words that light up while scrolling
-  document.querySelectorAll('.lit').forEach((el) => {
-    const words = el.textContent.trim().split(/\s+/);
-    const gold = (el.dataset.gold || '').split('|').filter(Boolean);
-    el.innerHTML = words.map((w) => `<span class="${gold.some((g) => w.toLowerCase().includes(g)) ? 'gold' : ''}">${w}</span>`).join(' ');
-  });
-  const lightUp = () => {
-    document.querySelectorAll('.lit').forEach((el) => {
-      const r = el.getBoundingClientRect(); const vh = window.innerHeight;
-      const p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.35)));
-      const spans = el.querySelectorAll('span'); const n = Math.round(p * spans.length);
-      spans.forEach((s, i) => s.classList.toggle('on', i < n));
-    });
-  };
-  if (!reduce) { document.addEventListener('scroll', lightUp, { passive: true }); lightUp(); }
-
-  // Active nav link
-  const links = [...document.querySelectorAll('.nav__links a')];
+  // Actieve menu-link
+  const links = $$('.nav__links a');
   const map = new Map(links.map((a) => [a.getAttribute('href').slice(1), a]));
-  const sio = new IntersectionObserver((entries) => {
-    entries.forEach((e) => {
-      if (e.isIntersecting) { links.forEach((a) => a.classList.remove('is-active')); map.get(e.target.id)?.classList.add('is-active'); }
-    });
-  }, { rootMargin: '-45% 0px -50% 0px' });
+  const sio = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (!e.isIntersecting) return;
+    links.forEach((a) => a.classList.remove('is-active'));
+    map.get(e.target.id)?.classList.add('is-active');
+  }), { rootMargin: '-45% 0px -50% 0px' });
   map.forEach((_, id) => { const s = document.getElementById(id); if (s) sio.observe(s); });
-  // De vier case files horen bij "Mijn bewijzen"
-  document.querySelectorAll('article[id^="bewijs-"]').forEach((a) => { map.set(a.id, map.get('bewijzen')); sio.observe(a); });
+  $$('article[id^="bewijs-"]').forEach((a) => { map.set(a.id, map.get('bewijzen')); sio.observe(a); });
+  const st = document.querySelector('.statement'); if (st) { st.id = st.id || 'statement'; map.set(st.id, map.get('bewijzen')); sio.observe(st); }
 })();
