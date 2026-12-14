@@ -14,14 +14,22 @@
     const id = a.getAttribute('href').slice(1); const el = id && document.getElementById(id);
     if (!el) return;
     e.preventDefault();
-    if (lenis) lenis.scrollTo(el, { offset: -96, duration: 1.4 });
+    if (lenis) lenis.scrollTo(el, { offset: -70, duration: 1.4 });
     else el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
     history.replaceState(null, '', '#' + id);
   }));
 
-  // Ticker naadloos
-  const track = document.querySelector('.ticker__track');
-  if (track) track.innerHTML += track.innerHTML;
+  // Slides vergroten
+  const box = document.querySelector('.lightbox');
+  if (box) {
+    const big = box.querySelector('img');
+    $$('.zoom').forEach((b) => b.addEventListener('click', () => {
+      const im = b.querySelector('img'); big.src = im.src; big.alt = im.alt;
+      if (box.showModal) box.showModal(); else box.setAttribute('open', '');
+    }));
+    box.querySelector('.lightbox__x').addEventListener('click', () => box.close());
+    box.addEventListener('click', (e) => { if (e.target === box) box.close(); });
+  }
 
   // Koppen woord voor woord laten opkomen
   $$('.split').forEach((el) => {
