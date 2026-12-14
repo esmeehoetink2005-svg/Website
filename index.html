@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Portfolio Vrije Ruimte · Esmee Hoetink</title>
-<meta name="claude:search" content="Een studentenportfolio over deelname aan een salescompetitie, met vier bewijzen, een tijdlijn en een conclusie. De lezer scrollt soepel door een donkere pagina met één felrode accentkleur, grote koppen en getekende retro-objecten zoals een cassette en een timer. Ook te zien als portfoliowebsite of case-studysite.">
+<meta name="claude:search" content="Een studentenportfolio over deelname aan een salescompetitie, met vier bewijzen, een tijdlijn en een conclusie. De lezer scrollt soepel door een crèmekleurige pagina met zwarte secties met één felrode accentkleur, grote koppen, een lime accent en getekende objecten zoals een cassette, een timer en een pen. Ook te zien als portfoliowebsite of case-studysite.">
 <meta name="description" content="Portfolio Vrije Ruimte van Esmee Hoetink: vier bewijzen over Waarde creëren en Aanpassingsvermogen tijdens de ICSC.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,6 +26,19 @@
     <linearGradient id="gScreen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a0507"/><stop offset="1" stop-color="#120203"/></linearGradient>
     <radialGradient id="gReel" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f4f2ee"/><stop offset=".7" stop-color="#cfcac2"/><stop offset="1" stop-color="#9c978e"/></radialGradient>
     <filter id="glow" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <linearGradient id="gChrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".3" stop-color="#c4c4c8"/><stop offset=".5" stop-color="#f7f7f9"/><stop offset=".75" stop-color="#77777d"/><stop offset="1" stop-color="#d9d9de"/></linearGradient>
+    <!-- de pen: kwijt bij oefening 1, terug bij de conclusie -->
+    <symbol id="pen" viewBox="0 0 400 60">
+      <path d="M4 30 L60 15 L60 45 Z" fill="url(#gChrome)"/>
+      <path d="M4 30 L18 26.4 L18 33.6 Z" fill="#2a2a2c"/>
+      <rect x="56" y="14" width="70" height="32" rx="5" fill="url(#gChrome)"/>
+      <path d="M72 14v32M84 14v32M96 14v32" stroke="#8d8d92" stroke-width="1.5" opacity=".7"/>
+      <rect x="120" y="11" width="212" height="38" rx="9" fill="url(#gRed)"/>
+      <rect x="126" y="15" width="200" height="7" rx="3.5" fill="#fff" opacity=".35"/>
+      <rect x="318" y="11" width="12" height="38" fill="url(#gChrome)"/>
+      <rect x="328" y="12" width="66" height="36" rx="13" fill="url(#gChrome)"/>
+      <rect x="276" y="3" width="110" height="10" rx="5" fill="url(#gChrome)"/>
+    </symbol>
     <!-- cassettebandje = de opnames -->
     <symbol id="cassette" viewBox="0 0 340 236">
       <rect x="24" y="28" width="300" height="196" rx="20" fill="url(#gRedSide)"/>
@@ -100,16 +113,21 @@
       <h1 class="hero__name split">Esmee Hoetink <span class="acc-w">.icsc</span></h1>
       <p class="hero__aside"><span class="dot" aria-hidden="true"></span>Commerciële Economie, jaar 4 · Vrije Ruimte VRIRUJ20 · HUB 7, G-cluster</p>
     </div>
+    <svg class="pen hero__pen obj3d float" data-tilt viewBox="0 0 400 60" aria-hidden="true"><use href="#pen"/></svg>
+    <a class="badge" href="#bewijzen" aria-label="Naar de bewijzen">
+      <svg class="ring" viewBox="0 0 150 150" aria-hidden="true"><defs><path id="circ" d="M75,75 m-58,0 a58,58 0 1,1 116,0 a58,58 0 1,1 -116,0"/></defs><text><textPath href="#circ" textLength="360" lengthAdjust="spacing">ICSC · ROLE PLAY · VRIJE RUIMTE · BEWIJZEN ·</textPath></text></svg>
+      <span class="core"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M7 7l10 10M17 9v8H9"/></svg></span>
+    </a>
     <div class="strip">
-      <figure class="rv"><img src="assets/img/team-icsc-hero.webp" alt="Het ICSC-team in pak voor de wand van de competitie" width="800" height="1000" style="object-position:50% 30%"><figcaption>Team · ICSC</figcaption></figure>
+      <figure class="pill rv"><img src="assets/img/team-icsc-hero.webp" alt="Het ICSC-team in pak voor de wand van de competitie" width="800" height="1000" style="object-position:50% 30%"><figcaption>Team · ICSC</figcaption></figure>
       <figure class="obj rv" aria-hidden="true"><svg class="obj3d float" data-tilt width="78%" viewBox="0 0 340 236"><use href="#cassette"/></svg></figure>
-      <figure class="rv"><img src="assets/img/role-play-day-2.webp" alt="Twee teamleden lachend in de deuropening op de tweede dag van de role plays" width="1000" height="1627" style="object-position:50% 30%"><figcaption>Role play day 2</figcaption></figure>
+      <figure class="pill rv"><img src="assets/img/role-play-day-2.webp" alt="Twee teamleden lachend in de deuropening op de tweede dag van de role plays" width="1000" height="1627" style="object-position:50% 30%"><figcaption>Role play day 2</figcaption></figure>
       <figure class="obj rv" aria-hidden="true"><svg class="obj3d float" data-tilt width="74%" viewBox="0 0 320 300" style="animation-delay:-3s"><use href="#timer"/></svg></figure>
     </div>
     <div class="hero__statement">
       <h2 class="hero__h split">Portfolio <span class="acc-w">Vrije Ruimte.</span> <span class="dim">Vier bewijzen uit vijf oefengesprekken en één competitie.</span></h2>
       <div>
-        <p class="hero__p">In dit portfolio laat ik met 4 bewijzen zien hoe ik me tijdens de ICSC ontwikkel in de leeruitkomst <b>Waarde creëren</b> en de skill <b>Aanpassingsvermogen</b>.</p>
+        <p class="hero__p">In dit portfolio laat ik met 4 bewijzen zien hoe ik me tijdens de ICSC ontwikkel in de leeruitkomst <b class="mk">Waarde creëren</b> en de skill <b class="mk">Aanpassingsvermogen</b>.</p>
         <div class="btns">
           <a class="btn" href="#bewijzen">Naar de bewijzen <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a>
           <a class="btn btn--ghost" href="#ontwikkeling">Tijdlijn <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a>
@@ -176,6 +194,7 @@
         <p class="rv">Voor de ICSC deed ik mee aan de NCSC, waar mijn team tweede werd en ik zelf niet verder kwam dan de eerste ronde, en aan de Nederlandse salescompetitie.</p>
         <h3 class="rv">Startpunt bij oefening 1 · 22 september</h3>
         <p class="rv">Ik had me goed voorbereid en had er veel zin in, maar mijn tijdsbeheer was een probleem: ik ben een kletser en hield de tijd niet genoeg in de gaten. Ik was ook mijn pen kwijt, waardoor de opening chaotisch was; uiteindelijk kreeg ik een pen van een docent. Mentaal ging ik er wel zelfverzekerd in, meer dan bij oefening 2 en 3, waar de druk en mijn twijfel aan mezelf groter waren.</p>
+        <div class="pen-lost rv" aria-hidden="true"><svg viewBox="0 0 400 60"><use href="#pen"/></svg><span>pen kwijt · 22 sep</span></div>
       </div>
       <div>
         <article class="goal rv"><span class="label label--red">Leerdoel 1</span><h3>De behoefte achterhalen</h3><p>Leren hoe ik in een verkoopgesprek de behoefte van een klant achterhaal en die vertaal naar waarde voor meerdere partijen. Ik wil door goed te luisteren en de juiste vragen te stellen de werkelijke behoefte van directe én indirecte stakeholders boven tafel krijgen.</p></article>
@@ -189,7 +208,7 @@
 <div class="pixels" data-pixels aria-hidden="true"></div>
 
 <!-- ============ MIJN ONTWIKKELING ============ -->
-<section id="ontwikkeling" aria-labelledby="ont-title">
+<section id="ontwikkeling" class="dark" aria-labelledby="ont-title">
   <h2 class="sr" id="ont-title" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Mijn ontwikkeling</h2>
   <div class="stack" data-stack>
     <div class="stack__pin">
@@ -219,7 +238,7 @@
 </section>
 
 <!-- ============ MIJN BEWIJZEN ============ -->
-<section class="sec" id="bewijzen" aria-labelledby="bew-title">
+<section class="sec dark rounded-b" id="bewijzen" aria-labelledby="bew-title">
   <div class="wrap">
     <div class="sec__top">
       <p class="label label--red rv">03 · Mijn bewijzen</p>
@@ -443,7 +462,7 @@
 </article>
 
 <!-- statement -->
-<section class="statement" aria-label="Volgorde in het laatste gesprek">
+<section class="statement dark rounded" aria-label="Volgorde in het laatste gesprek">
   <div class="wrap">
     <h2 class="split">Vragen. Samenvatten. Bevestigen. <em>Presenteren.</em></h2>
     <div class="obj-wrap"><svg class="obj3d float" data-tilt width="min(360px,70vw)" style="width:min(360px,70vw)" viewBox="0 0 320 300" aria-hidden="true"><use href="#timer"/></svg></div>
@@ -458,7 +477,7 @@
   <div class="wrap">
     <div class="sec__top">
       <p class="label label--red rv">04 · Conclusie</p>
-      <h2 class="sec__h split" id="con-title">Je verliest nooit als je <span class="acc-w">niet meedoet</span></h2>
+      <h2 class="sec__h rv" id="con-title">Je verliest nooit als je <span class="pen-found rv"><span class="acc-w">niet meedoet</span><svg class="ink" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M6 13 C80 5 190 18 294 8"/></svg><svg class="pen pen-write" viewBox="0 0 400 60" aria-hidden="true"><use href="#pen"/></svg></span></h2>
     </div>
     <div class="grid-2">
       <div class="polas">
@@ -471,13 +490,13 @@
       </div>
     </div>
     <div class="judges rv" aria-label="Scores van twee judges voor hetzelfde gesprek">
-      <div class="judge judge--a"><span class="label">Judge 1 · hetzelfde gesprek</span><div class="row" aria-hidden="true"><span>9</span><span>9</span><span>9</span><span>9</span><span>9</span></div></div>
-      <div class="judge judge--b"><span class="label">Judge 2 · hetzelfde gesprek</span><div class="row" aria-hidden="true"><span>5</span><span>5</span><span>5</span><span>5</span><span>5</span></div></div>
+      <div class="judge judge--a"><span class="label">Judge 1 · hetzelfde gesprek</span><div class="row" aria-hidden="true" data-flap><span>9</span><span>9</span><span>9</span><span>9</span><span>9</span></div></div>
+      <div class="judge judge--b"><span class="label">Judge 2 · hetzelfde gesprek</span><div class="row" aria-hidden="true" data-flap><span>5</span><span>5</span><span>5</span><span>5</span><span>5</span></div></div>
     </div>
     <div class="prose rv"><p>Toen ik mijn scores terugkreeg, zag ik bij de ene judge alleen maar 9'en en bij de andere alleen maar 5'en, voor hetzelfde gesprek. Daardoor zag ik later in dat je soms ook geluk moet hebben, want goed is natuurlijk niet objectief. Dat maakte het makkelijker te accepteren, al wil ik niet zeggen dat ik niet meer teleurgesteld was. Mijn eerste interne reactie was dat ik niet goed genoeg was. Later besefte ik dat je nooit verliest als je niet meedoet. Ik blijf meedoen, ook al is dat soms spannend, en dat leert me veel over mezelf.</p></div>
     <div class="meter rv">
-      <div><span class="label">Nulmeting Aanpassen</span><b>4</b><span>op 5, aan het begin</span></div>
-      <div><span class="label">Eindmeting Aanpassen</span><b data-count="4.5" data-dec="1" data-from="4">4,5</b><span>op 5, na de ICSC</span></div>
+      <div><span class="label">Nulmeting Aanpassen</span><b class="flap" data-flap>4</b><span>op 5, aan het begin</span></div>
+      <div><span class="label">Eindmeting Aanpassen</span><b class="flap" data-flap>4,5</b><span>op 5, na de ICSC</span></div>
     </div>
     <div class="grid-2">
       <div class="prose rv">
@@ -571,7 +590,18 @@
 
 </main>
 
-<footer class="foot">
+<footer class="foot dark">
+  <svg class="chrome" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="gTube" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2a2c"/><stop offset=".22" stop-color="#f5f5f7"/><stop offset=".4" stop-color="#8d8d92"/><stop offset=".55" stop-color="#1c1c1e"/><stop offset=".72" stop-color="#c9c9ce"/><stop offset=".86" stop-color="#fafafa"/><stop offset="1" stop-color="#3a3a3d"/></linearGradient>
+      <filter id="liquid" x="-20%" y="-30%" width="140%" height="160%"><feTurbulence type="fractalNoise" baseFrequency="0.005 0.011" numOctaves="2" seed="4" result="n"><animate attributeName="baseFrequency" dur="20s" values="0.005 0.011;0.008 0.015;0.005 0.011" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="110" xChannelSelector="R" yChannelSelector="G"/></filter>
+    </defs>
+    <g filter="url(#liquid)"><g id="chromeG" fill="none" stroke="url(#gTube)" stroke-linecap="round">
+      <path d="M-80 250 C180 120 340 380 600 250 S1000 120 1280 260" stroke-width="86"/>
+      <path d="M-80 330 C220 430 420 200 640 320 S1040 420 1280 300" stroke-width="54" opacity=".85"/>
+      <path d="M-80 190 C260 260 480 90 700 190 S1080 250 1280 170" stroke-width="34" opacity=".7"/>
+    </g></g>
+  </svg>
   <div class="wrap">
     <p class="foot__big split">Ik blijf <em>meedoen.</em></p>
     <nav class="pills" aria-label="Snel naar">

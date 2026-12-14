@@ -67,6 +67,31 @@
     for (let i = 0; i < 63; i++) { const c = document.createElement('i'); if (on.includes(i)) c.className = 'r'; el.append(c); }
   });
 
+  // Beursbord: cijfers klappen om tot de echte waarde
+  const flapIn = (el) => {
+    const cells = el.children.length ? [...el.children] : [el];
+    cells.forEach((c, i) => {
+      const final = c.textContent; if (reduce) return;
+      let n = 0; const steps = 10 + i * 3;
+      const tick = () => {
+        n++;
+        c.textContent = n >= steps ? final : final.replace(/\d/g, () => String(Math.floor(Math.random() * 10)));
+        c.classList.remove('flip'); void c.offsetWidth; c.classList.add('flip');
+        if (n < steps) setTimeout(tick, 70);
+      };
+      setTimeout(tick, 120);
+    });
+  };
+  const fio = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (e.isIntersecting) { fio.unobserve(e.target); flapIn(e.target); }
+  }), { threshold: 0.6 });
+  $$('[data-flap]').forEach((el) => fio.observe(el));
+
+  // Vloeibare chrome in de footer beweegt mee met de muis
+  const chromeG = document.getElementById('chromeG');
+  const chromeSvg = document.querySelector('.chrome');
+  if (reduce && chromeSvg && chromeSvg.pauseAnimations) chromeSvg.pauseAnimations();
+
   // Pixelbanden tussen hoofdstukken
   const bands = $$('[data-pixels]').map((el) => {
     const cols = getComputedStyle(el).getPropertyValue('--cols').trim() || 24;
@@ -119,6 +144,7 @@
       const c = (r.top + r.height / 2) / vh - 0.5;
       t.style.transform = `perspective(900px) rotateY(${(mx * 18).toFixed(2)}deg) rotateX(${(-my * 12 + c * 10).toFixed(2)}deg) rotateZ(${(c * -4).toFixed(2)}deg)`;
     });
+    if (chromeG && !reduce) chromeG.setAttribute('transform', `translate(${(mx * 60).toFixed(1)} ${(my * 40).toFixed(1)}) rotate(${(mx * 3).toFixed(2)} 600 300)`);
     requestAnimationFrame(frame);
   };
   requestAnimationFrame(frame);
