@@ -19,6 +19,15 @@
     history.replaceState(null, '', '#' + id);
   }));
 
+  // Menu op telefoon
+  const nav = document.querySelector('.nav'); const menuBtn = document.querySelector('.nav__menu');
+  if (nav && menuBtn) {
+    const setMenu = (open) => { nav.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', String(open)); menuBtn.firstElementChild.textContent = open ? 'Sluiten' : 'Menu'; document.documentElement.style.overflow = open ? 'hidden' : ''; if (lenis) open ? lenis.stop() : lenis.start(); };
+    menuBtn.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+    document.querySelector('.nav__links').addEventListener('click', (e) => { if (e.target.closest('a') && nav.classList.contains('open')) setMenu(false); }, true);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menuBtn.focus(); } });
+  }
+
   // Slides vergroten
   const box = document.querySelector('.lightbox');
   if (box) {
@@ -122,6 +131,26 @@
   let mx = 0, my = 0;
   if (!reduce) window.addEventListener('pointermove', (e) => { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; }, { passive: true });
 
+  // Woorden lichten een voor een op terwijl je scrolt
+  const scrubs = $$('.scrub').map((el) => {
+    const walk = (node) => [...node.childNodes].forEach((n) => {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach((part) => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.append(part); return; }
+          const w = document.createElement('span'); w.className = 'sw'; w.textContent = part; frag.append(w);
+        });
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1) walk(n);
+    });
+    walk(el);
+    return { el, words: $$('.sw', el) };
+  });
+
+  // Foto's en objecten bewegen elk met hun eigen snelheid
+  const movers = $$('[data-speed]').map((el) => ({ el, v: parseFloat(el.dataset.speed), img: el.querySelector(':scope > img') }));
+
   const bar = document.querySelector('.progress');
   const clocks = $$('[data-clock]');
   const frame = () => {
@@ -147,6 +176,21 @@
       cards.forEach((c, i) => c.classList.toggle('on', i === idx));
     }
 
+    if (!reduce) {
+      scrubs.forEach(({ el, words }) => {
+        const r = el.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) return;
+        const k = Math.min(1, Math.max(0, (vh * 0.92 - r.top) / (vh * 0.45 + r.height * 0.6)));
+        const n = Math.round(k * words.length);
+        words.forEach((w, i) => w.classList.toggle('on', i < n));
+      });
+      const f = innerWidth < 700 ? 0.5 : 1;
+      movers.forEach(({ el, v, img }) => {
+        const r = el.getBoundingClientRect(); if (r.bottom < -300 || r.top > vh + 300) return;
+        const d = r.top + r.height / 2 - vh / 2;
+        el.style.setProperty('--py', (d * v * f).toFixed(1) + 'px');
+        if (img) img.style.setProperty('--iy', (d * -0.05 * f).toFixed(1) + 'px');
+      });
+    }
     if (!reduce) tilts.forEach((t) => {
       const r = t.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) return;
       const c = (r.top + r.height / 2) / vh - 0.5;

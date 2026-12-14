@@ -527,3 +527,65 @@ a{color:inherit}
 .tl .pen-stop::before{display:none}
 .weights__bar span:last-child{min-width:132px}
 @media(max-width:600px){.radar text{font-size:16px}.radar{margin-inline:-12px}}
+
+/* ===== v5 · review-fixes ===== */
+/* Contrast */
+.hero__h .dim{color:#6f6a60}
+.brand .acc-w{color:var(--red-2)}
+.goal--red .label,.crit--red .label,.tile:nth-child(2) .label,.tile:nth-child(2) p,.steps li.final time,.steps li.final span,.weights__bar span.on i,.weights__bar span.on b{color:#fff}
+.stack__words{color:#7a7a80}
+/* Laptop: titel, zin en knop op het eerste scherm */
+@media(min-width:861px){
+  .hero{padding-top:92px}
+  .hero__name{font-size:clamp(46px,6.4vw,104px)}
+  .strip{margin:22px 0 22px;aspect-ratio:auto}
+  .strip figure{aspect-ratio:4/2.7}
+  .hero__h{font-size:clamp(32px,3.6vw,54px)}
+  .hero__pen{top:218px;width:min(320px,28vw)}
+  .badge{top:180px}
+}
+@media(min-width:861px) and (max-height:820px){.strip figure{aspect-ratio:4/2.4}}
+/* Bewijzen: criterium groot bovenaan, rustigere blokken */
+.crit--red p{font-family:var(--head);font-weight:500;font-size:clamp(18px,1.7vw,22px);line-height:1.4;letter-spacing:-.01em}
+.crit--red .label{font-size:12px;letter-spacing:.14em}
+.proud{background:var(--panel);color:var(--text);border:1px solid var(--line);border-left:6px solid var(--red)}
+.proud .label{color:var(--red-2)}
+.proud p{color:var(--white)}
+/* Tikzones */
+.totop{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+/* Tablet: footer-chrome niet buiten beeld */
+.foot,body{overflow-x:clip}
+/* Menu op telefoon */
+.nav__menu{display:none}
+@media(max-width:760px){
+  .nav__menu{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--white);font:600 14px/1 var(--head);cursor:pointer}
+  .nav__menu i,.nav__menu i::before{display:block;width:16px;height:2px;background:currentColor;position:relative;transition:transform .25s}
+  .nav__menu i::before{content:"";position:absolute;top:5px}
+  .nav__menu[aria-expanded="true"] i{transform:rotate(45deg)}
+  .nav__menu[aria-expanded="true"] i::before{transform:rotate(-90deg);top:0}
+  .brand{display:block}
+  .nav__links{position:fixed;inset:58px 0 0 0;display:none;flex-direction:column;gap:4px;padding:24px 20px;background:var(--bg);overflow:auto}
+  .nav.open .nav__links{display:flex}
+  .nav__links a{font-family:var(--head);font-weight:600;font-size:28px;letter-spacing:-.03em;color:var(--white);padding:12px 8px;min-height:56px}
+  .clock{display:none}
+}
+/* Woorden lichten op tijdens scrollen, foto's met eigen snelheid */
+.scrub .sw{opacity:.18;transition:opacity .3s linear}
+.scrub .sw.on{opacity:1}
+[data-speed]{translate:0 var(--py,0px)}
+.strip figure.pill img{scale:1.14;translate:0 var(--iy,0px)}
+@media (prefers-reduced-motion:reduce){.scrub .sw{opacity:1}[data-speed]{translate:none}.strip figure.pill img{scale:1;translate:none}}
+.dark .plist .t{color:#a3a3a9}
+.stack__card small{opacity:1}
+@media(max-width:900px){.weights__bar{flex-wrap:wrap}.weights__bar span,.weights__bar span:last-child{flex:1 1 30%;min-width:0}.weights__bar span.on{flex-basis:100%}}
+.rbar .bar i{background:#6f6a60}
+.meter div:last-child .label,.meter div:last-child span{color:#fff}
+@media(min-width:861px){
+  .badge{top:auto;bottom:30px;width:124px;height:124px}
+  .badge svg.ring text{font-size:10px}
+  .badge .core{width:44px;height:44px}
+  .hero__pen{top:246px;width:min(300px,26vw)}
+}
+@media(min-width:861px){.badge{bottom:-34px}}
+@media(max-width:760px){.nav.open{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg)}}
+@media(max-width:860px){.pen-hint{display:none}}

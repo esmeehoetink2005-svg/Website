@@ -11,6 +11,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e3141c'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-style='italic' font-size='36' fill='%23fff' text-anchor='middle'%3EE%3C/text%3E%3C/svg%3E">
+<meta property="og:title" content="Portfolio Vrije Ruimte · Esmee Hoetink">
+<meta property="og:description" content="Vier bewijzen uit mijn voorbereiding op de ICSC: Waarde creëren en Aanpassingsvermogen.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#f2eee5">
 </head>
 <body>
 <a class="skip" href="#main">Naar de inhoud</a>
@@ -79,7 +84,8 @@
 <nav class="nav" aria-label="Hoofdnavigatie">
   <div class="wrap">
     <a class="brand" href="#home">Esmee Hoetink <span class="acc-w">icsc</span></a>
-    <ul class="nav__links">
+    <button class="nav__menu" type="button" aria-expanded="false" aria-controls="navlinks"><span>Menu</span><i aria-hidden="true"></i></button>
+    <ul class="nav__links" id="navlinks">
       <li><a href="#home">Home</a></li>
       <li><a href="#startpunt">Startpunt</a></li>
       <li><a href="#ontwikkeling">Ontwikkeling</a></li>
@@ -107,10 +113,10 @@
       <span class="core"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M7 7l10 10M17 9v8H9"/></svg></span>
     </a>
     <div class="strip">
-      <figure class="pill rv"><img src="assets/img/team-icsc-hero.webp" alt="Het ICSC-team in pak voor de wand van de competitie" width="800" height="1000" style="object-position:50% 30%"><figcaption>Team · ICSC</figcaption></figure>
-      <figure class="obj rv" aria-hidden="true"><svg class="obj3d float" data-tilt width="78%" viewBox="0 0 340 236"><use href="#cassette"/></svg></figure>
-      <figure class="pill rv"><img src="assets/img/role-play-day-2.webp" alt="Twee teamleden lachend in de deuropening op de tweede dag van de role plays" width="1000" height="1627" style="object-position:50% 30%"><figcaption>Role play day 2</figcaption></figure>
-      <figure class="obj rv" aria-hidden="true"><svg class="obj3d float" data-tilt width="74%" viewBox="0 0 320 300" style="animation-delay:-3s"><use href="#timer"/></svg></figure>
+      <figure class="pill rv" data-speed="-0.08"><img src="assets/img/team-icsc-hero.webp" alt="Het ICSC-team in pak voor de wand van de competitie" width="800" height="1000" style="object-position:50% 30%"><figcaption>Team · ICSC</figcaption></figure>
+      <figure class="obj rv" data-speed="0.12" aria-hidden="true"><svg class="obj3d float" data-tilt width="78%" viewBox="0 0 340 236"><use href="#cassette"/></svg></figure>
+      <figure class="pill rv" data-speed="-0.03"><img src="assets/img/role-play-day-2.webp" alt="Twee teamleden lachend in de deuropening op de tweede dag van de role plays" width="1000" height="1627" style="object-position:50% 30%"><figcaption>Role play day 2</figcaption></figure>
+      <figure class="obj rv" data-speed="0.18" aria-hidden="true"><svg class="obj3d float" data-tilt width="74%" viewBox="0 0 320 300" style="animation-delay:-3s"><use href="#timer"/></svg></figure>
     </div>
     <div class="hero__statement">
       <h2 class="hero__h split">Portfolio <span class="acc-w">Vrije Ruimte.</span> <span class="dim">Vier bewijzen uit vijf oefengesprekken, op weg naar de competitie.</span></h2>
@@ -130,7 +136,7 @@
     <div class="sec__top">
       <p class="label label--red rv">00 · Waar gaat dit over?</p>
       <h2 class="sec__h split" id="intro-title">De ICSC als mijn <span class="acc-w">Vrije Ruimte</span></h2>
-      <p class="sec__intro rv">Mijn invulling van de Vrije Ruimte is deelname aan de ICSC: de casus voorbereiden, een script schrijven, oefenen en de competitieweek in Amerika.</p>
+      <p class="sec__intro rv scrub">Mijn invulling van de Vrije Ruimte is deelname aan de ICSC: de casus voorbereiden, een script schrijven, oefenen en de competitieweek in Amerika.</p>
     </div>
     <div class="cards3">
       <article class="card rv">
@@ -143,7 +149,7 @@
       </article>
       <article class="card rv">
         <div class="card__vis" aria-hidden="true"><div class="pix" data-pix></div></div>
-        <div class="card__body"><span class="label label--red">Opbouw</span><h3>Vier bewijzen</h3><p>Startsituatie, de 4 bewijzen met hun ontwikkeling, conclusie en bijlagen. Ik lever 2 bewijzen voor de leeruitkomst en 2 voor de skill, en geen enkel fragment telt dubbel.</p></div>
+        <div class="card__body"><span class="label label--red">Opbouw</span><h3>Vier bewijzen</h3><p>Startsituatie, de 4 bewijzen met hun ontwikkeling, conclusie en bijlagen. Ik lever 2 bewijzen voor de leeruitkomst en 2 voor de skill, en geen enkel fragment telt voor zowel de leeruitkomst als de skill.</p></div>
       </article>
     </div>
     <div class="weights rv"><span class="label">Zo telt de jury · ICSC-beoordelingsformulier rollenspel</span><div class="weights__bar"><span style="--w:5" class=""><b>5%</b><i>Opening</i></span><span style="--w:45" class="on"><b>45%</b><i>Needs-ID</i></span><span style="--w:10" class=""><b>10%</b><i>Presentatie</i></span><span style="--w:15" class=""><b>15%</b><i>Bezwaren</i></span><span style="--w:10" class=""><b>10%</b><i>Commitment</i></span><span style="--w:10" class=""><b>10%</b><i>Communicatie</i></span><span style="--w:5" class=""><b>5%</b><i>Geloofwaardigheid</i></span></div></div>
@@ -169,7 +175,7 @@
     </div>
     <div class="grid-2">
       <div class="prose">
-        <p class="kern rv">Ik start met een zelfinschatting van 4 op 5 voor Aanpassen en ik wil mezelf meten aan mijn eigen voortgang, niet aan anderen.</p>
+        <p class="kern rv scrub">Ik start met een zelfinschatting van 4 op 5 voor Aanpassen en ik wil mezelf meten aan mijn eigen voortgang, niet aan anderen.</p>
         <p class="rv">Mijn spindiagram is een zelfinschatting op 12 skills, op een schaal van 1 tot 5. De sterkste punten zijn Communicatief, Aanpassen, Leidinggevend en Doorzettingsvermogen (allemaal 4), het laagste punt is Kritisch denken (2). Mijn 4 op Aanpassen is mijn nulmeting. In de bewijzen kijk ik of die inschatting klopt.</p>
         <figure class="radar rv">
           <svg viewBox="0 0 600 470" role="img" aria-label="Spindiagram nulmeting, zelfinschatting op 12 skills: Communicatief 4, Samenwerken 3, Initiatief nemen 3, Aanpassen 4, Creatief 3, Leidinggevend 4, Commercieel bewust 3, Verantwoordelijkheidsbesef 3, Kritisch denken 2, Problemen oplossen 3, Doorzettingsvermogen 4, Nieuwsgierig 3"><g class="rgrid"><circle cx="300" cy="230" r="30" class="rg"/><circle cx="300" cy="230" r="60" class="rg"/><circle cx="300" cy="230" r="90" class="rg"/><circle cx="300" cy="230" r="120" class="rg"/><circle cx="300" cy="230" r="150" class="rg"/><line x1="300" y1="230" x2="300.0" y2="80.0" class="rg"/><line x1="300" y1="230" x2="375.0" y2="100.1" class="rg"/><line x1="300" y1="230" x2="429.9" y2="155.0" class="rg"/><line x1="300" y1="230" x2="450.0" y2="230.0" class="rg"/><line x1="300" y1="230" x2="429.9" y2="305.0" class="rg"/><line x1="300" y1="230" x2="375.0" y2="359.9" class="rg"/><line x1="300" y1="230" x2="300.0" y2="380.0" class="rg"/><line x1="300" y1="230" x2="225.0" y2="359.9" class="rg"/><line x1="300" y1="230" x2="170.1" y2="305.0" class="rg"/><line x1="300" y1="230" x2="150.0" y2="230.0" class="rg"/><line x1="300" y1="230" x2="170.1" y2="155.0" class="rg"/><line x1="300" y1="230" x2="225.0" y2="100.1" class="rg"/></g><g class="rshape"><polygon points="300.0,110.0 345.0,152.1 377.9,185.0 420.0,230.0 377.9,275.0 360.0,333.9 300.0,320.0 255.0,307.9 248.0,260.0 210.0,230.0 196.1,170.0 255.0,152.1" class="rp"/><circle cx="300.0" cy="110.0" r="4.5" class="rd"/><circle cx="345.0" cy="152.1" r="4.5" class="rd"/><circle cx="377.9" cy="185.0" r="4.5" class="rd"/><circle cx="420.0" cy="230.0" r="7" class="rd hl"/><circle cx="377.9" cy="275.0" r="4.5" class="rd"/><circle cx="360.0" cy="333.9" r="4.5" class="rd"/><circle cx="300.0" cy="320.0" r="4.5" class="rd"/><circle cx="255.0" cy="307.9" r="4.5" class="rd"/><circle cx="248.0" cy="260.0" r="4.5" class="rd"/><circle cx="210.0" cy="230.0" r="4.5" class="rd"/><circle cx="196.1" cy="170.0" r="4.5" class="rd"/><circle cx="255.0" cy="152.1" r="4.5" class="rd"/></g><text x="300" y="60" text-anchor="middle">Communicatief · 4</text><text x="383" y="90" text-anchor="start">Samenwerken · 3</text><text x="444" y="151" text-anchor="start">Initiatief nemen · 3</text><text x="466" y="234" text-anchor="start" class="hl">Aanpassen · 4</text><text x="444" y="317" text-anchor="start">Creatief · 3</text><text x="383" y="378" text-anchor="start">Leidinggevend · 4</text><text x="300" y="410" text-anchor="middle">Commercieel bewust · 3</text><text x="217" y="378" text-anchor="end">Verantwoordelijkheidsbesef · 3</text><text x="156" y="317" text-anchor="end">Kritisch denken · 2</text><text x="134" y="234" text-anchor="end">Problemen oplossen · 3</text><text x="156" y="151" text-anchor="end">Doorzettingsvermogen · 4</text><text x="217" y="90" text-anchor="end">Nieuwsgierig · 3</text></svg>
@@ -268,24 +274,24 @@
         <div class="block prose rv" id="b1-aansluiting">
           <span class="label label--red">Hoe sluit dit aan op het criterium?</span>
           <h3>Directe stakeholders: wie beslist?</h3>
-          <p>In oefening 2 vroeg ik naar zijn rol en of er nog iemand meebeslist (03:16 tot 04:43). Dat bleek Max, de CIO. Mijn gesprekspartner beslist zelf niet. In oefening 3 begon ik met de vraag hoe hij bij het besluit betrokken is (03:19). Dat leverde Marcus Bell op (04:05), de IT-directeur, naast mijn gesprekspartner die de financiën en de klanten doet.</p>
-          <figure class="quote"><q>Besides yourself, is anyone else around FBMC typically involved in decisions like these?</q><time>oefening 2 · 03:16</time></figure>
-          <p>In mijn laatste gesprek vroeg ik hoe het besluitvormingsproces eruit zou zien (04:14). Daar kwam Alex uit (04:35), de andere mede-eigenaar, die bij een volgend gesprek aanschuift. Daarna vroeg ik naar zijn tijdlijn (04:43) en controleerde ik de gegevens die ik over FBMC had gevonden: 50 jaar actief, 30 miljoen omzet, samenwerking met Leavitt (05:10).</p>
+          <p>In oefening 2 vroeg ik naar zijn rol en of er nog iemand meebeslist. Dat bleek Max, de CIO. Mijn gesprekspartner beslist zelf niet. In oefening 3 begon ik met de vraag hoe hij bij het besluit betrokken is. Dat leverde Marcus Bell op, de IT-directeur, naast mijn gesprekspartner die de financiën en de klanten doet.</p>
+          <figure class="quote"><q>Besides yourself, is anyone else around FBMC typically involved in decisions like these?</q><time>oefening 2</time></figure>
+          <p>In mijn laatste gesprek vroeg ik hoe het besluitvormingsproces eruit zou zien. Daar kwam Alex uit, de andere mede-eigenaar, die bij een volgend gesprek aanschuift. Daarna vroeg ik naar zijn tijdlijn en controleerde ik de gegevens die ik over FBMC had gevonden: 50 jaar actief, 30 miljoen omzet, samenwerking met Leavitt.</p>
           <h3>Indirecte stakeholders: het team en de klanten</h3>
-          <p>In oefening 2 vroeg ik wat er zou gebeuren als de aanval was gelukt (09:35 tot 11:21). Het antwoord ging over reputatie en klanten, tot 120.000 dollar per jaar. Over het team hoorde ik dat ze met 12 tools werken, dat het hectisch is en dat er iemand kan opstappen. Toen ik vroeg wat dat kost, kreeg ik "hard to say in exact measures".</p>
+          <p>In oefening 2 vroeg ik wat er zou gebeuren als de aanval was gelukt. Het antwoord ging over reputatie en klanten, tot 120.000 dollar per jaar. Over het team hoorde ik dat ze met 12 tools werken, dat het hectisch is en dat er iemand kan opstappen. Toen ik vroeg wat dat kost, kreeg ik "hard to say in exact measures".</p>
           <p>In mijn laatste gesprek kreeg ik per groep een getal:</p>
         </div>
         <ol class="steps rv" aria-label="Opbouw in het laatste gesprek, 15 oktober">
-          <li><time>06:49</time><b>5 → 11</b><span>team normaal ongeveer vijf, opgeschaald naar elf</span></li>
-          <li><time>08:56</time><b>$20.000</b><span>vertrouwen van een kleine klant</span></li>
-          <li><time>09:08</time><b>6 cijfers</b><span>bij een grote klant</span></li>
-          <li><time>09:36</time><b>5 divisies</b><span>werken niet goed samen</span></li>
-          <li><time>09:55</time><b>Samen­vatting</b><span>incident, elf mensen, risico dat klanten weglopen</span></li>
-          <li class="final"><time>10:12</time><b>Bevestigd</b><span>pas daarna presentatie (10:48)</span></li>
+          <li><b>5 → 11</b><span>team normaal ongeveer vijf, opgeschaald naar elf</span></li>
+          <li><b>$20.000</b><span>vertrouwen van een kleine klant</span></li>
+          <li><b>6 cijfers</b><span>bij een grote klant</span></li>
+          <li><b>5 divisies</b><span>werken niet goed samen</span></li>
+          <li><b>Samen­vatting</b><span>incident, elf mensen, risico dat klanten weglopen</span></li>
+          <li class="final"><b>Bevestigd</b><span>pas daarna presentatie</span></li>
         </ol>
         <div class="block prose rv"><p>In oefening 2 vroeg ik al naar het team en de klanten. In mijn laatste gesprek kreeg ik per groep een concreet getal, vroeg ik expliciet naar het besluitvormingsproces en vatte ik alles samen voor ik ging presenteren.</p></div>
-        <div class="block rv" id="b1-inzicht"><span class="label label--red">Belangrijkste inzicht</span><div class="insight"><p>In oefening 2 vroeg ik of ontdekken binnen vijf minuten snel genoeg zou zijn. Het antwoord was "I'm not the expert, so I don't know" (13:20 tot 13:26). Een mede-eigenaar is meestal niet technisch, dus daar kan hij niets over zeggen. Dat leerde ik van Michael. Op businessniveau vragen werkt beter, naar klanten, geld en het team. In mijn laatste gesprek deed ik dat.</p></div></div>
-        <div class="block rv" id="b1-trots"><div class="proud"><span class="label">Waar ben ik trots op?</span><p>In het laatste gesprek snapte ik de context veel beter. Ik wist wat een manager belangrijk vindt, en door Michaels tip om op bedrijfsniveau te verkopen bleef ik weg van het technische. Ik ben trots op twee momenten. Bij 04:14 vroeg ik hoe de beslissing wordt genomen. Ik kreeg de naam Alex en een tijdlijn, waardoor ik wist wie er beslist en wanneer. Tussen 06:49 en 10:12 bouwde ik het stap voor stap op, van een team van vijf naar elf, naar 20.000 dollar, naar een bedrag van zes cijfers en vijf divisies. Daarna vatte ik samen en liet ik hem bevestigen, zodat het zijn eigen situatie was.</p></div></div>
+        <div class="block rv" id="b1-inzicht"><span class="label label--red">Belangrijkste inzicht</span><div class="insight"><p>In oefening 2 vroeg ik of ontdekken binnen vijf minuten snel genoeg zou zijn. Het antwoord was "I'm not the expert, so I don't know". Een mede-eigenaar is meestal niet technisch, dus daar kan hij niets over zeggen. Dat leerde ik van Michael. Op businessniveau vragen werkt beter, naar klanten, geld en het team. In mijn laatste gesprek deed ik dat.</p></div></div>
+        <div class="block rv" id="b1-trots"><div class="proud"><span class="label">Waar ben ik trots op?</span><p>In het laatste gesprek snapte ik de context veel beter. Ik wist wat een manager belangrijk vindt, en door Michaels tip om op bedrijfsniveau te verkopen bleef ik weg van het technische. Ik ben trots op twee momenten. Eerst vroeg ik hoe de beslissing wordt genomen. Ik kreeg de naam Alex en een tijdlijn, waardoor ik wist wie er beslist en wanneer. Daarna bouwde ik het stap voor stap op, van een team van vijf naar elf, naar 20.000 dollar, naar een bedrag van zes cijfers en vijf divisies. Tot slot vatte ik samen en liet ik hem bevestigen, zodat het zijn eigen situatie was.</p></div></div>
         <p class="origin rv" id="b1-herkomst"><strong>Herkomst.</strong> Eigen opnames van 28 september, 9 oktober en 15 oktober, uitgetypt (bijlage 5, in het Engels). Toestemming van de acteurs: <span class="todo">invullen</span>. Het stakeholderoverzicht maakte ik zelf <span class="todo">bevestigen</span> vóór het laatste gesprek. AI gebruikte ik voor het opschonen van de transcripties en het verdelen per spreker. De vragen en keuzes zijn van mij <span class="todo">bevestigen</span>.</p>
       </div>
     </div>
@@ -317,13 +323,13 @@
         <div class="block prose rv" id="b2-aansluiting">
           <span class="label label--red">Hoe sluit dit aan op het criterium?</span>
           <h3>Op verschillende manieren waarde laten zien</h3>
-          <p>In mijn laatste gesprek (presentatie van 10:48 tot het einde bij 15:08) koppel ik mijn presentatie aan wat de acteur eerder vertelde en laat ik waarde op meer manieren zien.</p>
+          <p>In mijn laatste gesprek koppel ik mijn presentatie aan wat de acteur eerder vertelde en laat ik waarde op meer manieren zien.</p>
         </div>
         <div class="tiles rv" aria-label="Vier soorten waarde in het laatste gesprek">
           <div class="tile"><span class="label label--red">Tijd · speed</span><b>&lt; 5 min</b><p>Zoiets hoeft niet in meer dan vier maanden te gebeuren, maar kan binnen vijf minuten onder controle zijn.</p></div>
           <div class="tile"><span class="label">Capaciteit</span><b><span data-count="20" data-from="100">20</span> meldingen</b><p>Nu vijf mensen, die met force multiplier twintig meldingen aankunnen, zodat ze niet naar zes of elf mensen hoeven.</p></div>
           <div class="tile"><span class="label label--red">Vertrouwen</span><b>Klantdata</b><p>Gekoppeld aan zijn zorg om de klantinformatie veilig te houden.</p></div>
-          <div class="tile"><span class="label label--red">Groei · 14:38</span><b><span data-count="10">10</span>%</b><p>Gekoppeld aan zijn doel van 10% groei.</p></div>
+          <div class="tile"><span class="label label--red">Groei</span><b><span data-count="10">10</span>%</b><p>Gekoppeld aan zijn doel van 10% groei.</p></div>
         </div>
         <div class="block prose rv">
           <p>De klantcase onderbouwt dit met een verzekeraar in dezelfde branche, met kleine teams en veel tools die niet goed samenwerkten. Op de slide staan +200% zichtbaarheid, -80% alertruis en -70% responstijd. In het gesprek zeg ik dat ze van 100 meldingen naar 20 gingen. Na elk onderdeel vraag ik:</p>
@@ -358,33 +364,33 @@
           <aside class="pen-stop pen-stop--full rv" aria-label="De pen, deel 3 van 4"><svg viewBox="0 0 400 60" aria-hidden="true"><use href="#pen"/></svg><div><span class="label">De pen · 3/4 · 9 okt, oefening 3</span><p>Ik had veel op mijn blaadjes geschreven om structuur te houden, maar had daardoor weinig schrijfruimte en kreeg stress.</p></div></aside>
           <p>Ik stopte met opnemen, zei dat ik even niet wist hoe ik verder moest en sprak met de vier mensen die in de kamer zaten. Zij vroegen of ik wilde stoppen. Ik zei nee en we gingen door. Zij vonden het supergoed gaan, wat ik zelf niet doorhad. Dat gaf me motivatie. Daarna pakte ik het gesprek weer op met een woord uit het antwoord van de acteur: "foundation".</p>
         </div>
-        <div class="call rv" role="img" aria-label="Oefening 3 bestaat uit twee opnames: deel 1 tot 07:41, een black-out van ongeveer twee minuten, en deel 2 waarin het gesprek binnen drie minuten weer op niveau is.">
-          <div class="call__legend"><span>Deel 1 · 00:00</span><span>Deel 2 · vanaf terugkeer</span></div>
+        <div class="call rv" role="img" aria-label="Oefening 3 bestaat uit twee opnames: deel 1, een black-out van ongeveer twee minuten, en deel 2 waarin het gesprek binnen drie minuten weer op niveau is.">
+          <div class="call__legend"><span>Deel 1</span><span>Deel 2 · na de black-out</span></div>
           <div class="call__track"><div class="seg--a" style="flex:7.7"></div><div class="seg--gap" style="flex:2">SIGNAL LOST</div><div class="seg--b" style="flex:3.1"></div></div>
           <div class="call__marks">
-            <div class="mark"><time>07:28</time>Vraag naar de reactietijd; 's nachts kijkt niemand mee</div>
-            <div class="mark mark--lost"><time>07:41 · ±2 min</time>Opname gestopt, black-out</div>
-            <div class="mark mark--back"><time>00:00:03</time>Terug met het haakje "foundation"</div>
-            <div class="mark mark--back"><time>01:31 → 03:00</time>Samenvatting, daarna top 20 klanten, 10 miljoen omzet per jaar</div>
+            <div class="mark"><time>Eind deel 1</time>Vraag naar de reactietijd; 's nachts kijkt niemand mee</div>
+            <div class="mark mark--lost"><time>± 2 minuten</time>Opname gestopt, black-out</div>
+            <div class="mark mark--back"><time>Begin deel 2</time>Terug met het haakje "foundation"</div>
+            <div class="mark mark--back"><time>Binnen 3 minuten</time>Samenvatting, daarna top 20 klanten, 10 miljoen omzet per jaar</div>
           </div>
         </div>
         <p class="rv" style="font-size:14px;color:var(--grey)">Foto's van mijn volgeschreven aantekeningenblad en van mijn nieuwe indeling: <span class="todo">invullen</span></p>
         <div class="block prose rv" id="b3-aansluiting">
           <span class="label label--red">Hoe sluit dit aan op de indicatoren?</span>
           <h3>Ik heb korte tijd nodig om effectief te gaan werken als omstandigheden zijn veranderd</h3>
-          <figure class="quote"><q>You said something about having a good foundation. Can you tell me a little bit more about the foundation you're currently having?</q><time>deel 2 · 00:00:03</time></figure>
-          <p>Daarna vroeg ik door op de reactietijd van 10 uur en op de werkdruk van het team (00:00:25 tot 00:00:51). Bij 01:31 vatte ik samen wat ik had gehoord. Bij 02:58 kreeg ik de impact boven tafel: de top 20 klanten, 10 miljoen omzet per jaar (03:00). Binnen drie minuten na mijn terugkeer was het gesprek dus weer op het niveau van voor de black-out, met een bedrag erbij.</p>
+          <figure class="quote"><q>You said something about having a good foundation. Can you tell me a little bit more about the foundation you're currently having?</q><time>oefening 3 · begin deel 2</time></figure>
+          <p>Daarna vroeg ik door op de reactietijd van 10 uur en op de werkdruk van het team. Vervolgens vatte ik samen wat ik had gehoord. Toen kreeg ik de impact boven tafel: de top 20 klanten, 10 miljoen omzet per jaar. Binnen drie minuten na mijn terugkeer was het gesprek dus weer op het niveau van voor de black-out, met een bedrag erbij.</p>
           <h3>Ik onderneem acties om me zo snel mogelijk aan te passen aan nieuwe omstandigheden</h3>
-          <p>Naar aanleiding van oefening 3 heb ik twee vluchtroutes voor als ik vastloop. In het tweede deel van oefening 3 zie je beide terug: het haakje "foundation" bij 00:00:03 en de samenvatting bij 01:31.</p>
+          <p>Naar aanleiding van oefening 3 heb ik twee vluchtroutes voor als ik vastloop. In het tweede deel van oefening 3 zie je beide terug: het haakje "foundation" en de samenvatting.</p>
         </div>
         <div class="routes rv">
           <div class="route"><span class="label label--red">Vluchtroute 1</span><h4><em>Samenvatten</em></h4><p>Ik vat samen wat ik heb gehoord, zodat ik mezelf tijd geef om nieuwe punten te vinden.</p></div>
           <div class="route"><span class="label label--red">Vluchtroute 2</span><h4><em>Doorpakken</em></h4><p>Ik pak door op het laatste wat de ander zei, zodat ik altijd een haakje heb.</p></div>
         </div>
         <div class="block prose rv">
-          <p>Een tweede actie betreft het AI-bezwaar van de klant. In oefening 2 kwam dat op (11:52 tot 12:34). Ik antwoordde toen kort en schoof het door: "I will deep dive into that later". Daarna heb ik een betere reactie geoefend <span class="todo">invullen: hoe en met wie</span>. In mijn laatste gesprek kwam het bezwaar opnieuw:</p>
-          <figure class="quote"><q>Isn't this something AI can help us already?</q><time>laatste gesprek · 12:18</time></figure>
-          <p>Ik vroeg eerst waar de vraag vandaan kwam (12:35), gaf antwoord en controleerde of mijn antwoord klopte (13:44, "did I address your question correct?"). Het is geen verrassing meer, want ik had het geoefend. Dat laat zien dat ik het na oefening 2 anders ben gaan aanpakken.</p>
+          <p>Een tweede actie betreft het AI-bezwaar van de klant. In oefening 2 kwam dat op. Ik antwoordde toen kort en schoof het door: "I will deep dive into that later". Daarna heb ik een betere reactie geoefend <span class="todo">invullen: hoe en met wie</span>. In mijn laatste gesprek kwam het bezwaar opnieuw:</p>
+          <figure class="quote"><q>Isn't this something AI can help us already?</q><time>laatste gesprek</time></figure>
+          <p>Ik vroeg eerst waar de vraag vandaan kwam, gaf antwoord en controleerde of mijn antwoord klopte ("did I address your question correct?"). Het is geen verrassing meer, want ik had het geoefend. Dat laat zien dat ik het na oefening 2 anders ben gaan aanpakken.</p>
         </div>
         <div class="block rv" id="b3-inzicht"><span class="label label--red">Belangrijkste inzicht</span><div class="insight"><p>Op het moment zelf dacht ik dat het helemaal misging. De vier mensen in de kamer vonden het supergoed gaan, en dat had ik zelf niet door. Ik heb geleerd dat rust niet erg is en dat ik op het laatste punt kan doorvragen of kan gaan samenvatten.</p></div></div>
         <div class="block rv" id="b3-trots"><div class="proud"><span class="label">Waar ben ik trots op?</span><p>Toen ze vroegen of ik wilde stoppen, zei ik nee en gingen we door. Bij de black-out merkte ik dat ik het moeilijk vond om te oefenen met een buyer die ik goed kende. Ik voelde ook een beetje prestatiedruk, omdat het anders niet goed genoeg zou zijn. Ik ben trots dat ik me herpakte en dat ik de black-out niet verder het gesprek in heb meegenomen, zodat het salesgesprek is blijven doorgaan.</p></div></div>
@@ -403,7 +409,7 @@
     </header>
     <p class="case__kern rv">Ik dacht altijd dat ik alles moest weten en alles moest noemen.</p>
     <div class="crits">
-      <div class="crit crit--red rv"><span class="label">Indicator</span><p>Ik pas op verzoek de manier van werken aan aan veranderende omstandigheden.</p></div>
+      <div class="crit crit--red rv"><span class="label">Indicator</span><p>Ik pas op verzoek de manier van werken aan veranderende omstandigheden.</p></div>
       <div class="crit crit--red rv"><span class="label">Indicator</span><p>Ik laat het oude gemakkelijk los en ben nieuwsgierig naar nieuwe manieren van werken.</p></div>
     </div>
     <div class="case__body">
@@ -419,7 +425,7 @@
         <div class="block prose rv" id="b4-aansluiting">
           <span class="label label--red">Hoe sluit dit aan op de indicatoren?</span>
           <h3>Ik pas op verzoek de manier van werken aan</h3>
-          <p>In mijn laatste gesprek (15 oktober) houd ik de opening kort. Na de begroeting check ik de 15 minuten (00:59) en vraag ik wat hij al van ReliaQuest weet (01:02). Het rapport duurde ongeveer een minuut (00:01 tot 01:02), tegenover ongeveer drie minuten bij Michael.</p>
+          <p>In mijn laatste gesprek (15 oktober) houd ik de opening kort. Na de begroeting check ik de 15 minuten en vraag ik wat hij al van ReliaQuest weet. Het rapport duurde ongeveer een minuut, tegenover ongeveer drie minuten bij Michael.</p>
         </div>
         <div class="rbars rv" aria-label="Duur van het rapport">
           <div class="rbar"><span>10 okt · bij Michael</span><span class="bar"><i style="--w:100%">± 3 min</i></span></div>
@@ -443,8 +449,8 @@
 <section class="statement dark rounded" aria-label="Volgorde in het laatste gesprek">
   <div class="wrap">
     <h2 class="split">Vragen. Samenvatten. Bevestigen. <em>Presenteren.</em></h2>
-    <div class="obj-wrap"><svg class="obj3d float" data-tilt width="min(360px,70vw)" style="width:min(360px,70vw)" viewBox="0 0 320 300" aria-hidden="true"><use href="#timer"/></svg></div>
-    <p>De volgorde van mijn laatste gesprek: eerst per groep een getal, dan samenvatten, de klant laten bevestigen en pas daarna presenteren (bewijs 1).</p>
+    <div class="obj-wrap" data-speed="0.15"><svg class="obj3d float" data-tilt width="min(360px,70vw)" style="width:min(360px,70vw)" viewBox="0 0 320 300" aria-hidden="true"><use href="#timer"/></svg></div>
+    <p class="scrub">De volgorde van mijn laatste gesprek: eerst per groep een getal, dan samenvatten, de klant laten bevestigen en pas daarna presenteren (bewijs 1).</p>
   </div>
 </section>
 
@@ -460,11 +466,11 @@
     </div>
     <div class="grid-2">
       <div class="polas">
-        <figure class="polaroid rv"><img src="assets/img/role-play-day-2.webp" alt="Twee teamleden op de tweede dag van de role plays" loading="lazy" style="object-position:50% 25%"><figcaption>role play day 2</figcaption></figure>
-        <figure class="polaroid rv"><img src="assets/img/team-coaches.webp" alt="Het ICSC-team met de coaches" loading="lazy" style="object-position:50% 30%"><figcaption>team + coaches</figcaption></figure>
+        <figure class="polaroid rv" data-speed="-0.10"><img src="assets/img/role-play-day-2.webp" alt="Twee teamleden op de tweede dag van de role plays" loading="lazy" style="object-position:50% 25%"><figcaption>role play day 2</figcaption></figure>
+        <figure class="polaroid rv" data-speed="0.08"><img src="assets/img/team-coaches.webp" alt="Het ICSC-team met de coaches" loading="lazy" style="object-position:50% 30%"><figcaption>team + coaches</figcaption></figure>
       </div>
       <div class="prose">
-        <p class="kern rv">De ICSC zelf ging anders dan ik hoopte. Ik kwam niet door de eerste ronde.</p>
+        <p class="kern rv scrub">De ICSC zelf ging anders dan ik hoopte. Ik kwam niet door de eerste ronde.</p>
         <p class="rv">Dat was een grote teleurstelling voor me, omdat ik dit absoluut wel had verwacht, en het maakte het erg moeilijk. Ik ging door naar de wildcard en werd daar vijfde in de room. Dat gesprek ging helemaal niet goed. Ik was moe en uit het veld geslagen, ook al had ik me na de teleurstelling goed herpakt. Het was moeilijk om er nog te zijn, omdat ik dit eerder zo had meegemaakt, alsof ik dan niet goed genoeg zou zijn. Toch heb ik me kunnen herpakken.</p>
       </div>
     </div>
@@ -562,7 +568,7 @@
         </table></div>
         <p><strong>Gebruikte prompts:</strong> <span class="todo">invullen: voeg de belangrijkste prompts toe als bijlage</span></p>
       </div></details>
-      <details><summary>Bijlage 5 t/m 8 · Transcripties per bewijs</summary><div class="in prose"><p>Ondersteuning bij bewijs 1 tot en met 4. De gesprekken zijn in het Engels; de transcripties zijn automatisch gemaakt, dus namen en cijfers kunnen fouten bevatten. <span class="todo">links naar bijlagen</span></p></div></details>
+      <details><summary>Bijlage 5A t/m 5F · Transcripties</summary><div class="in prose"><p>Ondersteuning bij bewijs 1 tot en met 4. De gesprekken zijn in het Engels; de transcripties zijn automatisch gemaakt, dus namen en cijfers kunnen fouten bevatten. <span class="todo">links naar bijlagen</span></p></div></details>
     </div>
   </div>
 </section>
@@ -589,7 +595,7 @@
     </nav>
     <div class="foot__row">
       <span>Esmee Hoetink · Portfolio Vrije Ruimte VRIRUJ20 · begeleider Raymond Jansen · beoordelaar Carl Dahmen</span>
-      <a href="#home">Terug naar boven ↑</a>
+      <a class="totop" href="#home">Terug naar boven ↑</a>
     </div>
   </div>
 </footer>
