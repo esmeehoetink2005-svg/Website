@@ -5,3 +5,8 @@ assets/img/team-coaches.webp
 assets/img/role-play-day-2.webp
 assets/img/orlando-skyline.webp
 preview/
+# Nieuwe React-versie (v2): dezelfde foto's niet meenemen, en geen build-output
+v2/public/img/team-icsc-hero.webp
+v2/public/img/team-coaches.webp
+v2/public/img/role-play-day-2.webp
+v2/dist/
