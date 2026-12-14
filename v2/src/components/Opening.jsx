@@ -39,6 +39,7 @@ export default function Opening() {
     root: useRef(null), wrap: useRef(null), book: useRef(null), cover: useRef(null),
     shadow: useRef(null), lines: useRef([]), name: useRef(null), under: useRef(null),
     star: useRef(null), photo: useRef(null), fly: useRef(null), skip: useRef(null), grain: useRef(null),
+    camera: useRef(null), curtain: useRef(null), title: useRef(null), barTop: useRef(null), barBottom: useRef(null), vignette: useRef(null),
   }
   const anims = useRef([])
   const finished = useRef(false)
@@ -86,6 +87,7 @@ export default function Opening() {
 
     if (small) {
       // telefoon: boek staat al open, één regel, dan door
+      ;['curtain', 'barTop', 'barBottom', 'vignette'].forEach((k) => { $(k).style.display = 'none' })
       $('cover').style.transform = 'rotateY(-178deg)'
       $('book').style.transform = 'translateX(50%)'
       run($('wrap'), [{ opacity: 0 }, { opacity: 1 }], { duration: 400 })
@@ -95,24 +97,30 @@ export default function Opening() {
       return () => window.removeEventListener('keydown', onKey)
     }
 
-    // 0,0–0,6 s: het boek komt in beeld
-    run($('book'), [{ opacity: 0, translate: '0 18px' }, { opacity: 1, translate: '0 0' }], { duration: 600 })
-    run($('shadow'), [{ opacity: 0 }, { opacity: 1 }], { duration: 700 })
-    // 0,6–1,6 s: de kaft gaat open, het boek schuift naar het midden
-    run($('cover'), [{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(-178deg)' }], { delay: 600, duration: 1000, easing: EASE })
-    run($('book'), [{ transform: 'translate(0,0)' }, { transform: 'translate(50%,0)' }], { delay: 600, duration: 1000, easing: EASE })
-    run($('shadow'), [{ transform: 'scaleX(1)' }, { transform: 'scaleX(1.9)' }], { delay: 600, duration: 1000, easing: EASE })
-    // 1,6–3,4 s: vier regels met de pen
-    $('lines').forEach((el, i) => reveal(el, 1650 + i * 440, 420))
-    // sterretje in de kantlijn
-    run($('star'), [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { delay: 3150, duration: 300 })
-    // 3,4–4,2 s: regels vervagen, de naam wordt geschreven
-    ;[...$('lines'), $('star')].forEach((el) => run(el, [{ opacity: 1 }, { opacity: 0 }], { delay: 3450, duration: 350 }))
-    reveal($('name'), 3550, 600)
-    run($('under'), [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { delay: 4000, duration: 300 })
+    // filmkorrel die licht trilt, zoals op een projector
+    run($('grain'), [{ backgroundPosition: '0 0' }, { backgroundPosition: '-60px 40px' }], { duration: 480, iterations: Infinity, easing: 'steps(4)', fill: 'none' })
+    // 0,1–1,6 s: titelkaart in het donker, dan gaat het licht aan
+    run($('title'), [{ opacity: 0, letterSpacing: '0.01em' }, { opacity: 1, offset: 0.5 }, { opacity: 1, offset: 0.75 }, { opacity: 0, letterSpacing: '0.05em' }], { delay: 100, duration: 1000, easing: 'linear' })
+    run($('curtain'), [{ opacity: 1 }, { opacity: 0 }], { delay: 950, duration: 650, easing: 'cubic-bezier(.4,0,.6,1)' })
+    // 0,95–1,75 s: het boek komt scherp in beeld (focus trekken)
+    run($('book'), [{ opacity: 0, translate: '0 18px', filter: 'blur(9px)' }, { opacity: 1, translate: '0 0', filter: 'blur(0px)' }], { delay: 950, duration: 800 })
+    run($('shadow'), [{ opacity: 0 }, { opacity: 1 }], { delay: 950, duration: 900 })
+    // de camera schuift de hele scène langzaam naar het boek toe
+    run($('camera'), [{ transform: 'scale(.93)' }, { transform: 'scale(1)' }], { delay: 950, duration: 3750, easing: 'cubic-bezier(.3,0,.6,1)' })
+    // 1,4–2,3 s: de kaft gaat open, het boek schuift naar het midden
+    run($('cover'), [{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(-178deg)' }], { delay: 1400, duration: 950, easing: EASE })
+    run($('book'), [{ transform: 'translate(0,0)' }, { transform: 'translate(50%,0)' }], { delay: 1400, duration: 950, easing: EASE })
+    run($('shadow'), [{ transform: 'scaleX(1)' }, { transform: 'scaleX(1.9)' }], { delay: 1400, duration: 950, easing: EASE })
+    // 2,35–3,9 s: vier regels met de pen
+    $('lines').forEach((el, i) => reveal(el, 2350 + i * 380, 360))
+    run($('star'), [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { delay: 3650, duration: 280 })
+    // 3,9–4,7 s: regels vervagen, de naam wordt geschreven
+    ;[...$('lines'), $('star')].forEach((el) => run(el, [{ opacity: 1 }, { opacity: 0 }], { delay: 3950, duration: 300 }))
+    reveal($('name'), 4050, 550)
+    run($('under'), [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { delay: 4450, duration: 260 })
 
-    // 4,3–5,4 s: inzoomen tot de handgeschreven naam op de plek van de echte naam ligt
-    const zoomAt = 4300
+    // 4,75–5,9 s: inzoomen tot de handgeschreven naam op de plek van de echte naam ligt
+    const zoomAt = 4750
     const t = setTimeout(() => {
       if (finished.current) return
       const h1 = document.getElementById('naam')
@@ -130,6 +138,12 @@ export default function Opening() {
       run($('wrap'), [{ opacity: 1 }, { opacity: 0 }], { delay: 600, duration: 500 })
       run($('root'), [{ backgroundColor: 'rgba(248,244,239,1)' }, { backgroundColor: 'rgba(248,244,239,0)' }], { delay: 350, duration: 750 })
       run($('grain'), [{ opacity: 1 }, { opacity: 0 }], { duration: 500 })
+      run($('vignette'), [{ opacity: 1 }, { opacity: 0 }], { duration: 600 })
+      // lichte bewegingsonscherpte tijdens de camerarit
+      run($('wrap'), [{ filter: 'blur(0px)' }, { filter: 'blur(2.5px)', offset: 0.6 }, { filter: 'blur(1px)' }], { duration: 1100 })
+      // de filmbalken schuiven weg: van film naar website
+      run($('barTop'), [{ transform: 'translateY(0)' }, { transform: 'translateY(-100%)' }], { delay: 200, duration: 850, easing: EASE })
+      run($('barBottom'), [{ transform: 'translateY(0)' }, { transform: 'translateY(100%)' }], { delay: 200, duration: 850, easing: EASE })
       // de foto uit het boekje schuift naar de hero
       if (hero) {
         const p = $('photo').getBoundingClientRect()
@@ -161,6 +175,7 @@ export default function Opening() {
       <div ref={r.root} aria-hidden="true" onClick={() => endRef.current?.(true)}
         className="fixed inset-0 z-50 cursor-pointer overflow-hidden bg-paper">
         <div ref={r.grain} className="pointer-events-none absolute inset-0" style={{ backgroundImage: grain }} />
+        <div ref={r.camera} className="absolute inset-0">
         <div ref={r.wrap} className="absolute left-[calc(50%-210px)] top-[calc(50%-270px)] h-[540px] w-[420px] origin-top-left">
           <div ref={r.shadow} className="absolute -bottom-8 left-[6%] h-10 w-[88%] origin-left rounded-[50%] bg-ink/25 blur-xl" />
           <div ref={r.book} className="relative h-full w-full [perspective:1900px]">
@@ -199,10 +214,19 @@ export default function Opening() {
             </div>
           </div>
         </div>
+        </div>
+        <div ref={r.vignette} className="pointer-events-none absolute inset-0" style={{ background: 'radial-gradient(ellipse 70% 65% at 50% 48%, transparent 45%, rgba(43,34,34,.28) 100%)' }} />
         <img ref={r.fly} src="./img/team-icsc-hero.webp" alt="" className="fixed hidden origin-top-left object-cover" />
+        {/* filmbalken boven en onder */}
+        <div ref={r.barTop} className="absolute inset-x-0 top-0 h-[9vh] bg-ink" />
+        <div ref={r.barBottom} className="absolute inset-x-0 bottom-0 h-[9vh] bg-ink" />
+        {/* titelkaart in het donker */}
+        <div ref={r.curtain} className="absolute inset-0 grid place-items-center bg-ink">
+          <p ref={r.title} className="font-display text-[44px] text-paper opacity-0">Portfolio Vrije Ruimte</p>
+        </div>
       </div>
       <button ref={r.skip} type="button" onClick={() => endRef.current?.(true)}
-        className="fixed bottom-8 right-10 z-[60] min-h-11 border border-ink/20 bg-paper px-5 font-semibold text-ink hover:border-wine hover:text-wine">
+        className="fixed bottom-[max(10px,calc(4.5vh-22px))] right-10 z-[60] min-h-11 border border-paper/45 bg-ink px-5 font-semibold text-paper transition-colors hover:border-paper hover:bg-paper hover:text-ink">
         Intro overslaan
       </button>
     </>
