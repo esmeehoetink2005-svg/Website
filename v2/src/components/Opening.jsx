@@ -119,7 +119,7 @@ export default function Opening() {
       const hero = document.querySelector('.hero-photo')
       const w = $('wrap').getBoundingClientRect()
       const n = $('name').getBoundingClientRect()
-      const parts = [...h1.children].map((c) => c.getBoundingClientRect())
+      const parts = [...h1.querySelectorAll('.name-part')].map((c) => c.getBoundingClientRect())
       const target = { left: Math.min(...parts.map((b) => b.left)), top: parts[0].top, width: Math.max(...parts.map((b) => b.right)) - Math.min(...parts.map((b) => b.left)), height: parts.at(-1).bottom - parts[0].top }
       const s = Math.min(3.2, (target.width * 0.92) / n.width)
       const nc = { x: n.left + n.width / 2, y: n.top + n.height / 2 }
@@ -168,12 +168,12 @@ export default function Opening() {
             <div className="absolute inset-0 rounded-r-[6px] bg-sheet shadow-[inset_10px_0_18px_-12px_rgba(43,34,34,.35)]"
               style={{ backgroundImage: 'repeating-linear-gradient(to bottom, transparent 0 39px, var(--color-taupe) 39px 40px)', backgroundPosition: '0 22px' }}>
               <div className="absolute inset-y-0 left-10 w-px bg-blush" />
-              <div className="absolute left-14 right-6 top-[50px] font-hand text-[21px] leading-[40px] text-ink">
+              <div className="absolute left-14 right-6 top-[71px] font-hand text-[21px] leading-[40px] text-ink">
                 {lines.map((l, i) => (
                   <p key={l} ref={(el) => (r.lines.current[i] = el)} style={{ clipPath: 'inset(-20% 100% -20% 0)' }} className="whitespace-nowrap">{l}</p>
                 ))}
               </div>
-              <svg ref={r.star} viewBox="0 0 24 24" className="absolute left-[14px] top-[178px] h-5 w-5" style={{ strokeDasharray: 1, strokeDashoffset: 1 }}>
+              <svg ref={r.star} viewBox="0 0 24 24" className="absolute left-[14px] top-[199px] h-5 w-5" style={{ strokeDasharray: 1, strokeDashoffset: 1 }}>
                 <path pathLength="1" d="M12 2 L12 22 M3 7 L21 17 M21 7 L3 17" fill="none" stroke="var(--color-wine)" strokeWidth="1.8" strokeLinecap="round" />
               </svg>
               <p ref={r.name} style={{ clipPath: 'inset(-20% 100% -20% 0)' }}

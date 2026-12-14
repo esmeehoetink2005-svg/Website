@@ -46,10 +46,10 @@ export function Hero() {
         <div className="col-span-7">
           <p className="text-lead text-ink-soft">Portfolio Vrije Ruimte</p>
           <h1 id="naam" tabIndex={-1} className="rise outline-none mt-4 overflow-hidden pb-2 font-display text-[clamp(96px,9.4vw,136px)] leading-[0.92] tracking-[-0.01em]">
-            <span>Esmee</span>
-            <span className="relative inline-block">Hoetink
+            <span><span className="name-part inline-block">Esmee</span></span>
+            <span><span className="name-part relative inline-block">Hoetink
               <Pen shape="underline" threshold={0.1} width={3} className="-bottom-1 left-[2%] h-5 w-[96%]" />
-            </span>
+            </span></span>
           </h1>
           <p className="mt-10 max-w-[34ch] text-lead">
             In dit portfolio laat ik met vier bewijzen zien hoe ik me tijdens de ICSC ontwikkel in de leeruitkomst Waarde creëren en de skill Aanpassingsvermogen.
