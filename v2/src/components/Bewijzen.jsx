@@ -220,10 +220,10 @@ export function Bewijs3() {
 
       <figure className="my-14">
         <div className="relative grid grid-cols-[5fr_2fr_6fr] text-base">
-          <div className="border-t-[6px] border-ink pt-3 font-semibold">Deel 1</div>
-          <div className="border-t-[6px] border-dashed border-taupe pt-3 text-center text-ink-soft">stilte</div>
-          <div className="border-t-[6px] border-wine pt-3 font-semibold">Deel 2, na de black-out</div>
-          <span className="absolute left-[calc(5/13*100%)] top-10 h-6 w-[calc(2/13*100%)]"><Pen shape="bracket" className="inset-0 h-full w-full" /></span>
+          <div className="relative pt-4 font-semibold">Deel 1<Pen shape="line" width={6} color="var(--color-ink)" duration="1s" threshold={0.9} className="left-0 top-0 h-[6px] w-full" /></div>
+          <div className="pt-4 text-center text-ink-soft">stilte</div>
+          <div className="relative pt-4 font-semibold">Deel 2, na de black-out<Pen shape="line" width={6} delay="1.6s" duration="1.2s" threshold={0.9} className="left-0 top-0 h-[6px] w-full" /></div>
+          <span className="absolute left-[calc(5/13*100%)] top-11 h-6 w-[calc(2/13*100%)]"><Pen shape="bracket" delay="1s" duration=".5s" threshold={0.9} className="inset-0 h-full w-full" /></span>
         </div>
         <ol className="mt-16 grid grid-cols-4 gap-6 text-base">
           {marks.map(([k, d], i) => (

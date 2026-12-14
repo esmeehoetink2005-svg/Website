@@ -45,7 +45,7 @@ export function Hero() {
       <Container className="grid grid-cols-12 items-end gap-8">
         <div className="col-span-7">
           <p className="text-lead text-ink-soft">Portfolio Vrije Ruimte</p>
-          <h1 id="naam" className="rise mt-4 overflow-hidden pb-2 font-display text-[clamp(96px,9.4vw,136px)] leading-[0.92] tracking-[-0.01em]">
+          <h1 id="naam" tabIndex={-1} className="rise outline-none mt-4 overflow-hidden pb-2 font-display text-[clamp(96px,9.4vw,136px)] leading-[0.92] tracking-[-0.01em]">
             <span>Esmee</span>
             <span className="relative inline-block">Hoetink
               <Pen shape="underline" threshold={0.1} width={3} className="-bottom-1 left-[2%] h-5 w-[96%]" />
@@ -60,10 +60,10 @@ export function Hero() {
           </div>
         </div>
         <figure className="relative col-span-5 col-start-8 self-stretch">
-          <div aria-hidden="true" className="absolute -right-6 top-10 h-[86%] w-[88%] rounded-[58%_42%_47%_53%/45%_55%_45%_55%] bg-blush" />
+          <div aria-hidden="true" className="hero-blush absolute -right-6 top-10 h-[86%] w-[88%] rounded-[58%_42%_47%_53%/45%_55%_45%_55%] bg-blush" />
           <img src="./img/team-icsc-hero.webp" width="800" height="1000"
             alt="Esmee met haar ICSC-team"
-            className="relative ml-auto aspect-[4/5] max-h-[min(560px,62vh)] w-auto rounded-[62%_38%_54%_46%/48%_56%_44%_52%] object-cover" />
+            className="hero-photo relative ml-auto aspect-[4/5] max-h-[min(560px,62vh)] w-auto rounded-[62%_38%_54%_46%/48%_56%_44%_52%] object-cover" />
           <figcaption className="relative mt-4 text-right text-base text-ink-soft">Mijn team bij de ICSC</figcaption>
         </figure>
         <dl className="col-span-12 mt-16 grid grid-cols-3 gap-8 border-t border-taupe pt-5 text-base">

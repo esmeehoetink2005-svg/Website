@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { whenIntroDone } from '../intro-state.js'
 
 /* Voegt één keer 'is-drawn' toe zodra het element in beeld komt */
 export function useDrawn(threshold = 0.6) {
@@ -8,11 +9,15 @@ export function useDrawn(threshold = 0.6) {
     const el = ref.current
     if (!el) return
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setDrawn(true); return }
-    const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) { setDrawn(true); io.disconnect() }
-    }, { threshold })
-    io.observe(el)
-    return () => io.disconnect()
+    let io
+    // tijdens de openingsscène nog niet tekenen: de lijn hoort bij het eerste beeld daarna
+    const stop = whenIntroDone(() => {
+      io = new IntersectionObserver(([e]) => {
+        if (e.isIntersecting) { setDrawn(true); io.disconnect() }
+      }, { threshold })
+      io.observe(el)
+    })
+    return () => { stop(); io?.disconnect() }
   }, [threshold])
   return [ref, drawn]
 }
@@ -25,16 +30,18 @@ const shapes = {
   arrowDown: { vb: '0 0 160 80', d: ['M152 6 C 130 44, 80 66, 14 68', 'M32 56 L14 68 L32 78'] },
   bracket: { vb: '0 0 200 24', d: ['M2 2 C 2 12, 6 12, 22 12 L 86 12 C 95 12, 100 16, 100 22 C 100 16, 105 12, 114 12 L 178 12 C 194 12, 198 12, 198 2'] },
   check: { vb: '0 0 32 26', d: ['M3 14 C 7 17, 9 20, 12 23 C 17 14, 23 7, 29 3'] },
+  line: { vb: '0 0 100 6', d: ['M1 3.4 C 30 2.6, 70 3.6, 99 2.8'] },
 }
 
-export function Pen({ shape, className = '', width = 2.25, threshold }) {
+export function Pen({ shape, className = '', width = 2.25, threshold, color = 'var(--color-wine)', delay, duration }) {
   const [ref, drawn] = useDrawn(threshold)
   const s = shapes[shape]
   return (
     <svg ref={ref} viewBox={s.vb} preserveAspectRatio="none" aria-hidden="true" focusable="false"
+      style={delay || duration ? { '--pen-delay': delay, '--pen-dur': duration } : undefined}
       className={`pen pointer-events-none absolute overflow-visible ${drawn ? 'is-drawn' : ''} ${className}`}>
       {s.d.map((d) => (
-        <path key={d} d={d} pathLength="1" fill="none" stroke="var(--color-wine)" strokeWidth={width}
+        <path key={d} d={d} pathLength="1" fill="none" stroke={color} strokeWidth={width}
           strokeLinecap="round" strokeLinejoin="round" />
       ))}
     </svg>

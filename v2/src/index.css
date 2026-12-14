@@ -13,6 +13,7 @@
 
   --font-display: "Gloock", Georgia, serif;
   --font-sans: "Hanken Grotesk", system-ui, sans-serif;
+  --font-hand: "Nothing You Could Do", cursive;
 
   /* typeschaal 1,333 vanaf 18px */
   --text-body: 1.125rem;
@@ -50,7 +51,7 @@
 
   /* pen-lijnen: tekenen zich één keer als ze in beeld komen */
   .pen path { stroke-dasharray: 1; stroke-dashoffset: 1; }
-  .pen.is-drawn path { stroke-dashoffset: 0; transition: stroke-dashoffset 1.1s var(--ease-pen); }
+  .pen.is-drawn path { stroke-dashoffset: 0; transition: stroke-dashoffset var(--pen-dur, 1.1s) var(--ease-pen) var(--pen-delay, 0s); }
   .pen.is-drawn path:nth-child(2) { transition-delay: .9s; transition-duration: .35s; }
   @media (prefers-reduced-motion: reduce) { .pen path { stroke-dashoffset: 0; } }
 
@@ -69,3 +70,8 @@
 /* focus buiten de lagen, zodat geen utility hem overschrijft */
 :focus-visible { outline: 2px solid var(--color-wine) !important; outline-offset: 3px; }
 .bg-wine:focus-visible { outline-color: var(--color-ink) !important; }
+
+/* tijdens de openingsscène: de homepage-elementen die uit het boek komen nog verbergen */
+.intro-playing .hero-photo { visibility: hidden; }
+.intro-playing #naam, .intro-playing .hero-blush { opacity: 0; }
+#naam:focus-visible { outline: none !important; }
