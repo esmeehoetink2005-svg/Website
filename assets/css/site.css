@@ -3,36 +3,39 @@
    Filmische, donkere opening; daarna een lichte, rustige leesomgeving. */
 
 :root {
-  /* kleur */
-  --night: #0f1626;      /* alleen de opening */
-  --ink: #1a2440;        /* tekst en donkere vlakken */
-  --ink-soft: #4b5570;   /* secundaire tekst */
-  --paper: #f4f5f7;      /* achtergrond van de leesomgeving */
+  /* kleur: bordeaux en babyblauw, chique en girly */
+  --night: #2a0a16;      /* alleen de opening en het black-outmoment */
+  --ink: #2b1118;        /* tekst: bijna zwart, met een bordeaux zweem */
+  --ink-soft: #6e5058;   /* secundaire tekst */
+  --paper: #ffffff;
+  --line: #eedfe4;
+  --magenta: #7a1631;    /* bordeaux, de hoofdkleur */
+  --gold: #bcd8f1;       /* babyblauw licht op donkere vlakken */
+  --blue: #cfe2f3;       /* babyblauw */
+  --blue-soft: #eaf3fb;  /* lichtblauwe vlakken */
   --white: #ffffff;
-  --line: #d9dce3;
-  --magenta: #b8185a;    /* Esmees eigen kleur, uit haar spindiagram */
-  --gold: #d9a441;       /* licht en tijd */
 
   /* kleur per bewijs, gebruikt in de tijdbalken */
-  --b1: #b8185a;
-  --b2: #b07a1e;
-  --b3: #1a2440;
-  --b4: #4f72b0;
+  --b1: #7a1631;
+  --b2: #d48aa3;
+  --b3: #2b1118;
+  --b4: #6fa3d6;
 
   /* letters */
-  --display: "Fraunces", Georgia, serif;
+  --display: "Bodoni Moda", "Didot", Georgia, serif;
   --body: "Figtree", system-ui, sans-serif;
+  --script: "Mrs Saint Delafield", cursive;
 
   /* schaal (ongeveer 1.25) */
   --step--1: 0.875rem;
   --step-0: 1.0625rem;
   --step-1: 1.3rem;
-  --step-2: 1.65rem;
-  --step-3: clamp(2rem, 1.4rem + 2.4vw, 2.9rem);
-  --step-4: clamp(2.6rem, 1.6rem + 4.5vw, 4.6rem);
+  --step-2: 1.7rem;
+  --step-3: clamp(2.1rem, 1.4rem + 2.8vw, 3.2rem);
+  --step-4: clamp(3rem, 1.6rem + 6vw, 6.4rem);
 
   --measure: 66ch;
-  --wide: 1120px;
+  --wide: 1160px;
   --nav-h: 64px;
 }
 
@@ -58,7 +61,7 @@ a { color: var(--magenta); text-underline-offset: 0.18em; }
 a:hover { text-decoration-thickness: 2px; }
 
 :focus-visible {
-  outline: 3px solid var(--gold);
+  outline: 3px solid var(--magenta);
   outline-offset: 3px;
   border-radius: 2px;
 }
@@ -565,3 +568,250 @@ details.context > div { padding-bottom: 1rem; }
   .hero-card { justify-self: stretch; width: auto; }
   .scroll-cue { display: none; }
 }
+
+
+/* ═════════════ STIJL: CHIQUE, BOLD, GIRLY ═════════════
+   Dikke Bodoni-koppen zoals een editorial "about me"-pagina,
+   babyblauwe vlakken en bordeaux, foto's als polaroids,
+   en per hoofdstuk één handgeschreven notitie. */
+
+h1, h2, h3 { font-weight: 800; letter-spacing: -0.015em; }
+h2, h3 { color: var(--magenta); }
+
+.chapter.alt { background: var(--blue-soft); }
+.chapter + .chapter { border-top: 0; }
+
+.chapter-head { position: relative; }
+.chapter-head h2 {
+  font-weight: 900; font-size: var(--step-4); line-height: .92;
+  letter-spacing: -0.03em; max-width: 14ch;
+}
+.chapter-head .lead { color: var(--ink); }
+.chapter-head .where::before { background: var(--magenta); }
+
+/* handgeschreven notitie */
+.note {
+  font-family: var(--script); font-weight: 400;
+  font-size: clamp(2.2rem, 1.6rem + 2vw, 3.4rem); line-height: 1;
+  color: var(--b4); margin: 0; transform: rotate(-6deg); transform-origin: left center;
+}
+.chapter-head .note { position: absolute; right: 0; top: -1rem; }
+@media (max-width: 760px) { .chapter-head .note { position: static; margin: -.4rem 0 .2rem; } }
+
+/* koppen naast een foto */
+.head-split { display: grid; gap: 2rem; align-items: end; }
+@media (min-width: 900px) { .head-split { grid-template-columns: minmax(0, 1fr) 340px; gap: 3.5rem; } }
+.head-split .chapter-head { margin-bottom: 0; }
+
+/* foto's: polaroid en fotostrip */
+.polaroid {
+  margin: 0; background: var(--white); padding: .8rem .8rem 2.6rem;
+  box-shadow: 0 24px 50px -24px rgba(43, 17, 24, .45), 0 2px 6px rgba(43, 17, 24, .08);
+  transform: rotate(2.5deg); position: relative;
+}
+.polaroid.l { transform: rotate(-3deg); }
+.polaroid img, .polaroid .slot { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.polaroid figcaption {
+  position: absolute; left: 0; right: 0; bottom: .35rem; text-align: center;
+  font-family: var(--script); font-size: 1.9rem; line-height: 1; color: var(--magenta);
+}
+.slot {
+  display: grid; place-items: center; text-align: center; padding: 1rem;
+  background: repeating-linear-gradient(135deg, var(--blue-soft) 0 10px, var(--blue) 10px 20px);
+  color: var(--magenta); font-weight: 700; font-size: .9rem; line-height: 1.35;
+}
+.slot small { display: block; font-weight: 400; color: var(--ink-soft); }
+
+.strip {
+  display: grid; gap: .5rem; background: var(--white); padding: .6rem .6rem 2.4rem;
+  width: min(180px, 100%); justify-self: end; position: relative;
+  box-shadow: 0 24px 50px -24px rgba(43, 17, 24, .45);
+  transform: rotate(-4deg);
+}
+.strip .slot { aspect-ratio: 4 / 3; font-size: .8rem; }
+.strip figcaption { position: absolute; left: 0; right: 0; bottom: .3rem; text-align: center; font-family: var(--script); font-size: 1.7rem; color: var(--magenta); line-height: 1; }
+
+/* opening */
+.hero { color: #fff; }
+.hero-media::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(122, 22, 49, .28), rgba(42, 10, 22, .5));
+  mix-blend-mode: multiply;
+}
+.hero-number { font-weight: 900; color: #fff; font-size: clamp(8rem, 4rem + 20vw, 17rem); letter-spacing: -0.04em; }
+.hero-word { font-weight: 700; color: #fff; font-size: clamp(1.8rem, 1.2rem + 2.2vw, 3rem); margin-top: -.2rem; }
+.hero-center { position: relative; }
+.hero .note { position: absolute; right: -2.5rem; top: 1.5rem; color: var(--blue); font-size: clamp(2.4rem, 1.8rem + 2.2vw, 3.8rem); transform: rotate(-10deg); }
+@media (max-width: 760px) { .hero .note { right: .5rem; top: -1rem; } }
+.hero-sub { color: rgba(255, 255, 255, .88); }
+.playbar-fill, .playbar-head { background: var(--blue); }
+.playbar-head { box-shadow: 0 0 14px 3px rgba(207, 226, 243, .6); }
+.hero-card { border-radius: 4px; transform: rotate(2deg); background: #fff; }
+.hero-card:hover { transform: rotate(0) translateY(-3px); }
+.hero-card strong { font-weight: 800; color: var(--magenta); }
+
+/* navigatie */
+.site-nav { background: rgba(255, 255, 255, .92); border-bottom-color: var(--line); }
+.site-nav .brand { font-weight: 800; color: var(--magenta); }
+.site-nav ol a[aria-current="true"] { background: var(--magenta); }
+.site-nav ol a:hover { background: var(--blue-soft); }
+
+/* vlakken in plaats van kaders */
+.panel, .goals li, .req, .starr li, .prompt, details.context, .tabs [role="tab"], .pill, .checks a {
+  border-color: transparent;
+}
+.panel, .goals li, .req, .starr li, .prompt { background: var(--blue-soft); border-radius: 18px; }
+.chapter.alt .panel, .chapter.alt .goals li, .chapter.alt .req, .chapter.alt .starr li, .chapter.alt .prompt { background: var(--white); }
+.panel h3, .goals li strong, .reflect .panel h4 { color: var(--magenta); font-weight: 800; }
+.goals li strong { font-family: var(--display); font-size: var(--step-2); }
+details.context { background: var(--white); border-radius: 18px; }
+.chapter:not(.alt) details.context { background: var(--blue-soft); }
+.pill, .checks a { background: var(--blue-soft); }
+.chapter.alt .pill, .chapter.alt .checks a { background: var(--white); }
+.pill:hover, .checks a:hover { border-color: var(--magenta); }
+.tabs [role="tab"] { background: var(--blue-soft); }
+.tabs [role="tab"][aria-selected="true"] { background: var(--magenta); border-color: var(--magenta); }
+
+.table-wrap { border-color: var(--line); border-radius: 18px; }
+th { background: var(--blue-soft); color: var(--magenta); }
+caption { color: var(--magenta); }
+
+.ts { background: var(--blue-soft); color: var(--magenta); }
+blockquote.quote { border-left-color: var(--b4); font-weight: 500; }
+
+/* tijdlijn */
+.timeline li::before { border-color: var(--magenta); background: var(--white); }
+.chapter:not(.alt) .timeline li::before { background: var(--white); }
+.timeline li.turn::before { background: var(--b4); border-color: var(--b4); }
+.timeline li.low::before { background: var(--magenta); border-color: var(--magenta); }
+.timeline time { color: var(--magenta); font-family: var(--display); font-weight: 800; font-size: 1.15rem; }
+.timeline::before { background: var(--blue); }
+
+/* het grote overzicht in bordeaux */
+.overview {
+  --b1: #ffffff; --b2: #e6a5bb; --b3: #2b1118; --b4: #a9cdee;
+  background: var(--magenta); border-radius: 24px;
+}
+.overview h3 { color: #fff; }
+.overview .tbar .track { background: rgba(255, 255, 255, .2); }
+.overview .legend a:hover { color: var(--blue); }
+
+/* bewijzen */
+.proof-no { font-weight: 900; font-size: clamp(5.5rem, 3rem + 7vw, 9rem); letter-spacing: -0.05em; }
+.proof-head h3 { font-weight: 900; font-size: clamp(2.2rem, 1.4rem + 3vw, 3.6rem); line-height: .98; }
+.criterion { background: var(--white); border-radius: 0 14px 14px 0; }
+.chapter:not(.alt) .criterion { background: var(--blue-soft); }
+.origin { background: var(--white); border-radius: 18px; border: 2px dashed var(--blue); }
+.proof + .proof { border-top: 0; }
+.proof { position: relative; }
+.proof + .proof::before {
+  content: ""; display: block; height: 2px; margin-bottom: clamp(3rem, 7vw, 5rem);
+  background: linear-gradient(90deg, var(--magenta) 0 80px, var(--blue) 80px 100%);
+}
+.proof-body section { border-top-color: var(--line); }
+
+.proof.dark-moment .scene { background: var(--night); border-radius: 24px; }
+.proof.dark-moment .scene h4 { font-family: var(--display); font-weight: 800; font-size: var(--step-2); }
+
+.compare { border-radius: 18px; border: 0; }
+.compare .handle { background: var(--blue); }
+.compare .handle::after { background: var(--blue); color: var(--magenta); }
+
+.meter-mark.end { background: var(--magenta); }
+
+/* voet */
+.site-foot { background: var(--magenta); color: rgba(255, 255, 255, .85); }
+.site-foot strong { font-weight: 800; font-size: 1.8rem; }
+
+
+/* ═════════════ DECK: ELK HOOFDSTUK EEN SLIDE ═════════════
+   Zoals een social-media-deck: afgeronde slides op een lichtblauwe ondergrond,
+   grote smalle hoofdletters met een handgeschreven woord eroverheen. */
+
+:root { --title: "Anton", "Bebas Neue", Impact, sans-serif; }
+body { background: var(--blue-soft); }
+
+.chapter { padding: clamp(.5rem, 1.4vw, 1rem) clamp(.5rem, 1.4vw, 1rem) 0; background: transparent; }
+.chapter.alt { background: transparent; }
+.chapter > .wrap, .chapter.loose .slide, .chapter.loose .proof {
+  position: relative; max-width: 1280px; margin: 0 auto;
+  background: var(--white); border-radius: 28px;
+  padding: clamp(2.6rem, 6vw, 5rem) clamp(1.2rem, 5vw, 4.5rem) clamp(2rem, 5vw, 4.5rem);
+  box-shadow: 0 1px 0 rgba(43, 17, 24, .04);
+}
+.chapter.loose > .wrap { background: transparent; padding: 0; box-shadow: none; max-width: none; }
+.chapter.loose .slide, .chapter.loose .proof { margin-bottom: clamp(.5rem, 1.4vw, 1rem); }
+.chapter.loose .proof + .proof { margin-top: 0; }
+.proof + .proof::before { display: none; }
+
+/* drie stipjes linksboven, zoals een slide in een deck */
+.chapter > .wrap::before, .chapter.loose .slide::before, .chapter.loose .proof::after {
+  content: ""; position: absolute; left: 1.4rem; top: 1.3rem; width: 7px; height: 7px; border-radius: 50%;
+  background: currentColor; color: var(--magenta); opacity: .55;
+  box-shadow: 12px 0 0 currentColor, 24px 0 0 currentColor;
+}
+.chapter.loose > .wrap::before { display: none; }
+
+.slide.blue { background: var(--blue); }
+.slide.blue .table-wrap { background: var(--white); }
+
+/* titels: smal, dik, hoofdletters, met een handgeschreven woord eroverheen */
+.chapter-head h2 {
+  font-family: var(--title); font-weight: 400; text-transform: uppercase;
+  font-size: clamp(3.2rem, 1.6rem + 7vw, 7.5rem); line-height: .9; letter-spacing: .005em;
+  max-width: 13ch; color: var(--magenta);
+}
+.chapter-head .note {
+  position: relative; right: auto; top: auto; order: 9;
+  margin: -1.6rem 0 0 clamp(4rem, 18vw, 16rem);
+  font-size: clamp(3rem, 2rem + 3.5vw, 5.4rem); color: var(--magenta);
+  transform: rotate(-7deg); pointer-events: none;
+}
+.chapter-head { display: flex; flex-direction: column; gap: 1rem; }
+.chapter-head .where { order: 1; } .chapter-head h2 { order: 2; } .chapter-head .lead { order: 10; margin-top: .4rem; }
+.chapter-head .lead { font-family: var(--display); font-style: italic; font-weight: 500; font-size: clamp(1.25rem, 1.05rem + .8vw, 1.7rem); }
+
+.proof-no { font-family: var(--title); font-weight: 400; font-size: clamp(6rem, 3rem + 9vw, 11rem); line-height: .8; letter-spacing: 0; }
+.proof-head h3 { font-family: var(--title); font-weight: 400; text-transform: uppercase; letter-spacing: .01em; font-size: clamp(2.2rem, 1.3rem + 3.4vw, 3.8rem); line-height: .95; }
+.chapter.loose .proof { padding-top: clamp(3rem, 6vw, 4.5rem); }
+.proof .criterion, .chapter:not(.alt) .criterion { background: var(--blue-soft); }
+
+/* bordeaux slide: Mijn startpunt */
+.chapter.dark > .wrap { background: var(--magenta); color: #fff; }
+.chapter.dark > .wrap::before { color: #fff; }
+.chapter.dark h2, .chapter.dark .chapter-head .note { color: #fff; }
+.chapter.dark .chapter-head .note { color: var(--blue); }
+.chapter.dark .chapter-head .lead, .chapter.dark .where { color: rgba(255, 255, 255, .9); }
+.chapter.dark .where::before { background: var(--blue); }
+.chapter.dark .goals li { background: rgba(255, 255, 255, .1); color: #fff; }
+.chapter.dark .goals li strong { color: var(--blue); }
+.chapter.dark details.more { border-top-color: rgba(255, 255, 255, .25); }
+.chapter.dark details.more > summary { color: #fff; }
+.chapter.dark .figure img { border: 0; border-radius: 18px; }
+.chapter.dark .figure figcaption { color: rgba(255, 255, 255, .75); }
+.chapter.dark a { color: var(--blue); }
+
+/* panelen in witte slides: lichtblauw */
+.chapter:not(.dark) .panel, .chapter:not(.dark) .goals li, .chapter:not(.dark) .req,
+.chapter:not(.dark) .starr li, .chapter:not(.dark) .prompt { background: var(--blue-soft); }
+.chapter:not(.dark) details.context { background: var(--blue-soft); }
+.chapter:not(.dark) .pill, .chapter:not(.dark) .checks a { background: var(--blue-soft); }
+.chapter.loose .slide.blue .pill { background: var(--white); }
+.origin { border-color: var(--blue); }
+
+.site-foot { margin-top: clamp(.5rem, 1.4vw, 1rem); }
+
+/* opening: smal en dik, zoals de titel van een deck */
+.hero-number { font-family: var(--title); font-weight: 400; letter-spacing: 0; line-height: .82; font-size: clamp(9rem, 4rem + 22vw, 19rem); }
+.hero-word { font-family: var(--title); font-style: normal; text-transform: uppercase; letter-spacing: .04em; font-size: clamp(1.8rem, 1.2rem + 2.4vw, 3.2rem); margin-top: .2rem; }
+.hero-word i { font-style: normal; }
+.hero .note { right: -4rem; top: auto; bottom: 4.2rem; font-size: clamp(3rem, 2rem + 3.5vw, 5.6rem); color: var(--blue); }
+@media (max-width: 760px) { .hero .note { right: 0; bottom: 5rem; } }
+
+/* Deck: script-notities raken de titel niet meer */
+.chapter-head .note { margin-top: -.6rem; line-height: 1; }
+.hero .note { right: auto; left: 50%; bottom: auto; top: -3.2rem; transform: translateX(-118%) rotate(-9deg); font-size: clamp(2.4rem, 1.8rem + 2.6vw, 4.2rem); }
+.hero-word { font-size: clamp(2.6rem, 1.6rem + 4.4vw, 5.6rem); letter-spacing: .08em; margin-top: .6rem; line-height: 1; }
+@media (max-width: 760px) { .hero .note { left: 50%; right: auto; bottom: auto; top: -2.4rem; transform: translateX(-100%) rotate(-9deg); } }
+.chapter-head h2 { line-height: 1.2; }
+.hero .note { white-space: nowrap; }
