@@ -983,3 +983,21 @@ blockquote.quote { font-family: var(--body); font-weight: 500; font-style: itali
 .polaroid { max-width: 270px; justify-self: end; }
 .polaroid img { aspect-ratio: 4 / 4.6; }
 .strip { width: min(200px, 100%); }
+
+/* ═════════════ INHOUDELIJKE TEKST IN TIMES NEW ROMAN ═════════════
+   Alleen de lopende tekst en de vakken. Titels, koppen, de opening,
+   labels, knoppen en tijdbalken blijven zoals ze zijn. */
+:root { --serif: "Times New Roman", Times, "Liberation Serif", serif; }
+.prose p, .prose li, .panel p, .panel li, .goals li, .reflect p, .origin p, .criterion p,
+details.context > div p, details.more > div p, details.more > div li, .timeline li p,
+.prompt p, .table-wrap td, .compare + p, .two-col > p, .proof-body > p {
+  font-family: var(--serif); font-size: 1.12rem; line-height: 1.6;
+}
+.goals li strong { font-family: var(--body); }
+.table-wrap td { font-size: 1.02rem; line-height: 1.5; }
+.origin p { font-size: 1rem; }
+blockquote.quote { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 1.35rem; }
+/* het dagboek blijft handgeschreven */
+#reflectie details.more > div p { font-family: var(--hand); font-size: 1.42rem; line-height: var(--row); }
+p.criterion { font-family: var(--serif); font-size: 1.15rem; line-height: 1.5; }
+p.criterion small { font-family: var(--body); }
