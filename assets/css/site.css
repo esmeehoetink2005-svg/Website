@@ -1013,3 +1013,19 @@ p.criterion small { display: block; margin-bottom: .3rem; color: var(--magenta);
 .proof-body h3, .proof-body h4, .block > h3, .reflect .panel h4, .panel h3 { font-weight: 900; letter-spacing: -.015em; }
 figcaption { font-weight: 700; }
 .timeline li h3 { font-weight: 900; }
+
+/* ═════════════ VERFIJNING: EB GARAMOND EN EEN LICHTERE INLEIDING ═════════════ */
+:root { --serif: "EB Garamond", "Times New Roman", Times, serif; }
+.prose p, .prose li, .panel p, .panel li, .goals li, .reflect p, .origin p, .criterion p,
+details.context > div p, details.more > div p, details.more > div li, .timeline li p,
+.prompt p, .compare + p, .two-col > p, .proof-body > p {
+  font-size: 1.2rem; line-height: 1.58; font-variant-numeric: oldstyle-nums proportional-nums;
+}
+.table-wrap td { font-size: 1.08rem; font-variant-numeric: lining-nums tabular-nums; }
+.origin p { font-size: 1.08rem; }
+p.criterion { font-size: 1.24rem; }
+blockquote.quote { font-size: 1.45rem; line-height: 1.4; }
+.prose strong, .panel strong, .reflect strong { font-weight: 700; }
+.chapter-head .lead { font-weight: 600; color: var(--ink-soft); letter-spacing: -.005em; line-height: 1.5; }
+.chapter.dark .chapter-head .lead { color: rgba(255, 255, 255, .88); }
+#reflectie details.more > div p { font-variant-numeric: normal; }
