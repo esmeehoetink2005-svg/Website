@@ -844,3 +844,24 @@ body { background: var(--blue-soft); }
 }
 .photo-band .wrap { padding-top: clamp(5rem, 9vw, 7rem); }
 .photo-band .note { top: clamp(1.2rem, 2.5vw, 2rem); }
+
+/* fotoband: drie tegels, en een afsluitende band */
+.photo-band .wrap { grid-template-columns: 1.45fr .95fr .7fr; }
+.band-tile.a img { aspect-ratio: 1100 / 870; }
+.band-tile.c { transform: rotate(2deg) translateY(2.5rem); }
+.band-tile.c img { aspect-ratio: 394 / 378; }
+.band-tile.b { transform: rotate(-3deg) translateY(-1rem); max-width: 240px; }
+.photo-band.end .wrap { background: var(--blue); grid-template-columns: 1fr 1fr; max-width: 900px; }
+.photo-band.end .note { color: var(--magenta); }
+.photo-band.end .band-tile.a { transform: rotate(-3deg); }
+.photo-band.end .band-tile.a img { aspect-ratio: 729 / 1100; }
+.photo-band.end .band-tile.b { transform: rotate(2.5deg) translateY(2rem); max-width: none; }
+.photo-band.end .band-tile.b img { aspect-ratio: 854 / 1100; }
+@media (max-width: 640px) {
+  .photo-band .wrap { grid-template-columns: 1fr 1fr; }
+  .photo-band:not(.end) .band-tile.a { grid-column: 1 / -1; }
+  .band-tile.c { transform: rotate(2deg); }
+  .photo-band .note { font-size: 2.3rem; }
+}
+.photo-band + .site-foot, .photo-band.end { margin-bottom: 0; }
+.notes-photo { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 18px; background: var(--blue-soft); }
