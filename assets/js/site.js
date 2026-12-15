@@ -11,7 +11,8 @@
   const hero = $(".hero");
   const video = $(".hero-media video");
   if (video) {
-    video.addEventListener("loadeddata", () => hero.classList.add("has-video"));
+    const ready = () => hero.classList.add("has-video");
+    if (video.readyState >= 2) ready(); else video.addEventListener("loadeddata", ready);
     if (reduce) video.removeAttribute("autoplay");
   }
 

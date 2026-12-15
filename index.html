@@ -19,8 +19,8 @@
 <header class="hero">
   <div class="hero-media" aria-hidden="true">
     <canvas></canvas>
-    <!-- Eigen beeld? Zet een korte, rustige video op assets/video/hero.mp4. Die vervangt dan vanzelf het lichtspel. -->
-    <video muted loop playsinline autoplay preload="metadata">
+    <!-- Achtergrondvideo: stadsgezicht bij nacht, heen en terug afgespeeld zodat de herhaling niet opvalt. Het lichtspel op het canvas is de terugval. -->
+    <video muted loop playsinline autoplay preload="auto" poster="assets/video/hero-poster.jpg">
       <source src="assets/video/hero.mp4" type="video/mp4">
     </video>
   </div>
