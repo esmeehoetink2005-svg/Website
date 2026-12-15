@@ -2,6 +2,22 @@
 (() => {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  /* handgeschreven notities: een pennetje schrijft ze uit */
+  const PEN = '<svg viewBox="0 0 40 40" aria-hidden="true"><g transform="rotate(-38 4 36)"><path d="M4 36 L10 32.5 L10 39.5 Z" fill="#2b1118"/><rect x="10" y="32.5" width="6" height="7" fill="#bcd8f1"/><rect x="16" y="32" width="22" height="8" rx="2" fill="#7a1631"/><rect x="31" y="32" width="2.2" height="8" fill="#e6a5bb"/></g></svg>';
+  if (!reduce) {
+    document.querySelectorAll(".note").forEach((n) => {
+      const text = n.textContent;
+      n.classList.add("write");
+      n.innerHTML = '<span class="ink"></span><span class="pen">' + PEN + "</span>";
+      n.querySelector(".ink").textContent = text;
+      n.style.setProperty("--dur", Math.max(1.2, Math.min(3.2, text.length * 0.11)) + "s");
+      const go = () => n.classList.add("is-writing");
+      if (n.closest(".hero")) { setTimeout(go, 700); return; }
+      const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { go(); io.disconnect(); } }, { threshold: 0.6 });
+      io.observe(n);
+    });
+  }
+
   /* clips: niet bewegen bij reduced motion, pauzeren buiten beeld */
   document.querySelectorAll("video.clip").forEach((v) => {
     if (reduce) { v.removeAttribute("autoplay"); v.pause(); return; }

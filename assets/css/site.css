@@ -865,3 +865,66 @@ body { background: var(--blue-soft); }
 }
 .photo-band + .site-foot, .photo-band.end { margin-bottom: 0; }
 .notes-photo { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 18px; background: var(--blue-soft); }
+
+/* ═════════════ DAGBOEK: PEN, PAPIER EN TAPE ═════════════ */
+:root { --hand: "Caveat", "Segoe Print", cursive; }
+
+/* script-notities die zichzelf schrijven */
+.note.write .ink { display: inline-block; clip-path: inset(-30% 100% -40% -5%); }
+.note.write.is-writing .ink { animation: ink var(--dur, 1.6s) cubic-bezier(.45, .1, .55, .95) forwards; }
+.note.write .pen {
+  position: absolute; left: 0; bottom: .05em; width: .8em; height: .8em; opacity: 0;
+  pointer-events: none; transform-origin: 0 100%;
+}
+.note.write .pen svg { display: block; width: 100%; height: 100%; animation: wiggle .16s ease-in-out infinite alternate; }
+.note.write.is-writing .pen { animation: pen var(--dur, 1.6s) cubic-bezier(.45, .1, .55, .95) forwards; }
+.chapter-head .note.write { align-self: flex-start; }
+@keyframes ink { to { clip-path: inset(-30% -5% -40% -5%); } }
+@keyframes pen {
+  0% { left: 0; opacity: 0; }
+  6% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { left: 100%; opacity: 0; }
+}
+@keyframes wiggle { from { transform: translate(0, -9%) rotate(-3deg); } to { transform: translate(4%, 7%) rotate(3deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .note.write .ink { clip-path: none; animation: none !important; }
+  .note.write .pen { display: none; }
+}
+
+/* dagboekpagina's: reflecties op gelinieerd papier */
+#reflectie details.more > summary { font-family: var(--hand); font-size: 1.7rem; font-weight: 700; color: var(--magenta); letter-spacing: 0; }
+#reflectie details.more > div {
+  --row: 2.1rem;
+  position: relative; margin: .6rem 0 1.2rem; padding: calc(var(--row) - .35rem) 1.6rem var(--row) 3.6rem;
+  background:
+    linear-gradient(90deg, transparent 2.6rem, #e6a5bb 2.6rem, #e6a5bb calc(2.6rem + 2px), transparent calc(2.6rem + 2px)),
+    repeating-linear-gradient(180deg, #fffdf8 0 calc(var(--row) - 1px), #cfe2f3 calc(var(--row) - 1px) var(--row));
+  border-radius: 6px 18px 18px 6px;
+  box-shadow: 0 18px 40px -24px rgba(43, 17, 24, .45), inset 0 0 0 1px rgba(43, 17, 24, .05);
+  font-family: var(--hand); font-size: 1.42rem; line-height: var(--row); color: #2b2350;
+  transform: rotate(-.4deg);
+}
+#reflectie details.more > div p { margin: 0 0 var(--row); max-width: 68ch; }
+#reflectie details.more > div p:last-child { margin-bottom: 0; }
+#reflectie details.more > div strong { font-weight: 700; color: var(--magenta); }
+#reflectie details.more > div::before {
+  content: ""; position: absolute; top: -12px; left: 50%; width: 110px; height: 26px; transform: translateX(-50%) rotate(-2deg);
+  background: repeating-linear-gradient(45deg, rgba(212, 138, 163, .7) 0 8px, rgba(230, 165, 187, .7) 8px 16px);
+}
+
+/* tijdlijn: datums in handschrift */
+.timeline time { font-family: var(--hand); font-weight: 700; font-size: 1.7rem; line-height: 1; color: var(--magenta); transform: rotate(-4deg); padding-top: 0; }
+
+/* washi tape op foto's */
+.polaroid::before, .strip::before, .band-tile::before {
+  content: ""; position: absolute; top: -13px; left: 50%; width: 96px; height: 26px; z-index: 2;
+  transform: translateX(-50%) rotate(-4deg);
+  background: repeating-linear-gradient(45deg, rgba(169, 205, 238, .85) 0 8px, rgba(207, 226, 243, .85) 8px 16px);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .08);
+}
+.band-tile { position: relative; }
+.strip::before { width: 80px; transform: translateX(-50%) rotate(5deg); background: repeating-linear-gradient(45deg, rgba(212, 138, 163, .8) 0 8px, rgba(230, 165, 187, .8) 8px 16px); }
+.photo-band.end .band-tile::before { background: repeating-linear-gradient(45deg, rgba(212, 138, 163, .8) 0 8px, rgba(230, 165, 187, .8) 8px 16px); }
+.timeline time { padding-right: 1.2rem; }
+@media (max-width: 760px) { .timeline time { padding-right: 0; } }
