@@ -1029,3 +1029,5 @@ blockquote.quote { font-size: 1.45rem; line-height: 1.4; }
 .chapter-head .lead { font-weight: 600; color: var(--ink-soft); letter-spacing: -.005em; line-height: 1.5; }
 .chapter.dark .chapter-head .lead { color: rgba(255, 255, 255, .88); }
 #reflectie details.more > div p { font-variant-numeric: normal; }
+.aside { font-family: var(--hand); font-size: 1.35em; font-weight: 700; color: var(--magenta); white-space: nowrap; display: inline-block; transform: rotate(-3deg); line-height: 1; }
+.two-col:has(.notes-photo) { max-width: 620px; gap: 1.2rem; }
