@@ -1001,3 +1001,15 @@ blockquote.quote { font-family: var(--serif); font-style: italic; font-weight: 4
 #reflectie details.more > div p { font-family: var(--hand); font-size: 1.42rem; line-height: var(--row); }
 p.criterion { font-family: var(--serif); font-size: 1.15rem; line-height: 1.5; }
 p.criterion small { font-family: var(--body); }
+
+/* ═════════════ SPEELS CONTRAST: DIKKE LETTER ROND DE TIMES-TEKST ═════════════ */
+.chapter-head .lead { font-weight: 800; color: var(--ink); letter-spacing: -.01em; line-height: 1.4; }
+.chapter.dark .chapter-head .lead { color: #fff; }
+.chapter-head .where, p.criterion small, .panel .kind, .goals .kind, .tbar-row .label small,
+.req .status, .origin h4, .table-wrap caption, .table-wrap th {
+  font-family: var(--body); font-weight: 800; text-transform: uppercase; letter-spacing: .08em; font-size: .78rem;
+}
+p.criterion small { display: block; margin-bottom: .3rem; color: var(--magenta); }
+.proof-body h3, .proof-body h4, .block > h3, .reflect .panel h4, .panel h3 { font-weight: 900; letter-spacing: -.015em; }
+figcaption { font-weight: 700; }
+.timeline li h3 { font-weight: 900; }
