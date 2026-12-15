@@ -928,3 +928,58 @@ body { background: var(--blue-soft); }
 .photo-band.end .band-tile::before { background: repeating-linear-gradient(45deg, rgba(212, 138, 163, .8) 0 8px, rgba(230, 165, 187, .8) 8px 16px); }
 .timeline time { padding-right: 1.2rem; }
 @media (max-width: 760px) { .timeline time { padding-right: 0; } }
+
+/* ═════════════ AFWERKING: RUSTIGER, KLEINER, PAST OP EEN LAPTOP ═════════════
+   Vier letters met elk één taak: Anton voor titels, Figtree voor tekst,
+   Mrs Saint Delafield voor korte handgeschreven woorden, Caveat voor het dagboek. */
+:root { --display: "Figtree", system-ui, sans-serif; }
+h3, h4 { font-weight: 800; letter-spacing: -.01em; line-height: 1.25; }
+h3 { font-size: clamp(1.2rem, 1.05rem + .5vw, 1.45rem); }
+h4 { font-size: 1.1rem; }
+.goals li strong, .reflect .panel h4, .hero-card strong { font-family: var(--body); font-weight: 800; letter-spacing: -.01em; }
+.goals li strong { font-size: 1.2rem; }
+.hero-card strong { font-size: 1rem; }
+.hero-bar .who, .site-nav .brand, .site-foot strong {
+  font-family: var(--title); font-weight: 400; text-transform: uppercase; letter-spacing: .06em;
+}
+.site-nav .brand { color: var(--magenta); font-size: 1.05rem; }
+.site-foot strong { font-size: 1.6rem; }
+.starr li strong { font-family: var(--title); font-weight: 400; font-size: 1.5rem; color: var(--magenta); }
+blockquote.quote { font-family: var(--body); font-weight: 500; font-style: italic; font-size: clamp(1.1rem, 1rem + .4vw, 1.3rem); }
+
+/* hoofdstuktitels: groot maar niet schermvullend */
+.chapter-head { gap: .8rem; }
+.chapter-head h2 { font-size: clamp(2.5rem, 1rem + 3.9vw, 4.6rem); line-height: 1.12; max-width: 16ch; }
+.chapter-head .note { font-size: clamp(2.2rem, 1.5rem + 2vw, 3.4rem); margin: -.5rem 0 0 clamp(3rem, 14vw, 11rem); }
+.chapter-head .lead {
+  font-family: var(--body); font-style: normal; font-weight: 500; color: var(--ink-soft);
+  font-size: clamp(1.08rem, 1rem + .35vw, 1.28rem); line-height: 1.55; max-width: 58ch; margin-top: .2rem;
+}
+.chapter.dark .chapter-head .lead { color: rgba(255, 255, 255, .85); }
+
+/* bewijskoppen */
+.proof-no { font-size: clamp(4.5rem, 2.5rem + 5vw, 7rem); }
+.proof-head h3 { font-size: clamp(1.9rem, 1.1rem + 2.4vw, 3rem); line-height: 1.02; }
+@media (min-width: 900px) { .proof-head { grid-template-columns: 7rem 1fr; } }
+.proof { padding-top: clamp(3rem, 5vw, 4rem); }
+
+/* slides: minder lucht boven en onder */
+.chapter > .wrap, .chapter.loose .slide, .chapter.loose .proof {
+  padding: clamp(2.4rem, 4.5vw, 3.6rem) clamp(1.2rem, 4.5vw, 4rem) clamp(2rem, 4vw, 3.4rem);
+}
+
+/* leesregels iets breder: minder lange kolommen met lege ruimte ernaast */
+.prose, .proof-body .prose { max-width: 72ch; }
+
+/* opening past op een laptopscherm */
+.hero-number { font-size: min(clamp(8rem, 4rem + 18vw, 17rem), 32vh); }
+.hero-word { font-size: min(clamp(2.4rem, 1.6rem + 3.6vw, 4.8rem), 9vh); }
+.hero .note { font-size: min(clamp(2.2rem, 1.6rem + 2.2vw, 3.6rem), 7vh); }
+.photo-band .note { font-size: clamp(2.2rem, 1.6rem + 2.4vw, 3.8rem); }
+.photo-band .wrap { padding-top: clamp(4.5rem, 7vw, 6rem); padding-bottom: clamp(2.5rem, 4vw, 3.5rem); }
+.band-tile.c { transform: rotate(2deg) translateY(1.5rem); }
+.head-split { align-items: center; }
+@media (min-width: 900px) { .head-split { grid-template-columns: minmax(0, 1fr) 270px; } }
+.polaroid { max-width: 270px; justify-self: end; }
+.polaroid img { aspect-ratio: 4 / 4.6; }
+.strip { width: min(200px, 100%); }
