@@ -1,6 +1,12 @@
 /* Portfolio Vrije Ruimte, Esmee Hoetink */
 (() => {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* clips: niet bewegen bij reduced motion, pauzeren buiten beeld */
+  document.querySelectorAll("video.clip").forEach((v) => {
+    if (reduce) { v.removeAttribute("autoplay"); v.pause(); return; }
+    new IntersectionObserver(([e]) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }).observe(v);
+  });
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
