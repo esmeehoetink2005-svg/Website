@@ -1038,3 +1038,7 @@ blockquote.quote { font-size: 1.45rem; line-height: 1.4; }
 .hero-foot { display: flex; justify-content: center; padding-bottom: 2rem; }
 .hero-foot .scroll-cue { position: static; letter-spacing: .12em; text-transform: uppercase; font-size: .78rem; font-weight: 700; opacity: .85; }
 .hero-sub { font-size: clamp(1.05rem, .95rem + .45vw, 1.3rem); font-weight: 500; max-width: 40rem; line-height: 1.55; }
+.hero-meta {
+  position: absolute; left: clamp(1.2rem, 3vw, 2.6rem); bottom: 1.6rem; margin: 0; z-index: 2;
+  font-size: .8rem; line-height: 1.6; color: rgba(255, 255, 255, .78); letter-spacing: .02em;
+}
