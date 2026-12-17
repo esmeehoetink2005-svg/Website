@@ -1,2 +1,5 @@
 __pycache__/
 *.pyc
+
+# ondertekend logboek: bevat handtekening en telefoonnummer, niet in de openbare repository
+assets/docs/
