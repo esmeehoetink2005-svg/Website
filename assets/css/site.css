@@ -1042,3 +1042,7 @@ blockquote.quote { font-size: 1.45rem; line-height: 1.4; }
   position: absolute; left: clamp(1.2rem, 3vw, 2.6rem); bottom: 1.6rem; margin: 0; z-index: 2;
   font-size: .8rem; line-height: 1.6; color: rgba(255, 255, 255, .78); letter-spacing: .02em;
 }
+
+/* ── MOMENTOPNAME (bijlage 9) ── */
+.snapshot{padding:1rem 0;max-width:none!important}
+.snapshot img{display:block;width:100%;max-width:900px;height:auto;margin:0 auto;border:1px solid rgba(0,0,0,.12);border-radius:8px;background:#fff}
