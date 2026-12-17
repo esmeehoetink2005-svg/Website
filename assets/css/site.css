@@ -1033,3 +1033,8 @@ blockquote.quote { font-size: 1.45rem; line-height: 1.4; }
 .two-col:has(.notes-photo) { max-width: 620px; gap: 1.2rem; }
 .logboek-pages { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; padding: 1rem 0; }
 .logboek-page { width: 100%; height: auto; display: block; border-radius: 6px; box-shadow: 0 10px 30px -18px rgba(43, 17, 24, .5), 0 0 0 1px var(--line); background: #fff; }
+
+/* opening: alleen het verhaal, geen ondertitels of kaartje */
+.hero-foot { display: flex; justify-content: center; padding-bottom: 2rem; }
+.hero-foot .scroll-cue { position: static; letter-spacing: .12em; text-transform: uppercase; font-size: .78rem; font-weight: 700; opacity: .85; }
+.hero-sub { font-size: clamp(1.05rem, .95rem + .45vw, 1.3rem); font-weight: 500; max-width: 40rem; line-height: 1.55; }
